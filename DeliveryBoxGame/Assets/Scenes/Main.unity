@@ -643,7 +643,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1333576536}
-  - component: {fileID: 1333576535}
   m_Layer: 0
   m_Name: MainManager
   m_TagString: Untagged
@@ -651,23 +650,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1333576535
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1333576534}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31e6f353a621faf419eac4f23a02342e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  boxPrefab: {fileID: 7080162662528657255, guid: baa4dad58d779354ba581cfe95e8612b, type: 3}
-  boxGroup: {fileID: 1059046029}
-  boxPool: []
-  poolSize: 2
-  poolCursor: 0
 --- !u!4 &1333576536
 Transform:
   m_ObjectHideFlags: 0
