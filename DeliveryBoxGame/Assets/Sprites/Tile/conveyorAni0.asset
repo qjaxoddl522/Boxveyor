@@ -17,8 +17,8 @@ MonoBehaviour:
   - {fileID: 1784159265, guid: 1e8c1235f3d2f894c99c2cb65e305cc9, type: 3}
   - {fileID: -1343074109, guid: 1e8c1235f3d2f894c99c2cb65e305cc9, type: 3}
   - {fileID: 976299958, guid: 1e8c1235f3d2f894c99c2cb65e305cc9, type: 3}
-  m_MinSpeed: 1
-  m_MaxSpeed: 1
+  m_MinSpeed: 16
+  m_MaxSpeed: 16
   m_AnimationStartTime: 0
   m_AnimationStartFrame: 0
   m_TileColliderType: 0
