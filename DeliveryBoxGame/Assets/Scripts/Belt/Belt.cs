@@ -13,7 +13,7 @@ public class Belt : MonoBehaviour
 
     private BeltManager _beltManager;
 
-    private void Start()
+    private void Awake()
     {
         _beltManager = FindObjectOfType<BeltManager>();
         nextBelt = FindNextBelt();
