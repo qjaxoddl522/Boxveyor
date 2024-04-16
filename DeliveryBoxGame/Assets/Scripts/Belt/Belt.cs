@@ -47,7 +47,7 @@ public class Belt : MonoBehaviour
             while (boxItem.box.transform.position != nextBeltPosition)
             {
                 boxItem.box.transform.position = 
-                    Vector3.MoveTowards(boxItem.transform.position, nextBeltPosition, step);
+                    Vector2.MoveTowards(boxItem.transform.position, nextBeltPosition, step);
 
                 yield return null;
             }
