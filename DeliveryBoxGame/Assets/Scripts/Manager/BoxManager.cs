@@ -11,6 +11,9 @@ public class BoxManager : MonoBehaviour
     public Belt[] startBelt; //이 벨트에 박스가 생성됨
     public Belt[] endBelt; //이 벨트에 도착하면 박스가 삭제됨
 
+    public Sprite[] boxSprite;
+    public Sprite[] waybillSprite;
+
     public float boxSpawnInterval; //박스 생성 주기(주위로 랜덤한 시간)
 
     public IObjectPool<BoxItem> boxPool; //오브젝트 풀
@@ -45,6 +48,9 @@ public class BoxManager : MonoBehaviour
                 BoxItem boxItem = boxPool.Get();
                 boxItem.box.transform.position = belt.transform.position;
                 boxItem.box.transform.parent = gameObject.transform;
+
+                boxItem.boxRenderer.sprite = boxSprite[Random.Range(0, boxSprite.Length)];
+                boxItem.waybillRenderer.sprite = waybillSprite[Random.Range(0, waybillSprite.Length)];
 
                 belt.boxItem = boxItem;
             }

@@ -45,10 +45,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   boxPrefab: {fileID: 7066154371153683674, guid: 3d6eca7bf21cc1d488a41f36caa5577d, type: 3}
-  startBelt:
-  - {fileID: 0}
-  - {fileID: 0}
-  endBelt:
-  - {fileID: 0}
-  - {fileID: 0}
+  startBelt: []
+  endBelt: []
+  boxSprite:
+  - {fileID: 628441900, guid: 81036688cec20c740a14e33f9b779d41, type: 3}
+  - {fileID: 1936533909, guid: 81036688cec20c740a14e33f9b779d41, type: 3}
+  - {fileID: 450900151, guid: 81036688cec20c740a14e33f9b779d41, type: 3}
+  waybillSprite:
+  - {fileID: 1484949325, guid: cf7d44f96ba252149bc713851867225b, type: 3}
+  - {fileID: 1448135418, guid: cf7d44f96ba252149bc713851867225b, type: 3}
+  - {fileID: -10873696, guid: cf7d44f96ba252149bc713851867225b, type: 3}
   boxSpawnInterval: 1
