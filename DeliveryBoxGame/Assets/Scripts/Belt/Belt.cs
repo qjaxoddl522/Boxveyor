@@ -5,19 +5,22 @@ using UnityEngine;
 
 public class Belt : MonoBehaviour
 {
-    private static int _beltID = 0; //구분용 벨트 번호
+    private static int _beltNum = 0; //구분용 벨트 번호
 
     public Belt nextBelt = null; //연결되어 있는 다음 벨트
     public BoxItem boxItem; //현재 들고있는 박스
     public bool isBoxOn; //현재 벨트 위에 박스가 있는지 확인
+    public bool isBeltEnd; //자신이 끝자락 벨트인지 확인
 
     private BeltManager _beltManager;
+    private BoxManager _boxManager;
 
     private void Awake()
     {
         _beltManager = FindObjectOfType<BeltManager>();
+        _boxManager = FindObjectOfType<BoxManager>();
         nextBelt = FindNextBelt();
-        gameObject.name = $"Belt {_beltID++}";
+        gameObject.name = $"Belt {_beltNum++}";
     }
 
     private void Update()
@@ -27,7 +30,18 @@ public class Belt : MonoBehaviour
             nextBelt = FindNextBelt();
 
         if (boxItem != null && boxItem.box != null)
-            StartCoroutine(StartBeltMove());
+        {
+            //벨트 끝부분이면 넘기지 않고 박스 삭제
+            if (isBeltEnd)
+            {
+                isBoxOn = false;
+                //_boxManager.DestroyBox(boxItem);
+                _boxManager.boxPool.Release(boxItem);
+                boxItem = null;
+            }
+            else 
+                StartCoroutine(StartBeltMove());
+        }
     }
 
     //다음 벨트로 이동을 관할
@@ -40,7 +54,7 @@ public class Belt : MonoBehaviour
         {
             Vector3 nextBeltPosition = nextBelt.transform.position;
 
-            nextBelt.isBoxOn = true;
+            nextBelt.isBoxOn = true; //다음 벨트를 미리 자리 차지하기
 
             float step = _beltManager.beltSpeed * Time.deltaTime;
 
