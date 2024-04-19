@@ -98,19 +98,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33cbeed6a1ce21943b91d64c66f5924e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  boxId: 0
+  boxID: 0
   box: {fileID: 0}
   boxRenderer: {fileID: 0}
-  boxSprite:
-  - {fileID: 628441900, guid: 81036688cec20c740a14e33f9b779d41, type: 3}
-  - {fileID: 1936533909, guid: 81036688cec20c740a14e33f9b779d41, type: 3}
-  - {fileID: 450900151, guid: 81036688cec20c740a14e33f9b779d41, type: 3}
   waybill: {fileID: 9049187565696201941}
   waybillRenderer: {fileID: 0}
-  waybillSprite:
-  - {fileID: 1484949325, guid: cf7d44f96ba252149bc713851867225b, type: 3}
-  - {fileID: 1448135418, guid: cf7d44f96ba252149bc713851867225b, type: 3}
-  - {fileID: -10873696, guid: cf7d44f96ba252149bc713851867225b, type: 3}
 --- !u!1 &9049187565696201941
 GameObject:
   m_ObjectHideFlags: 0
@@ -183,7 +175,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingOrder: 0
   m_Sprite: {fileID: 1484949325, guid: cf7d44f96ba252149bc713851867225b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

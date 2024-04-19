@@ -1,26 +1,30 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Pool;
 using UnityEngine.UIElements;
 
 public class BoxManager : MonoBehaviour
 {
-    public GameObject boxPrefab; //생성할 박스 프리팹
+    [SerializeField]private GameObject boxPrefab; //생성할 박스 프리팹
+
+    public float boxSpawnInterval; //박스 생성 주기(주위로 랜덤한 시간)
 
     public Belt[] startBelt; //이 벨트에 박스가 생성됨
     public Belt[] endBelt; //이 벨트에 도착하면 박스가 삭제됨
 
+    public int[] boxIDArray; //존재 가능한 boxID 배열
     public Sprite[] boxSprite;
     public Sprite[] waybillSprite;
-
-    public float boxSpawnInterval; //박스 생성 주기(주위로 랜덤한 시간)
+    public Sprite[] noFuncDefectSprite; //아무기능 없는 불량물
 
     public IObjectPool<BoxItem> boxPool; //오브젝트 풀
 
     private void Awake()
     {
         boxPool = new ObjectPool<BoxItem>(CreateBox, GetBox, ReleaseBox, DestroyBox, maxSize:10);
+        noFuncDefectSprite = noFuncDefectSprite.Concat(boxSprite).ToArray();
     }
 
     private void Start()
@@ -49,8 +53,23 @@ public class BoxManager : MonoBehaviour
                 boxItem.box.transform.position = belt.transform.position;
                 boxItem.box.transform.parent = gameObject.transform;
 
-                boxItem.boxRenderer.sprite = boxSprite[Random.Range(0, boxSprite.Length)];
-                boxItem.waybillRenderer.sprite = waybillSprite[Random.Range(0, waybillSprite.Length)];
+                boxItem.boxID = boxIDArray[Random.Range(0, boxIDArray.Length)];
+
+                var id = boxItem.boxID;
+                if (id < 10)
+                { //일반 박스
+                    boxItem.boxRenderer.sprite = boxSprite[Random.Range(0, boxSprite.Length)];
+                    boxItem.waybillRenderer.sprite = waybillSprite[Random.Range(0, waybillSprite.Length)];
+                    boxItem.waybillRenderer.sortingOrder = boxItem.boxRenderer.sortingOrder + 1; //운송장은 박스보다 1 앞에 보이게
+                }
+                else if (id == 11)
+                { //불량물
+                    boxItem.boxRenderer.sprite = noFuncDefectSprite[Random.Range(0, noFuncDefectSprite.Length)];
+                    boxItem.waybillRenderer.sprite = null;
+                    boxItem.waybillRenderer.sortingOrder = 0;
+                }
+                else //그 외
+                    Debug.Log(boxItem.name + "는 잘못된 박스");
 
                 belt.boxItem = boxItem;
             }

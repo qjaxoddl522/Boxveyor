@@ -30,18 +30,7 @@ public class Belt : MonoBehaviour
             nextBelt = FindNextBelt();
 
         if (boxItem != null && boxItem.box != null)
-        {
-            //벨트 끝부분이면 넘기지 않고 박스 삭제
-            if (isBeltEnd)
-            {
-                isBoxOn = false;
-                //_boxManager.DestroyBox(boxItem);
-                _boxManager.boxPool.Release(boxItem);
-                boxItem = null;
-            }
-            else 
-                StartCoroutine(StartBeltMove());
-        }
+            StartCoroutine(StartBeltMove());
     }
 
     //다음 벨트로 이동을 관할
@@ -49,27 +38,36 @@ public class Belt : MonoBehaviour
     {
         isBoxOn = true; //박스 이동중인 상태로 만듦
         
-        //(이전 벨트에 의해)현재 올라간 박스가 있고, 다음 목적지 벨트가 있고 그 벨트에 박스가 없으면 이동시킴
-        if (boxItem != null && nextBelt != null && nextBelt.isBoxOn == false)
-        {
-            Vector3 nextBeltPosition = nextBelt.transform.position;
+        if (boxItem != null)
+        { //(이전 벨트에 의해)현재 올라간 박스가 있음
+            if (nextBelt != null && nextBelt.isBoxOn == false)
+            { //다음 목적지 벨트가 있고 그 벨트에 박스가 없으면 이동시킴
+                Vector3 nextBeltPosition = nextBelt.transform.position;
 
-            nextBelt.isBoxOn = true; //다음 벨트를 미리 자리 차지하기
+                nextBelt.isBoxOn = true; //다음 벨트를 미리 자리 차지하기
 
-            float step = _beltManager.beltSpeed * Time.deltaTime;
+                float step = _beltManager.beltSpeed * Time.deltaTime;
 
-            while (boxItem.box.transform.position != nextBeltPosition)
-            {
-                boxItem.box.transform.position = 
-                    Vector2.MoveTowards(boxItem.transform.position, nextBeltPosition, step);
+                while (boxItem.box.transform.position != nextBeltPosition)
+                {
+                    boxItem.box.transform.position =
+                        Vector2.MoveTowards(boxItem.transform.position, nextBeltPosition, step);
 
-                yield return null;
+                    yield return null;
+                }
+
+                //이동 종료 후 박스 객체를 다음 벨트로 넘김
+                nextBelt.boxItem = boxItem;
+                isBoxOn = false;
+                boxItem = null;
             }
-
-            //이동 종료 후 박스 객체를 다음 벨트로 넘김
-            isBoxOn = false;
-            nextBelt.boxItem = boxItem;
-            boxItem = null;
+            else if (isBeltEnd)
+            { //다음 벨트가 없고 벨트의 끝부분
+                //_boxManager.DestroyBox(boxItem);
+                _boxManager.boxPool.Release(boxItem);
+                isBoxOn = false;
+                boxItem = null;
+            }
         }
     }
 
