@@ -7,9 +7,10 @@ using UnityEngine.UIElements;
 
 public class BoxManager : MonoBehaviour
 {
-    [SerializeField]private GameObject boxPrefab; //생성할 박스 프리팹
+    [SerializeField]private GameObject _boxPrefab; //생성할 박스 프리팹
 
-    public float boxSpawnInterval; //박스 생성 주기(주위로 랜덤한 시간)
+    public float boxSpawnInterval; //박스 생성 주기
+    public float boxSpawnIntervalRandomRange; //박스 생성 주기 랜덤 시간
 
     public Belt[] startBelt; //이 벨트에 박스가 생성됨
     public Belt[] endBelt; //이 벨트에 도착하면 박스가 삭제됨
@@ -42,9 +43,9 @@ public class BoxManager : MonoBehaviour
 
     IEnumerator SpawnBoxPrefab(Belt belt)
     {
-        yield return new WaitForSeconds(1f); //초기 대기시간
         while (true)
         {
+            yield return new WaitForSeconds(boxSpawnInterval + Random.Range(-boxSpawnIntervalRandomRange, boxSpawnIntervalRandomRange));
             if (belt.boxItem == null) 
             {
                 //올릴 벨트에 박스가 없으면 새 박스 생성(프리팹, 포지션, 각도, 부모 오브젝트)
@@ -78,14 +79,13 @@ public class BoxManager : MonoBehaviour
                 yield return null;
                 continue;
             }
-            yield return new WaitForSeconds(boxSpawnInterval);
         }
     }
 
     //오브젝트 풀링에 사용할 박스 생성
     private BoxItem CreateBox()
     {
-        BoxItem boxItem = Instantiate(boxPrefab).GetComponent<BoxItem>();
+        BoxItem boxItem = Instantiate(_boxPrefab).GetComponent<BoxItem>();
         return boxItem;
     }
 

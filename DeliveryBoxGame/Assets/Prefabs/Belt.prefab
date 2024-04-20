@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8881532226337422776}
   - component: {fileID: 3143026925227210709}
   m_Layer: 0
-  m_Name: BeltStraight
+  m_Name: Belt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

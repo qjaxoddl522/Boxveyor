@@ -6,18 +6,18 @@ public class Panel : MonoBehaviour
 {
     public Belt connectedBelt; //스크린에 연결할 벨트
 
-    private GameObject screen;
-    private SpriteRenderer panelRenderer;
-    private SpriteRenderer screenRenderer;
+    private GameObject _screen;
+    private SpriteRenderer _panelRenderer;
+    private SpriteRenderer _screenRenderer;
     public Sprite[] screenSprite;
     
     void Awake()
     {
-        screen = transform.GetChild(0).gameObject;
+        _screen = transform.GetChild(0).gameObject;
 
-        panelRenderer = GetComponent<SpriteRenderer>();
-        screenRenderer = screen.GetComponent<SpriteRenderer>();
-        screenRenderer.sortingOrder = panelRenderer.sortingOrder + 1;
+        _panelRenderer = GetComponent<SpriteRenderer>();
+        _screenRenderer = _screen.GetComponent<SpriteRenderer>();
+        _screenRenderer.sortingOrder = _panelRenderer.sortingOrder + 1;
     }
 
     void Update()
@@ -29,15 +29,15 @@ public class Panel : MonoBehaviour
                 var id = connectedBelt.boxItem.boxID;
                 if (id < 10)
                 { //일반 박스
-                    screenRenderer.sprite = screenSprite[id - 1];
+                    _screenRenderer.sprite = screenSprite[id - 1];
                 }
                 else
                 { //불량물
-                    screenRenderer.sprite = screenSprite[3];
+                    _screenRenderer.sprite = screenSprite[3];
                 }
             }
             else
-                screenRenderer.sprite = null;
+                _screenRenderer.sprite = null;
         }
         else
             connectedBelt = FindBelt();

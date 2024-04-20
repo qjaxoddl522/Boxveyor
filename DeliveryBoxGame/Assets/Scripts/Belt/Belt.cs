@@ -15,10 +15,15 @@ public class Belt : MonoBehaviour
     private BeltManager _beltManager;
     private BoxManager _boxManager;
 
+    private Animator _beltAnimator;
+
     private void Awake()
     {
         _beltManager = FindObjectOfType<BeltManager>();
         _boxManager = FindObjectOfType<BoxManager>();
+
+        _beltAnimator = GetComponent<Animator>();
+
         nextBelt = FindNextBelt();
         gameObject.name = $"Belt {_beltNum++}";
     }
@@ -31,6 +36,8 @@ public class Belt : MonoBehaviour
 
         if (boxItem != null && boxItem.box != null)
             StartCoroutine(StartBeltMove());
+
+        _beltAnimator.speed = _beltManager.beltSpeed;
     }
 
     //다음 벨트로 이동을 관할

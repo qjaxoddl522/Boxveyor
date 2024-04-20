@@ -44,10 +44,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11f4ce183ea64cd4c95a6f81a18cf096, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  boxPrefab: {fileID: 7066154371153683674, guid: 3d6eca7bf21cc1d488a41f36caa5577d, type: 3}
+  _boxPrefab: {fileID: 7066154371153683674, guid: 3d6eca7bf21cc1d488a41f36caa5577d, type: 3}
   boxSpawnInterval: 3
-  startBelt: []
-  endBelt: []
+  boxSpawnIntervalRandomRange: 0.5
+  startBelt:
+  - {fileID: 0}
+  - {fileID: 0}
+  endBelt:
+  - {fileID: 0}
+  - {fileID: 0}
   boxIDArray: 0100000002000000030000000b000000
   boxSprite:
   - {fileID: 628441900, guid: 81036688cec20c740a14e33f9b779d41, type: 3}
