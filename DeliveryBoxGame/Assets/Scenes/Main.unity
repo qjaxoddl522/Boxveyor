@@ -2479,10 +2479,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1130313418905827234, guid: 7fc43c5392675104faa42c4a5d44b4be, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1893505618340628961, guid: 7fc43c5392675104faa42c4a5d44b4be, type: 3}
       propertyPath: m_Name
       value: SceneLoader
