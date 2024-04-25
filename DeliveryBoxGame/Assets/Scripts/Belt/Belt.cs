@@ -17,7 +17,7 @@ public class Belt : MonoBehaviour
 
     private Animator _beltAnimator;
 
-    private void Awake()
+    private void Start()
     {
         _beltManager = FindObjectOfType<BeltManager>();
         _boxManager = FindObjectOfType<BoxManager>();
