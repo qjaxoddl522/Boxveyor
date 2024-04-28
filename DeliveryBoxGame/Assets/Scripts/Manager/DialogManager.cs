@@ -1,0 +1,111 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+public class DialogManager : MonoBehaviour
+{
+    public DialogData dialogData; //대화 데이터 클래스
+
+    public Animator dialogAnim; //대화창 애니메이터
+    public Image dialogPanel; //현재 대화창 이미지 UI
+    public Sprite[] dialogPanelSprite; //대화창 이미지 UI 스프라이트
+    public TextMeshProUGUI talkText; //대화 텍스트 UI
+
+    public Animator characterAnim; //캐릭터 애니메이터
+    public Image characterImage; //캐릭터 초상화 이미지
+
+    public float typeSpeed = 0.1f; //대사 타이핑 속도
+
+    public bool isTalk; //대화중인지 확인
+    public string talkData; //현재 대화 내용
+    public int talkID; //현재 대화 ID
+    public int talkIndex; //다음 대화 순서 인덱스
+
+    private Coroutine typeCorutine; //대사 타이핑 코루틴(스킵 용도)
+
+    void Start()
+    {
+        talkText.text = string.Empty;
+        StartDialog(0);
+    }
+
+    void Update()
+    {
+        if (isTalk)
+        {
+            //대사 타이핑 스킵
+            if (talkText.text.Length < talkData.Length)
+            {
+                if (Input.GetMouseButtonUp(0))
+                {
+                    StopCoroutine(typeCorutine);
+                    talkText.text = talkData;
+                }
+            }
+            else
+            {
+                //여기에 다음 대사 넘김의 조건 추가
+                if (Input.GetMouseButtonUp(0))
+                {
+                    NextLine();
+                }
+            }
+        }
+    }
+
+    //대화 시작
+    public void StartDialog(int id)
+    {
+        isTalk = true;
+        dialogAnim.SetBool("isShow", isTalk);
+
+        talkID = id;
+        //NextLine(); //DialogBoxUp 애니메이션 종료 이벤트로 실행
+    }
+
+    //다음 대사 넘김
+    public void NextLine()
+    {
+        //첫 대사 직전 패널 스프라이트 변경 및 애니메이션 설정
+        if (talkIndex == 0)
+        {
+            dialogPanel.sprite = dialogPanelSprite[1];
+            characterAnim.SetBool("isTalkStart", isTalk);
+        }
+
+        //다음 대사 가져오기
+        var talkPortraitData = dialogData.getTalkData(talkID, talkIndex);
+
+        //대화 종료
+        if (talkPortraitData == null)
+        {
+            isTalk = false;
+            dialogAnim.SetBool("isShow", isTalk);
+            characterAnim.SetBool("isTalkStart", isTalk);
+
+            dialogPanel.sprite = dialogPanelSprite[0];
+            talkIndex = 0;
+            return;
+        }
+
+        //다음 대사 및 캐릭터 이미지 적용
+        talkData = talkPortraitData.Split('|')[0];
+        talkText.text = string.Empty;
+        characterImage.sprite = dialogData.getPortrait(int.Parse(talkPortraitData.Split('|')[1]));
+        typeCorutine = StartCoroutine(typeLine(talkData));
+        talkIndex++;
+    }
+
+    //대사 타이핑
+    private IEnumerator typeLine(string talkData)
+    {
+        foreach (char c in talkData.ToCharArray())
+        {
+            talkText.text += c;
+            yield return new WaitForSeconds(typeSpeed);
+        }
+    }
+}
