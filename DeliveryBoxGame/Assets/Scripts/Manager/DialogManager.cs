@@ -59,8 +59,7 @@ public class DialogManager : MonoBehaviour
     //대화 시작
     public void StartDialog(int id)
     {
-        isTalk = true;
-        dialogAnim.SetBool("isShow", isTalk);
+        dialogAnim.SetBool("isShow", true);
 
         talkID = id;
         //NextLine(); //DialogBoxUp 애니메이션 종료 이벤트로 실행
@@ -73,6 +72,8 @@ public class DialogManager : MonoBehaviour
         if (talkIndex == 0)
         {
             dialogPanel.sprite = dialogPanelSprite[1];
+
+            isTalk = true;
             characterAnim.SetBool("isTalkStart", isTalk);
         }
 
@@ -82,8 +83,8 @@ public class DialogManager : MonoBehaviour
         //대화 종료
         if (talkPortraitData == null)
         {
+            dialogAnim.SetBool("isShow", false);
             isTalk = false;
-            dialogAnim.SetBool("isShow", isTalk);
             characterAnim.SetBool("isTalkStart", isTalk);
 
             dialogPanel.sprite = dialogPanelSprite[0];
