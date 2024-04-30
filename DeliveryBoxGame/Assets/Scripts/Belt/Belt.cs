@@ -17,7 +17,7 @@ public class Belt : MonoBehaviour
 
     private Animator _beltAnimator;
 
-    private void Start()
+    void Start()
     {
         _beltManager = FindObjectOfType<BeltManager>();
         _boxManager = FindObjectOfType<BoxManager>();
@@ -28,7 +28,7 @@ public class Belt : MonoBehaviour
         gameObject.name = $"Belt {_beltNum++}";
     }
 
-    private void Update()
+    void Update()
     {
         //Debug.DrawRay(transform.position, transform.right, new Color(0, 1, 0));
         if (nextBelt == null)

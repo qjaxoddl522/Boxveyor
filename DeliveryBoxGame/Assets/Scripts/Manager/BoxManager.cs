@@ -22,13 +22,13 @@ public class BoxManager : MonoBehaviour
 
     public IObjectPool<BoxItem> boxPool; //오브젝트 풀
 
-    private void Awake()
+    void Awake()
     {
         boxPool = new ObjectPool<BoxItem>(CreateBox, GetBox, ReleaseBox, DestroyBox, maxSize:10);
         noFuncDefectSprite = noFuncDefectSprite.Concat(boxSprite).ToArray();
     }
 
-    private void Start()
+    void Start()
     {
         foreach (var belt in startBelt)
         {
