@@ -13,7 +13,7 @@ public class SceneLoader : MonoBehaviour
     public GameObject image; //화면 전환에 사용하는 이미지 오브젝트
     private static bool _isGameStart; //첫 실행인지 확인
 
-    public void Awake()
+    void Awake()
     {
         //첫 실행이면 
         if (!_isGameStart)

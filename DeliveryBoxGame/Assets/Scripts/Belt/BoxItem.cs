@@ -15,7 +15,7 @@ public class BoxItem : MonoBehaviour
     public GameObject waybill; //øÓº€¿Â
     public SpriteRenderer waybillRenderer;
 
-    private void Awake()
+    void Awake()
     {
         waybill = transform.GetChild(0).gameObject;
 

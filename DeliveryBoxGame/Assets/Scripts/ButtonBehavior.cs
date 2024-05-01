@@ -11,7 +11,7 @@ public class ButtonBehavior : MonoBehaviour
     private Button[] buttons; //씬에 존재하는 모든 버튼 객체
     private SceneLoader sceneLoader;
 
-    public void Awake()
+    void Awake()
     {
         buttons = FindObjectsOfType<Button>();
         sceneLoader = GameObject.Find("SceneLoader").GetComponent<SceneLoader>();
