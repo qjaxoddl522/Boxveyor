@@ -21,10 +21,17 @@ public class BeltMapManager : MonoBehaviour
     private int[] _dy = { 0, 0, 1 };
     private int[] _dr = { 0, 180, 270 };
 
-    void Start()
+    //배치할 프리팹
+    [SerializeField] private GameObject beltPrefab;
+    [SerializeField] private GameObject panelPrefab;
+    public BeltManager beltManager;
+    public BoxManager boxManager;
+
+    void Awake()
     {
         GenerateBeltMap();
         DebugBeltMap();
+        PlaceBeltMap();
     }
 
     private void GenerateBeltMap()
@@ -45,7 +52,6 @@ public class BeltMapManager : MonoBehaviour
         {
             //벨트 시작지점 설정
             beltMap[xStart, yStart][0] = 2;
-            Debug.Log(string.Join(" ", path));
         }
     }
 
@@ -112,8 +118,38 @@ public class BeltMapManager : MonoBehaviour
         return true;
     }
 
+    private void PlaceBeltMap()
+    {
+        for (int x = 0; x < width; x++)
+            for (int y = 0; y < height; y++)
+                if (beltMap[x, y].Count > 0)
+                    if (beltMap[x, y][0] <= 3)
+                    {
+                        var pos = new Vector3(x - (width / 2), -y + (height / 2), 0);
+                        var rot = Quaternion.Euler(0, 0, beltMap[x, y][1]);
+                        Instantiate(beltPrefab, pos, rot, beltManager.transform);
+
+                        //시작 지점
+                        if (beltMap[x, y][0] == 2)
+                        {
+                            pos = new Vector3(x - (width / 2), -y + (height / 2) + 1, 0);
+                            var startBelt = Instantiate(beltPrefab, pos, rot, beltManager.transform);
+                            boxManager.startBelt.Add(startBelt.GetComponent<Belt>());
+                        }
+
+                        //도착 지점
+                        else if (beltMap[x, y][0] == 3)
+                        {
+                            pos = new Vector3(x - (width / 2), -y + (height / 2) - 1, 0);
+                            var endBelt = Instantiate(beltPrefab, pos, rot, beltManager.transform);
+                            boxManager.endBelt.Add(endBelt.GetComponent<Belt>());
+                        }
+                    }
+    }
+
     private void DebugBeltMap()
     {
+        Debug.Log(string.Join(" ", path));
         for (int i = 0; i < beltMap.GetLength(1); i++)
         {
             List<string> rowContents = new List<string>();

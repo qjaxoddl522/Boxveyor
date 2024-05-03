@@ -2248,6 +2248,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1902538683796047198, guid: 2efd38d7b65477045a60228d1452f5bd, type: 3}
+      propertyPath: endBelt.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1902538683796047198, guid: 2efd38d7b65477045a60228d1452f5bd, type: 3}
+      propertyPath: startBelt.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1902538683796047198, guid: 2efd38d7b65477045a60228d1452f5bd, type: 3}
       propertyPath: endBelt.Array.data[0]
       value: 
       objectReference: {fileID: 2105894767}

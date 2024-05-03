@@ -12,8 +12,8 @@ public class BoxManager : MonoBehaviour
     public float boxSpawnInterval; //박스 생성 주기
     public float boxSpawnIntervalRandomRange; //박스 생성 주기 랜덤 시간
 
-    public Belt[] startBelt; //이 벨트에 박스가 생성됨
-    public Belt[] endBelt; //이 벨트에 도착하면 박스가 삭제됨
+    public List<Belt> startBelt; //이 벨트에 박스가 생성됨
+    public List<Belt> endBelt; //이 벨트에 도착하면 박스가 삭제됨
 
     public int[] boxIDArray; //존재 가능한 boxID 배열
     public Sprite[] boxSprite;
