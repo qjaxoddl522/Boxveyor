@@ -266,6 +266,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 371245613}
+  - component: {fileID: 371245616}
   - component: {fileID: 371245614}
   - component: {fileID: 371245615}
   m_Layer: 0
@@ -321,8 +322,21 @@ MonoBehaviour:
   height: 9
   beltPrefab: {fileID: 3345944318853313439, guid: c721d62b38b6d9a47af1a1e221188971, type: 3}
   panelPrefab: {fileID: 4600500950760822613, guid: e2ecc14f2488d1c47b090f03e539dbf9, type: 3}
+  classifierPrefab: {fileID: 7319084640314313935, guid: 241cd0ce27e725846ab9b66292f9f198, type: 3}
   beltManager: {fileID: 587078315}
   boxManager: {fileID: 437952817}
+--- !u!114 &371245616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 371245611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c2c785e3d803934eb38fa475168d79d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &437952817 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1902538683796047198, guid: 2efd38d7b65477045a60228d1452f5bd, type: 3}

@@ -6,57 +6,27 @@ using UnityEngine;
 
 public class Belt : MonoBehaviour
 {
-    private static int _beltNum = 0; //구분용 벨트 번호
-
     public Belt prevBelt = null; //연결되어 있는 이전 벨트
     public Belt nextBelt = null; //연결되어 있는 다음 벨트
     public BoxItem boxItem; //현재 들고있는 박스
     public bool isBoxOn; //현재 벨트 위에 박스가 있는지 확인
     public bool isBeltEnd; //자신이 끝자락 벨트인지 확인
 
-    private bool prevBeltFlag = false; //이전 벨트를 찾았는지에 대한 플래그 변수
+    protected BeltManager beltManager;
+    protected BoxManager boxManager;
 
-    private BeltManager beltManager;
-    private BoxManager boxManager;
-
-    private Animator beltAnimator;
-
-    void Start()
+    protected Animator beltAnimator;
+    protected virtual void Start()
     {
         beltManager = FindObjectOfType<BeltManager>();
         boxManager = FindObjectOfType<BoxManager>();
 
         beltAnimator = GetComponent<Animator>();
-
-        nextBelt = FindNextBelt();
-        gameObject.name = $"Belt {_beltNum++}";
     }
 
-    void Update()
+    protected virtual void Update()
     {
-        //Debug.DrawRay(transform.position, transform.right, new Color(0, 1, 0));
-        if (nextBelt == null)
-            nextBelt = FindNextBelt();
-        else if (nextBelt.prevBelt == null)
-            nextBelt.prevBelt = this;
-
-        //코너 벨트 스프라이트 관리
-        if (prevBelt != null && !prevBeltFlag)
-        {
-            //이전 벨트와의 각도차
-            int angle = (int)(transform.rotation.eulerAngles.z - prevBelt.transform.rotation.eulerAngles.z);
-            if (angle == 90 || angle == -270)
-            {
-                beltAnimator.SetTrigger("isCorner");
-            }
-            if (angle == -90 || angle == 270)
-            {
-                beltAnimator.SetTrigger("isCorner");
-                transform.localScale = new Vector3(transform.localScale.x, transform.localScale.y * -1, transform.localScale.z);
-            }
-            prevBeltFlag = true; //한 번만 실행되어야 함
-        }
-
+        //nextBelt로 박스 옮김
         if (boxItem != null && boxItem.box != null)
             StartCoroutine(StartBeltMove());
 
@@ -64,7 +34,7 @@ public class Belt : MonoBehaviour
     }
 
     //다음 벨트로 이동을 관할
-    private IEnumerator StartBeltMove()
+    protected IEnumerator StartBeltMove()
     {
         isBoxOn = true; //박스 이동중인 상태로 만듦
         
@@ -76,7 +46,7 @@ public class Belt : MonoBehaviour
 
                 nextBelt.isBoxOn = true; //다음 벨트를 미리 자리 차지하기
 
-                float step = beltManager.beltSpeed * Time.deltaTime;
+                var step = beltManager.beltSpeed * Time.deltaTime;
 
                 while (boxItem.box.transform.position != nextBeltPosition)
                 {
@@ -102,9 +72,9 @@ public class Belt : MonoBehaviour
     }
 
     //다음 벨트 찾기
-    private Belt FindNextBelt()
+    protected Belt FindNextBelt(Vector3 direction)
     {
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, transform.right, 1f);
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, 1f);
         if (hit.collider != null)
         {
             Belt belt = hit.collider.GetComponent<Belt>();
