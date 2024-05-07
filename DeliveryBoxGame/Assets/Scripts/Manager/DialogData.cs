@@ -17,7 +17,7 @@ public class DialogData : MonoBehaviour
     {
         //튜토리얼 관련
         talkData.Add(0, new string[] {
-            "뜌따... 뜌우따이 뜌따따 우땨야! 뜌따... 뜌우따이 뜌따따 우땨야!|0",
+            "테스트 중 입니다.|0",
             "Unity 고수가 될거야!|1"
         });
 

@@ -12,11 +12,11 @@ public class BeltMapManager : MonoBehaviour
     public int height; //세로
 
     //{벨트의 종류, 벨트의 종류에 따른 추가 정보들(다음 벨트의 방향 등), …}
-    //벨트의 종류: 일반 벨트(1) or 시작 지점(2) or 도착 지점(3) or 갈림길이 있는 벨트(4) or 패널이 있는 벨트(5)
+    //벨트의 종류: 일반 벨트(1) or 시작 지점(2) or 도착 지점(3) or 분류기(4) or 패널이 있는 벨트(5)
     private List<int>[,] beltMap;
 
-    //도착 지점 리스트 [x, y]
-    List<int> endPoint = new List<int>();
+    //도착 지점 리스트 [x 또는 y]
+    private List<int> endPoint = new List<int>();
 
     private int[] _dx = { -1, 0, 1 };
     private int[] _dy = { 0, 1, 0 };
@@ -51,11 +51,8 @@ public class BeltMapManager : MonoBehaviour
             //레벨 1
             case 1:
                 {
-                    //도착지점 수
-                    int endPointNum = 3;
-
-                    //분류기 배치
-                    int[] cls = AssignClassifier(1, 3, 3, 5, endPointNum);
+                    //2방향 분류기 배치
+                    int[] cls = AssignClassifier(1, 3, 3, 5, 2);
                     int clx = cls[0]; int cly = cls[1];
 
                     //시작 지점 설정
@@ -67,44 +64,48 @@ public class BeltMapManager : MonoBehaviour
                     if (!AssignBelt(stx, sty + 1, clx, cly))
                         Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
 
-                    //도착 지점 설정
-                    for (int i = 0; i < endPointNum; i++)
-                    {
-                        while (true)
-                        {
-                            int endx = Random.Range(0, width);
-                            if (!endPoint.Contains(endx)) //중복 방지
-                            {
-                                endPoint.Add(endx);
-                                beltMap[endPoint[i], height - 1].AddRange(new int[] { 3, 270 });
-                                break;
-                            }
-                        }
-                    }
-                    endPoint.Sort();
-
-                    //벨트 생성 순서 지정
-                    int[] beltOrderIndex = Enumerable.Range(0, endPointNum).ToArray();
-                    int[] differences = new int[endPointNum]; //endPoint와의 거리
-                    for (int i = 0; i < endPointNum; i++)
-                        differences[i] = Math.Abs(clx - endPoint[i]);
-                    Array.Sort(differences, beltOrderIndex); //dirfferences 배열대로 beltOrderIndex 정렬(내림차순)
-
-                    //분류기 ~ 도착 지점 벨트 생성
-                    foreach (int i in beltOrderIndex)
-                    {
-                        int nx = clx + _dx[beltMap[clx, cly][i + 1]];
-                        int ny = cly + _dy[beltMap[clx, cly][i + 1]];
-                        if (!AssignBelt(nx, ny, endPoint[i], height - 1))
-                        {
-                            Debug.Log(string.Join(", ", differences));
-                            Debug.Log(string.Join(", ", beltOrderIndex));
-                            Debug.Log("분류기 ~ " + i + "번 도착 지점 벨트 생성 중단됨");
-                        }
-                    }
-
+                    //2방향 분류기 ~ 도착 지점 벨트 생성
+                    AssignClassifierToEnd(clx, cly, 2, 0);
                     break;
                 }
+        }
+    }
+
+    //분류기부터 출구까지 연결
+    //bottomRight: 출구가 아래쪽이면 0 오른쪽이면 1
+    private void AssignClassifierToEnd(int clx, int cly, int endPointNum, int bottomRight)
+    {
+        //도착 지점 설정
+        while (endPoint.Count < endPointNum)
+        {
+            int endx = Random.Range(0, width);
+            int endy = height - 1;
+            if (beltMap[endx, endy].Count == 0)
+            {
+                endPoint.Add(endx);
+                beltMap[endx, endy].AddRange(new int[] { 3, 270, endPoint.Count });
+            }
+        }
+        endPoint.Sort();
+
+        //벨트 생성 순서 지정
+        int[] beltOrderIndex = Enumerable.Range(0, endPointNum).ToArray();
+        int[] differences = new int[endPointNum]; //endPoint와의 거리
+        for (int i = 0; i < endPointNum; i++)
+            differences[i] = Math.Abs(clx - endPoint[i]);
+        Array.Sort(differences, beltOrderIndex); //dirfferences 배열대로 beltOrderIndex 정렬(내림차순)
+
+        //분류기 ~ 도착 지점 벨트 생성
+        foreach (int i in beltOrderIndex)
+        {
+            int nx = clx + _dx[beltMap[clx, cly][i + 1]];
+            int ny = cly + _dy[beltMap[clx, cly][i + 1]];
+            if (!AssignBelt(nx, ny, endPoint[i], height - 1))
+            {
+                Debug.Log(string.Join(", ", differences));
+                Debug.Log(string.Join(", ", beltOrderIndex));
+                Debug.Log("분류기 ~ " + i + "번 도착 지점 벨트 생성 중단됨");
+            }
         }
     }
 
@@ -128,6 +129,7 @@ public class BeltMapManager : MonoBehaviour
         while (order.Count > rotNum)
             order.Remove(Random.Range(0, order.Count));
         beltMap[cx, cy].AddRange(order);
+
         //분류기 주변 벨트 생성 방지
         for (int i = 0; i < order.Count; i++)
             beltMap[cx + _dx[order[i]], cy + _dy[order[i]]].Add(5); //더미 값 추가하여 벨트 배치 방지
@@ -175,7 +177,7 @@ public class BeltMapManager : MonoBehaviour
                     //올바른 경로면 지우는 과정 생략
                     return true;
 
-                beltMap[x, y] = new List<int>();
+                beltMap[x, y].Clear();
             }
         }
         return false;
