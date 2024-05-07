@@ -24,7 +24,7 @@ public class BeltNormal : Belt
         else if (nextBelt.prevBelt == null)
             nextBelt.prevBelt = this;
 
-        //코너 벨트 스프라이트 관리
+        //코너 벨트 애니메이션 관리
         if (prevBelt != null && !prevBeltFlag)
         {
             //이전 벨트와의 각도차

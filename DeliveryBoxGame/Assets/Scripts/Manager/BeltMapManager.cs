@@ -15,12 +15,12 @@ public class BeltMapManager : MonoBehaviour
     //벨트의 종류: 일반 벨트(1) or 시작 지점(2) or 도착 지점(3) or 갈림길이 있는 벨트(4) or 패널이 있는 벨트(5)
     private List<int>[,] beltMap;
 
-    //튜플 형태의 경로를 담는 리스트 {x, y, 방향}
-    private List<Tuple<int, int, int>> path = new List<Tuple<int, int, int>>();
+    //도착 지점 리스트 [x, y]
+    List<int> endPoint = new List<int>();
 
-    private int[] _dx = { 1, -1, 0 };
-    private int[] _dy = { 0, 0, 1 };
-    private int[] _dr = { 0, 180, 270 }; //오른쪽, 왼쪽, 아래
+    private int[] _dx = { -1, 0, 1 };
+    private int[] _dy = { 0, 1, 0 };
+    private int[] _dr = { 180, 270, 0 }; //왼쪽, 아래, 오른쪽
 
     //배치할 프리팹
     [SerializeField] private GameObject beltPrefab;
@@ -51,17 +51,57 @@ public class BeltMapManager : MonoBehaviour
             //레벨 1
             case 1:
                 {
+                    //도착지점 수
+                    int endPointNum = 3;
+
                     //분류기 배치
-                    int[] cls;
-                    cls = AssignClassifier(1, 3, 3, 6, 2);
+                    int[] cls = AssignClassifier(1, 3, 3, 5, endPointNum);
+                    int clx = cls[0]; int cly = cls[1];
 
                     //시작 지점 설정
-                    int stx = Random.Range(0, width), sty = 0;
+                    int stx, sty;
+                    stx = Random.Range(0, width); sty = 0;
                     beltMap[stx, sty].AddRange(new int[] { 2, 270 });
 
                     //시작 지점 ~ 분류기 벨트 생성
-                    if (!AssignBelt(stx, sty+1, cls[0], cls[1]))
-                        Debug.Log("시작지점 ~ 분류기 벨트 생성 중단됨");
+                    if (!AssignBelt(stx, sty + 1, clx, cly))
+                        Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
+
+                    //도착 지점 설정
+                    for (int i = 0; i < endPointNum; i++)
+                    {
+                        while (true)
+                        {
+                            int endx = Random.Range(0, width);
+                            if (!endPoint.Contains(endx)) //중복 방지
+                            {
+                                endPoint.Add(endx);
+                                beltMap[endPoint[i], height - 1].AddRange(new int[] { 3, 270 });
+                                break;
+                            }
+                        }
+                    }
+                    endPoint.Sort();
+
+                    //벨트 생성 순서 지정
+                    int[] beltOrderIndex = Enumerable.Range(0, endPointNum).ToArray();
+                    int[] differences = new int[endPointNum]; //endPoint와의 거리
+                    for (int i = 0; i < endPointNum; i++)
+                        differences[i] = Math.Abs(clx - endPoint[i]);
+                    Array.Sort(differences, beltOrderIndex); //dirfferences 배열대로 beltOrderIndex 정렬(내림차순)
+
+                    //분류기 ~ 도착 지점 벨트 생성
+                    foreach (int i in beltOrderIndex)
+                    {
+                        int nx = clx + _dx[beltMap[clx, cly][i + 1]];
+                        int ny = cly + _dy[beltMap[clx, cly][i + 1]];
+                        if (!AssignBelt(nx, ny, endPoint[i], height - 1))
+                        {
+                            Debug.Log(string.Join(", ", differences));
+                            Debug.Log(string.Join(", ", beltOrderIndex));
+                            Debug.Log("분류기 ~ " + i + "번 도착 지점 벨트 생성 중단됨");
+                        }
+                    }
 
                     break;
                 }
@@ -70,17 +110,28 @@ public class BeltMapManager : MonoBehaviour
 
     private int[] AssignClassifier(int x1, int y1, int x2, int y2, int rotNum) //(x y 범위, 분류기 방향의 수(2 또는 3))
     {
+        //분류기 위치 지정
         int cx, cy;
         while (true)
         {
             cx = Random.Range(x1, x2 + 1);
             cy = Random.Range(y1, y2 + 1);
 
-            if (beltMap[cx, cy].Count == 0){
-                beltMap[cx, cy].AddRange(new int[] { 4, rotNum });
+            if (beltMap[cx, cy].Count == 0) {
+                beltMap[cx, cy].Add(4);
                 break;
             }
         }
+
+        //분류기 출구 추가
+        List<int> order = Enumerable.Range(0, _dr.Length).ToList();
+        while (order.Count > rotNum)
+            order.Remove(Random.Range(0, order.Count));
+        beltMap[cx, cy].AddRange(order);
+        //분류기 주변 벨트 생성 방지
+        for (int i = 0; i < order.Count; i++)
+            beltMap[cx + _dx[order[i]], cy + _dy[order[i]]].Add(5); //더미 값 추가하여 벨트 배치 방지
+
         return new int[] { cx, cy };
     }
 
@@ -90,8 +141,6 @@ public class BeltMapManager : MonoBehaviour
         //목표지점이면 백트래킹 종료
         if (x == aimx && y == aimy)
         {
-            //beltMap[x, y].AddRange(new int[] { 3, 270 });
-            path.Add(Tuple.Create(x, y, 270));
             return true;
         }
 
@@ -99,14 +148,15 @@ public class BeltMapManager : MonoBehaviour
         //order = ShuffleArray(Enumerable.Range(0, _dr.Length).ToList()); //오른쪽, 왼쪽, 아래 중 랜덤
 
         //목표지점에 가까워지는 방향을 추가한 후 순서를 섞음
-        //목표지점이 현재보다 오른쪽에 있으면 오른쪽 추가
-        if (x < aimx)
-            order.Add(0);
         //목표지점이 현재보다 왼쪽에 있으면 왼쪽 추가
         if (x > aimx)
+            order.Add(0);
+        //목표지점-1이 현재보다 아래에 있거나 도착지점 바로 직전이면 아래 추가
+        //(도착 지점을 항상 위쪽에서 내려오게 만들기 위함)
+        if (y < aimy-1 || (y == aimy-1 && x == aimx))
             order.Add(1);
-        //목표지점이 현재보다 아래에 있으면 아래 추가
-        if (y < aimy)
+        //목표지점이 현재보다 오른쪽에 있으면 오른쪽 추가
+        if (x < aimx)
             order.Add(2);
         order = ShuffleArray(order);
         
@@ -119,15 +169,13 @@ public class BeltMapManager : MonoBehaviour
             //다음 위치 유효칸 확인
             if (IsValid(nx, ny, aimx, aimy))
             {
-                beltMap[x, y].AddRange(new int[] { 1, nrot });
-                path.Add(Tuple.Create(x, y, nrot));
+                beltMap[x, y] = new List<int> { 1, nrot };
 
                 if (AssignBelt(nx, ny, aimx, aimy))
                     //올바른 경로면 지우는 과정 생략
                     return true;
 
                 beltMap[x, y] = new List<int>();
-                path.RemoveAt(path.Count - 1);
             }
         }
         return false;
@@ -195,7 +243,6 @@ public class BeltMapManager : MonoBehaviour
 
     private void DebugBeltMap()
     {
-        Debug.Log(string.Join(" ", path));
         for (int i = 0; i < beltMap.GetLength(1); i++)
         {
             List<string> rowContents = new List<string>();
