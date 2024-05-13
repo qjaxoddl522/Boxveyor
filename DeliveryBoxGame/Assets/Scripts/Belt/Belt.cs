@@ -46,10 +46,10 @@ public class Belt : MonoBehaviour
 
                 nextBelt.isBoxOn = true; //다음 벨트를 미리 자리 차지하기
 
-                var step = beltManager.beltSpeed * Time.deltaTime;
-
                 while (boxItem.box.transform.position != nextBeltPosition)
                 {
+                    var step = beltManager.beltSpeed * Time.deltaTime;
+
                     boxItem.box.transform.position =
                         Vector2.MoveTowards(boxItem.transform.position, nextBeltPosition, step);
 

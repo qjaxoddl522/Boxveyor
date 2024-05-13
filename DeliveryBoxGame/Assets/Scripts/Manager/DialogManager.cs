@@ -29,7 +29,7 @@ public class DialogManager : MonoBehaviour
     void Start()
     {
         talkText.text = string.Empty;
-        StartDialog(0);
+        //StartDialog(0);
     }
 
     void Update()

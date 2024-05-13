@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using Unity.VisualScripting;
 using UnityEngine;
 using Random = UnityEngine.Random; //System의 Random과 겹치는 오류가 발생하여 정정함
@@ -14,9 +15,6 @@ public class BeltMapManager : MonoBehaviour
     //{벨트의 종류, 벨트의 종류에 따른 추가 정보들(다음 벨트의 방향 등), …}
     //벨트의 종류: 일반 벨트(1) or 시작 지점(2) or 도착 지점(3) or 분류기(4) or 패널이 있는 벨트(5)
     private List<int>[,] beltMap;
-
-    //도착 지점 리스트 [x 또는 y]
-    private List<int> endPoint = new List<int>();
 
     private int[] _dx = { -1, 0, 1 };
     private int[] _dy = { 0, 1, 0 };
@@ -46,31 +44,110 @@ public class BeltMapManager : MonoBehaviour
                 //기본값 빈 리스트
                 beltMap[i, j] = new List<int>();
 
+        //시작 지점 리스트
+
+        //분류기의 위치 리스트
+        List<int[]> cls = new List<int[]>();
+
+        //도착 지점 리스트 [x, y, 0=좌측출구 1=하단출구 2=우측출구]
+        List<List<int[]>> endPoint = new List<List<int[]>>();
+
         switch (GameManager.gameLevel) 
         {
             //레벨 1
             case 1:
                 {
-                    //2방향 분류기 배치
-                    int[] cls = AssignClassifier(1, 3, 3, 5, 2);
-                    int clx = cls[0]; int cly = cls[1];
-
-                    //시작 지점 설정
+                    //시작 지점 생성
                     int stx, sty;
                     stx = Random.Range(0, width); sty = 0;
                     beltMap[stx, sty].AddRange(new int[] { 2, 270 });
+
+                    //2방향 분류기 배치
+                    cls.Add(AssignClassifier(1, 3, 3, 5, 2));
+                    int clx = cls[0][0]; int cly = cls[0][1];
 
                     //시작 지점 ~ 분류기 벨트 생성
                     if (!AssignBelt(stx, sty + 1, clx, cly))
                         Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
 
+                    //도착 지점 생성(하단)
+                    endPoint.Add(AssignEndPoint(1));
+
                     //2방향 분류기 ~ 도착 지점 벨트 생성
-                    AssignClassifierToEnd(clx, cly, 2, 0);
+                    AssignClassifierEndToOther(clx, cly, endPoint[0], new List<int> { 0, 2 });
+
+                    break;
+                }
+            //레벨 2
+            case 2:
+                {
+                    
+                    break;
+                }
+            //레벨 3
+            case 3:
+                {
+                    //시작 지점 설정
+                    int stx, sty;
+                    stx = Random.Range(0, width); sty = 0;
+                    beltMap[stx, sty].AddRange(new int[] { 2, 270 });
+
+                    //첫 번째 2방향 분류기 배치
+                    cls.Add(AssignClassifier(1, 2, 3, 3, 2));
+                    int cl1x = cls[0][0]; int cl1y = cls[0][1];
+
+                    //시작 지점 ~ 첫 번째 분류기 벨트 생성
+                    if (!AssignBelt(stx, sty + 1, cl1x, cl1y))
+                        Debug.Log("시작 지점 ~ 분류기1 벨트 생성 중단됨");
+
+                    //두 번째 2방향 분류기 배치
+                    cls.Add(AssignClassifier(1, 4, 3, 6, 2));
+                    int cl2x = cls[1][0]; int cl2y = cls[1][1];
+
+                    //두 번째 2방향 분류기 ~ 도착 지점 벨트 생성
+                    //AssignClassifierToEnd(cl2x, cl2y, 2, 0);
+
                     break;
                 }
         }
     }
 
+    //분류기 x, y좌표, 목적지 좌표 리스트, 사용하는 분류기 출구 번호
+    private void AssignClassifierEndToOther(int clx, int cly, List<int[]> endPoint, List<int> clsEnd)
+    {
+        
+    }
+
+    //도착 지점 생성 후 정보가 담긴 리스트 반환
+    private List<int[]> AssignEndPoint(int endIdx) //0=좌측출구 1=하단출구 2=우측출구
+    {
+        List<int[]> endPoint = new List<int[]>();
+        int edx, edy;
+        while (endPoint.Count < 3)
+        {
+            edx = Random.Range(0, width);
+            edy = height - 1;
+            if (beltMap[edx, edy].Count == 0)
+            {
+                endPoint.Add(new int[] { edx, edy, endIdx });
+                beltMap[edx, edy].AddRange(new int[] { 3, _dr[endIdx], endPoint.Count });
+            }
+        }
+
+        //x좌표 오름차순 후 같으면 y좌표 내림차순 정렬
+        Comparison<int[]> comp = (x, y) =>//좌측출구일 경우 y좌표 오름차순 정렬해야함
+        {
+            int result = x[0].CompareTo(y[0]);
+            if (result == 0)
+                result = y[1].CompareTo(x[1]);
+            return result;
+        };
+        endPoint.Sort(comp);
+
+        return endPoint;
+    }
+
+    /*
     //분류기부터 출구까지 연결
     //bottomRight: 출구가 아래쪽이면 0 오른쪽이면 1
     private void AssignClassifierToEnd(int clx, int cly, int endPointNum, int bottomRight)
@@ -107,7 +184,7 @@ public class BeltMapManager : MonoBehaviour
                 Debug.Log("분류기 ~ " + i + "번 도착 지점 벨트 생성 중단됨");
             }
         }
-    }
+    }*/
 
     private int[] AssignClassifier(int x1, int y1, int x2, int y2, int rotNum) //(x y 범위, 분류기 방향의 수(2 또는 3))
     {
@@ -125,9 +202,9 @@ public class BeltMapManager : MonoBehaviour
         }
 
         //분류기 출구 추가
-        List<int> order = Enumerable.Range(0, _dr.Length).ToList();
+        List<int> order = new List<int> { 0, 1, 2 };
         while (order.Count > rotNum)
-            order.Remove(Random.Range(0, order.Count));
+            order.Remove(1);
         beltMap[cx, cy].AddRange(order);
 
         //분류기 주변 벨트 생성 방지
@@ -153,9 +230,8 @@ public class BeltMapManager : MonoBehaviour
         //목표지점이 현재보다 왼쪽에 있으면 왼쪽 추가
         if (x > aimx)
             order.Add(0);
-        //목표지점-1이 현재보다 아래에 있거나 도착지점 바로 직전이면 아래 추가
-        //(도착 지점을 항상 위쪽에서 내려오게 만들기 위함)
-        if (y < aimy-1 || (y == aimy-1 && x == aimx))
+        //목표지점이 현재보다 아래에 있으면 아래 추가
+        if (y < aimy)
             order.Add(1);
         //목표지점이 현재보다 오른쪽에 있으면 오른쪽 추가
         if (x < aimx)
@@ -227,10 +303,11 @@ public class BeltMapManager : MonoBehaviour
                             boxManager.startBelt.Add(startBelt.GetComponent<Belt>());
                         }
 
-                        //도착 지점(아래쪽에 박스 삭제 벨트)
+                        //도착 지점(진행 방향으로 박스 삭제 벨트)
                         else if (beltMap[x, y][0] == 3)
                         {
-                            pos = new Vector3(x - (width / 2), -y + (height / 2) - 1, 0);
+                            int idx = Array.IndexOf(_dr, rot); //진행 방향의 인덱스를 찾아 pos에 반영한다
+                            pos = new Vector3(x - (width / 2) + _dx[idx], -y + (height / 2) + _dy[idx], 0);
                             var endBelt = Instantiate(beltPrefab, pos, rot, beltManager.transform);
                             boxManager.endBelt.Add(endBelt.GetComponent<Belt>());
                         }
