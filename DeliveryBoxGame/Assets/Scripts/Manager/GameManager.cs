@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    public static int gameLevel = 1; //게임 난이도(n일차에 따라 변화)
+    public static int gameLevel = 3; //게임 난이도(n일차에 따라 변화)
 
     void Awake()
     {
