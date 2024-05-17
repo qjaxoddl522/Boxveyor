@@ -52,7 +52,7 @@ public class BeltMapManager : MonoBehaviour
         //분류기의 위치 리스트
         List<int[]> cls = new List<int[]>();
 
-        //도착 지점 리스트를 분류기별로 구분 [x, y, 0=좌측출구 1=하단출구 2=우측출구 3=다른분류기입구]
+        //도착 지점 리스트를 분류기별로 구분 [x, y, 패널이 필요한 벨트 여부]
         List<List<int[]>> endPoint = new List<List<int[]>>();
 
         switch (GameManager.gameLevel) 
@@ -124,15 +124,15 @@ public class BeltMapManager : MonoBehaviour
                     int cl1x = cls[0][0]; int cl1y = cls[0][1];
 
                     //시작 지점 ~ 첫 번째 분류기 벨트 생성
-                    if (!AssignBelt(stx, sty + 1, cl1x, cl1y, true))
+                    if (!AssignBelt(stx, sty + 1, cl1x, cl1y, false))
                         Debug.Log("시작 지점 ~ 분류기1 벨트 생성 중단됨");
 
                     //두 번째 2방향 분류기 배치
                     cls.Add(AssignClassifier(1, 5, 2, 6, new int[] { 0, 2 }));
                     int cl2x = cls[1][0]; int cl2y = cls[1][1];
 
-                    //첫 번째 분류기 출구와 이을 두 번째 분류기 입구 추가
-                    endPoint[0].Add(new int[] { cl2x, cl2y });
+                    //첫 번째 분류기 출구와 이을 두 번째 분류기 입구 추가 + 패널
+                    endPoint[0].Add(new int[] { cl2x, cl2y, 1 });
 
                     //첫 번째 2방향 분류기 ~ 도착 지점 + 두 번째 분류기 벨트 생성
                     AssignClassifierEndToOther(cl1x, cl1y, endPoint[0]);
@@ -159,7 +159,7 @@ public class BeltMapManager : MonoBehaviour
         };
         endPoint.Sort(comp);
 
-        //벨트 생성 순서 정정
+        //벨트 생성 순서 정렬
         int[] beltOrderIndex = Enumerable.Range(0, endPoint.Count).ToArray();
         int[] diff = new int[endPoint.Count]; //각 endPoint와의 거리
         for (int i = 0; i < endPoint.Count; i++)
@@ -171,7 +171,7 @@ public class BeltMapManager : MonoBehaviour
         {
             int nx = clx + _dx[beltMap[clx, cly][i + 1]];
             int ny = cly + _dy[beltMap[clx, cly][i + 1]];
-            if (!AssignBelt(nx, ny, endPoint[i][0], endPoint[i][1], false))
+            if (!AssignBelt(nx, ny, endPoint[i][0], endPoint[i][1], endPoint[i][2] == 1))
             {
                 Debug.Log(string.Join(", ", diff));
                 Debug.Log(string.Join(", ", beltOrderIndex));
@@ -192,11 +192,10 @@ public class BeltMapManager : MonoBehaviour
             edy = Random.Range(y1, y2 + 1);
             if (beltMap[edx, edy].Count == 0)
             {
-                endPoint.Add(new int[] { edx, edy });
+                endPoint.Add(new int[] { edx, edy, 0 });
                 beltMap[edx, edy].AddRange(new int[] { 3, _dr[endIdx], endPoint.Count - 1 });
             }
         }
-
         return endPoint;
     }
 
@@ -231,6 +230,13 @@ public class BeltMapManager : MonoBehaviour
         //목표지점이면 백트래킹 종료
         if (x == aimx && y == aimy)
         {
+            //패널이 필요한 경로일 경우 벨트를 변경한다
+            if (isPanel) 
+            {
+                int[] panelLoc = path[path.Count - 2];
+                beltMap[panelLoc[0], panelLoc[1]][0] = 4;
+            }
+            path.Clear();
             return true;
         }
 
@@ -303,32 +309,39 @@ public class BeltMapManager : MonoBehaviour
                 if (beltMap[x, y].Count > 0)
                 {
                     var pos = new Vector3(x - (width / 2), -y + (height / 2), 0);
-                    if (beltMap[x, y][0] <= 4) //일반, 시작, 도작 벨트, 패널이 있는 벨트
+                    var type = beltMap[x, y][0];
+                    if (type <= 4) //일반, 시작, 도작 벨트, 패널이 있는 벨트
                     {
                         var rot = Quaternion.Euler(0, 0, beltMap[x, y][1]);
-                        Instantiate(beltPrefab, pos, rot, beltManager.transform);
+                        var posBelt = Instantiate(beltPrefab, pos, rot, beltManager.transform).GetComponent<Belt>();
 
                         //시작 지점(위쪽에 박스 생성 벨트)
-                        if (beltMap[x, y][0] == 2)
+                        if (type == 2)
                         {
-                            pos = new Vector3(x - (width / 2), -y + (height / 2) + 1, 0);
+                            pos = new Vector3(x - (width / 2), -(y - (height / 2) - 1), 0);
                             var startBelt = Instantiate(beltPrefab, pos, rot, beltManager.transform);
                             boxManager.startBelt.Add(startBelt.GetComponent<Belt>());
                         }
 
                         //도착 지점(진행 방향으로 박스 삭제 벨트)
-                        else if (beltMap[x, y][0] == 3)
+                        else if (type == 3)
                         {
                             int idx = Array.IndexOf(_dr, beltMap[x, y][1]); //진행 방향의 인덱스를 찾아 pos에 반영
                             pos = new Vector3(x - (width / 2) + _dx[idx], -(y - (height / 2) + _dy[idx]), 0);
                             var endBelt = Instantiate(beltPrefab, pos, rot, beltManager.transform);
                             boxManager.endBelt.Add(endBelt.GetComponent<Belt>());
                         }
+
+                        //패널 추가
+                        else if (type == 4)
+                        {
+                            var panel = Instantiate(panelPrefab, pos, Quaternion.identity, beltManager.transform).GetComponent<Panel>();
+                        }
                     }
-                    else if (beltMap[x, y][0] == 5) //분류기
+                    else if (type == 5) //분류기
                     {
-                        var classifier = Instantiate(classifierPrefab, pos, Quaternion.identity, beltManager.transform);
-                        //beltMap[x, y][1] 선택 각도의 수
+                        var classifier = Instantiate(classifierPrefab, pos, Quaternion.identity, beltManager.transform).GetComponent<BeltClassifier>();
+                        classifier.nextBeltDirection = beltMap[x, y].Skip(1).Select(idx => _dr[idx]).ToList();
                     }
                 }
     }

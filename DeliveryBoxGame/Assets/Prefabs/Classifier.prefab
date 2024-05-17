@@ -52,6 +52,7 @@ MonoBehaviour:
   boxItem: {fileID: 0}
   isBoxOn: 0
   isBeltEnd: 0
+  nextBeltList: []
 --- !u!95 &4902442499208363523
 Animator:
   serializedVersion: 5
