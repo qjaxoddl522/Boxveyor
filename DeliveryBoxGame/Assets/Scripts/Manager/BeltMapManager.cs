@@ -33,7 +33,7 @@ public class BeltMapManager : MonoBehaviour
     void Awake()
     {
         GenerateBeltMap();
-        DebugBeltMap();
+        //DebugBeltMap();
         PlaceBeltMap();
     }
 
