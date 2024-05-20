@@ -57,8 +57,7 @@ public class BeltMapManager : MonoBehaviour
 
         switch (GameManager.gameLevel) 
         {
-            //레벨 1
-            case 1:
+            case 100: //운송장 확인하는 2방향 분류
                 {
                     //시작 지점 생성
                     int stx, sty;
@@ -69,7 +68,7 @@ public class BeltMapManager : MonoBehaviour
                     endPoint.Add(AssignEndPoint(0, height - 1, width - 1, height - 1, 2, 1));
 
                     //2방향 분류기 배치
-                    cls.Add(AssignClassifier(1, 3, 3, 5, new int[] { 0, 2 }));
+                    cls.Add(AssignClassifier(1, 4, 3, 5, new int[] { 0, 2 }));
                     int clx = cls[0][0]; int cly = cls[0][1];
 
                     //시작 지점 ~ 분류기 벨트 생성
@@ -81,8 +80,7 @@ public class BeltMapManager : MonoBehaviour
 
                     break;
                 }
-            //레벨 2
-            case 2:
+            case 200: //3방향 분류
                 {
                     //시작 지점 생성
                     int stx, sty;
@@ -93,7 +91,7 @@ public class BeltMapManager : MonoBehaviour
                     endPoint.Add(AssignEndPoint(0, height - 1, width - 1, height - 1, 3, 1));
 
                     //3방향 분류기 배치
-                    cls.Add(AssignClassifier(1, 3, 3, 5, new int[] { 0, 1, 2 }));
+                    cls.Add(AssignClassifier(1, 4, 3, 5, new int[] { 0, 1, 2 }));
                     int clx = cls[0][0]; int cly = cls[0][1];
 
                     //시작 지점 ~ 분류기 벨트 생성
@@ -105,8 +103,7 @@ public class BeltMapManager : MonoBehaviour
 
                     break;
                 }
-            //레벨 3
-            case 3:
+            case 301: //불량확인 2분류 후 스캐너 사용 2방향 분류
                 {
                     //시작 지점 설정
                     int stx, sty;
@@ -131,7 +128,7 @@ public class BeltMapManager : MonoBehaviour
                     cls.Add(AssignClassifier(1, 5, 2, 6, new int[] { 0, 2 }));
                     int cl2x = cls[1][0]; int cl2y = cls[1][1];
 
-                    //첫 번째 분류기 출구와 이을 두 번째 분류기 입구 추가 + 패널
+                    //첫 번째 분류기 출구와 이을 두 번째 분류기 입구 추가 + 스캐너
                     endPoint[0].Add(new int[] { cl2x, cl2y, 1 });
 
                     //첫 번째 2방향 분류기 ~ 도착 지점 + 두 번째 분류기 벨트 생성

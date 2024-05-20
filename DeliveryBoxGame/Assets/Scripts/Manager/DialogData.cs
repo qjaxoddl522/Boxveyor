@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
-using static UnityEditor.Timeline.TimelinePlaybackControls;
 
 public class DialogData : MonoBehaviour
 {
@@ -17,7 +16,7 @@ public class DialogData : MonoBehaviour
         ReadCSVData();
     }
 
-    void ReadCSVData()
+    private void ReadCSVData()
     {
         //불러오면서 마지막줄 공백 제거
         string csvRawText = csvFile.text.Substring(0, csvFile.text.Length - 1);

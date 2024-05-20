@@ -8,6 +8,7 @@ using UnityEngine.UI;
 public class DialogManager : MonoBehaviour
 {
     public DialogData dialogData; //대화 데이터 클래스
+    public GameStartManager gameStartManager; //게임 시작 매니저(애니메이션 종료 후 패널 등장 이벤트 전달)
 
     public Animator dialogAnim; //대화창 애니메이터
     public Image dialogPanel; //현재 대화창 이미지 UI
@@ -29,7 +30,7 @@ public class DialogManager : MonoBehaviour
     void Start()
     {
         talkText.text = string.Empty;
-        StartDialog(1);
+        StartDialog(GameManager.gameLevel);
     }
 
     void Update()
@@ -108,5 +109,11 @@ public class DialogManager : MonoBehaviour
             talkText.text += c;
             yield return new WaitForSeconds(typeSpeed);
         }
+    }
+
+    //가이드 패널 등장
+    public void ShowPanel()
+    {
+        gameStartManager.ShowPanel();
     }
 }
