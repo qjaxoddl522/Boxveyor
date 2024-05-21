@@ -1,23 +1,42 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameStartManager : MonoBehaviour
 {
-    private Animator StartPanelAnim;
+    //csv 파일
+    [SerializeField] private TextAsset conditionDataCsvFile;
+    private Dictionary<int, string[]> conditionData = new Dictionary<int, string[]>();
+
+    private Animator startPanelAnim;
+    [SerializeField] private TextMeshProUGUI conditionText;
+    [SerializeField] private Button startButton;
 
     void Awake()
     {
-        StartPanelAnim = GetComponent<Animator>();
+        startPanelAnim = GetComponent<Animator>();
+        conditionData = GameManager.ReadCSVData(conditionDataCsvFile);
     }
 
     public void ShowPanel()
     {
-        StartPanelAnim.SetBool("isShow", true);
+        startPanelAnim.SetBool("isShow", true);
     }
 
     public void ShowGUI()
     {
-        Debug.Log("텍스트, 버튼 활성화");
+        string conditionString = string.Empty;
+        foreach (var condition in conditionData[GameManager.gameLevel])
+        {
+            conditionString += condition.ToString() + "\n";
+        }
+        //마지막 엔터는 제외
+        conditionText.text = conditionString.Substring(0, conditionString.Length - 1);
+
+        conditionText.gameObject.SetActive(true);
+        startButton.gameObject.SetActive(true);
     }
 }
