@@ -29,9 +29,9 @@ public class GameStartManager : MonoBehaviour
     public void ShowGUI()
     {
         string conditionString = string.Empty;
-        foreach (var condition in conditionData[GameManager.gameLevel])
+        for (int i = 0; i < conditionData[GameManager.gameLevel].Length; i++)
         {
-            conditionString += condition.ToString() + "\n";
+            conditionString += $"{i+1}. {conditionData[GameManager.gameLevel][i]}\n";
         }
         //마지막 엔터는 제외
         conditionText.text = conditionString.Substring(0, conditionString.Length - 1);

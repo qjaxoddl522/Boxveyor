@@ -29,9 +29,9 @@ public class Panel : MonoBehaviour
                 var id = connectedBelt.boxItem.boxID;
                 if (id < 10)
                 { //일반 박스
-                    _screenRenderer.sprite = screenSprite[id - 1];
+                    _screenRenderer.sprite = screenSprite[id];
                 }
-                else
+                else if (id >= 10 && id < 20)
                 { //불량물
                     _screenRenderer.sprite = screenSprite[3];
                 }

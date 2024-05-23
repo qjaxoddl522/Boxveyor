@@ -1,11 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    public static int gameLevel = 300; //게임 ID(n일차에 따라 변화)
+    public static int gameLevel = 100; //게임 ID(n일차에 따라 변화)
 
     void Awake()
     {
@@ -31,10 +32,11 @@ public class GameManager : MonoBehaviour
         List<string> stringList = new List<string>();
 
         string[] rows = csvRawText.Split('\n');
+
         //맨 윗줄은 제외
         for (int i = 1; i < rows.Length; i++)
         {
-            //콤마로 분리된 배열
+            //콤마 분리 배열
             string[] rowValues = rows[i].Split(',');
 
             if (!string.IsNullOrWhiteSpace(rowValues[0]))
@@ -51,9 +53,9 @@ public class GameManager : MonoBehaviour
             {
                 //초상화가 포함된 대사
                 if (rowValues.Length > 2)
-                    stringList.Add($"{rowValues[2]}|{rowValues[1]}");
+                    stringList.Add($"{rowValues[2].Replace(";", ",")}|{rowValues[1]}");
                 else
-                    stringList.Add(rowValues[1]);
+                    stringList.Add(rowValues[1].Replace(";", ","));
             }
         }
         //마지막 대화는 따로 추가
