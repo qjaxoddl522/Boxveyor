@@ -4,6 +4,7 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using DG.Tweening;
 
 public class GameStartManager : MonoBehaviour
 {
@@ -11,9 +12,15 @@ public class GameStartManager : MonoBehaviour
     [SerializeField] private TextAsset conditionDataCsvFile;
     private Dictionary<int, string[]> conditionData = new Dictionary<int, string[]>();
 
+    [SerializeField] private BoxManager boxManager;
+
     private Animator startPanelAnim;
     [SerializeField] private TextMeshProUGUI conditionText;
     [SerializeField] private Button startButton;
+
+    //게임 시작 연출 관련
+    [SerializeField] private Image darkImage;
+    [SerializeField] private RectTransform lampRectTransform;
 
     void Awake()
     {
@@ -38,5 +45,21 @@ public class GameStartManager : MonoBehaviour
 
         conditionText.gameObject.SetActive(true);
         startButton.gameObject.SetActive(true);
+    }
+
+    //버튼 클릭 시 실행
+    public void HidePanelGUI()
+    {
+        conditionText.gameObject.SetActive(false);
+        startButton.gameObject.SetActive(false);
+
+        startPanelAnim.SetBool("isShow", false);
+    }
+
+    //애니메이션 종료 시 실행
+    public void StartLightOn()
+    {
+        lampRectTransform.DOAnchorPosY(74, 1f);
+        //boxManager.StartSpawnBox();
     }
 }

@@ -28,14 +28,6 @@ public class BoxManager : MonoBehaviour
 
     void Start()
     {
-        if (startBeltList.Count > 0)
-        {
-            foreach (var belt in startBeltList)
-            {
-                StartCoroutine(SpawnBoxPrefab(belt, belt.createBoxIDArray));
-            }
-        }
-
         if (endBeltList.Count > 0)
         {
             foreach (var belt in endBeltList)
@@ -45,12 +37,18 @@ public class BoxManager : MonoBehaviour
         }
     }
 
+    public void StartSpawnBox()
+    {
+        foreach (var belt in startBeltList)
+        {
+            StartCoroutine(SpawnBoxPrefab(belt, belt.createBoxIDArray));
+        }
+    }
+
     public IEnumerator SpawnBoxPrefab(Belt belt, int[] boxIDArray)
     {
         while (true)
         {
-            yield return new WaitForSeconds(boxSpawnInterval + Random.Range(-boxSpawnIntervalRandomRange, boxSpawnIntervalRandomRange));
-
             if (belt.boxItem == null)
             {
                 //올릴 벨트에 박스가 없으면 새 박스 생성(프리팹, 포지션, 각도, 부모 오브젝트)
@@ -87,6 +85,7 @@ public class BoxManager : MonoBehaviour
                 yield return null;
                 continue;
             }
+            yield return new WaitForSeconds(boxSpawnInterval + Random.Range(-boxSpawnIntervalRandomRange, boxSpawnIntervalRandomRange));
         }
     }
 
