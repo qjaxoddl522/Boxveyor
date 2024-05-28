@@ -18,7 +18,7 @@ public class DialogManager : MonoBehaviour
     public Animator characterAnim; //캐릭터 애니메이터
     public Image characterImage; //캐릭터 초상화 이미지
 
-    public float typeSpeed = 0.1f; //대사 타이핑 속도
+    public float typeSpeed; //대사 타이핑 속도(짧을 수록 빠름)
 
     public bool isTalk; //대화중인지 확인
     public string talkData; //현재 대화 내용

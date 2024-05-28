@@ -6,11 +6,27 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
+    private static GameManager instance;
+    public static GameManager Instance
+    {
+        get { return instance; }
+    }
+
     public static int gameLevel = 100; //게임 ID(n일차에 따라 변화)
 
     void Awake()
     {
         Application.targetFrameRate = 60;
+
+        if (instance == null)
+        {
+            instance = this;
+        }
+        else
+        {
+            //이미 gameManager가 존재하면 새로 생성한 gamemanager는 삭제
+            Destroy(gameObject);
+        }
     }
 
     private void Update()

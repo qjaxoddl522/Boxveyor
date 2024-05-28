@@ -21,6 +21,8 @@ public class GameStartManager : MonoBehaviour
     //게임 시작 연출 관련
     [SerializeField] private Image darkImage;
     [SerializeField] private RectTransform lampRectTransform;
+    [SerializeField] private Sprite lampOnSprite;
+    [SerializeField] private GameObject startText;
 
     void Awake()
     {
@@ -56,10 +58,31 @@ public class GameStartManager : MonoBehaviour
         startPanelAnim.SetBool("isShow", false);
     }
 
-    //애니메이션 종료 시 실행
+    //패널 퇴장 애니메이션 종료 시 실행
     public void StartLightOn()
     {
-        lampRectTransform.DOAnchorPosY(74, 1f);
-        //boxManager.StartSpawnBox();
+        float lampOriginalPosY = lampRectTransform.anchoredPosition.y;
+        //램프 이동
+        lampRectTransform.DOAnchorPosY(74, 1.5f).SetEase(Ease.OutBounce).OnComplete(() =>
+        {
+            //start 텍스트 등장
+            RectTransform startTextRectTransform = startText.GetComponent<RectTransform>();
+            float textEndPosX = startTextRectTransform.anchoredPosition.x * -1;
+            
+            startText.SetActive(true);
+            startTextRectTransform.DOAnchorPosX(0, 1f).SetEase(Ease.OutCubic).OnComplete(() =>
+            {
+                //불 켜기 + 박스 생성 시작 + start 텍스트 퇴장
+                darkImage.gameObject.SetActive(false);
+                lampRectTransform.gameObject.GetComponent<Image>().sprite = lampOnSprite;
+                boxManager.StartSpawnBox();
+                startTextRectTransform.DOAnchorPosX(textEndPosX, 1f).SetEase(Ease.InCubic).OnComplete(() =>
+                {
+                    //텍스트 비활성화 및 램프 퇴장
+                    startText.SetActive(false);
+                    lampRectTransform.DOAnchorPosY(lampOriginalPosY, 1.5f).SetEase(Ease.InSine);
+                });
+            });
+        });
     }
 }
