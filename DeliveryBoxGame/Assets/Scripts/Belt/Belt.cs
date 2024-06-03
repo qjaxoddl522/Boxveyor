@@ -10,7 +10,6 @@ public class Belt : MonoBehaviour
     public Belt nextBelt = null; //연결되어 있는 다음 벨트
     public BoxItem boxItem; //현재 들고있는 박스
     public bool isBoxOn; //현재 벨트 위에 박스가 있는지 확인
-    public bool isBeltEnd; //자신이 끝자락 벨트인지 확인
 
     protected BoxManager boxManager;
 
@@ -28,7 +27,7 @@ public class Belt : MonoBehaviour
         if (boxItem != null && boxItem.box != null)
             StartCoroutine(StartBeltMove());
 
-        beltAnimator.speed = BeltManager.beltSpeed;
+        beltAnimator.speed = GameManager.Instance.beltSpeed;
     }
 
     //다음 벨트로 이동을 관할
@@ -48,7 +47,7 @@ public class Belt : MonoBehaviour
                 
                 while (boxItem.box.transform.position != nextBeltPosition)
                 {
-                    var step = BeltManager.beltSpeed * Time.deltaTime;
+                    var step = GameManager.Instance.beltSpeed * Time.deltaTime;
 
                     boxItem.box.transform.position =
                         Vector2.MoveTowards(boxItem.transform.position, nextBeltPosition, step);
@@ -58,14 +57,6 @@ public class Belt : MonoBehaviour
 
                 //이동 종료 후 박스 객체를 다음 벨트로 넘김
                 nextBelt.boxItem = boxItem;
-                isBoxOn = false;
-                boxItem = null;
-            }
-            //다음 벨트가 없고 벨트의 끝부분
-            else if (isBeltEnd)
-            {
-                //_boxManager.DestroyBox(boxItem);
-                boxManager.boxPool.Release(boxItem);
                 isBoxOn = false;
                 boxItem = null;
             }

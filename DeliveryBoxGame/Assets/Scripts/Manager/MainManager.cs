@@ -2,11 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.VFX;
 
 public class MainManager : MonoBehaviour
 {
+    [SerializeField] private BoxManager boxManager;
     void Awake()
     {
         Application.targetFrameRate = 60;
+
+        boxManager.StartSpawnBox();
     }
 }

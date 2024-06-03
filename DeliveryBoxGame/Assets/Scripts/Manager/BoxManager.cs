@@ -13,10 +13,10 @@ public class BoxManager : MonoBehaviour
     public float boxSpawnIntervalRandomRange; //박스 생성 주기 랜덤 시간
 
     public List<BeltStart> startBeltList; //이 벨트에 박스가 생성됨
-    public List<Belt> endBeltList; //이 벨트에 도착하면 박스가 삭제됨
 
     public Sprite[] boxSprite;
-    public Sprite[] waybillSprite;
+    public Sprite[] patternNormalSprite; //일반 문양
+    public Sprite[] patternHidedSprite; //스캐너를 통해서만 확인 가능한 문양
     public Sprite[] noFuncDefectSprite; //아무기능 없는 불량물
 
     public IObjectPool<BoxItem> boxPool; //오브젝트 풀
@@ -24,17 +24,6 @@ public class BoxManager : MonoBehaviour
     void Awake()
     {
         boxPool = new ObjectPool<BoxItem>(CreateBox, GetBox, ReleaseBox, DestroyBox, maxSize:10);
-    }
-
-    void Start()
-    {
-        if (endBeltList.Count > 0)
-        {
-            foreach (var belt in endBeltList)
-            {
-                belt.isBeltEnd = true;
-            }
-        }
     }
 
     public void StartSpawnBox()
@@ -47,7 +36,7 @@ public class BoxManager : MonoBehaviour
 
     public IEnumerator SpawnBoxPrefab(Belt belt, int[] boxIDArray)
     {
-        while (true)
+        while (GameManager.Instance.getBoxNum() > 0)
         {
             if (belt.boxItem == null)
             {
@@ -55,6 +44,7 @@ public class BoxManager : MonoBehaviour
                 //GameObject boxObject = Instantiate(boxPrefab, belt.transform.position, Quaternion.identity, gameObject.transform);
                 BoxItem boxItem = boxPool.Get();
                 boxItem.box.transform.position = belt.transform.position;
+                boxItem.box.transform.rotation = Quaternion.Euler(0, 0, Random.Range(0, 360));
                 boxItem.box.transform.parent = gameObject.transform;
 
                 boxItem.boxID = boxIDArray[Random.Range(0, boxIDArray.Length)];
@@ -63,21 +53,28 @@ public class BoxManager : MonoBehaviour
                 if (id < 10)
                 { //일반 박스
                     boxItem.boxRenderer.sprite = boxSprite[Random.Range(0, boxSprite.Length)];
-                    boxItem.waybillRenderer.sprite = waybillSprite[Random.Range(0, waybillSprite.Length)];
-                    boxItem.waybillRenderer.sortingOrder = boxItem.boxRenderer.sortingOrder + 1; //운송장은 박스보다 1 앞에 보이게
+                    boxItem.patternRenderer.sprite = patternNormalSprite[id];
+                    boxItem.patternRenderer.sortingOrder = boxItem.boxRenderer.sortingOrder + 1; //문양은 박스보다 1 앞에 보이게
                 }
-                else if (id >= 10 && id < 20)
-                { //불량물
-                    boxItem.boxRenderer.sprite = noFuncDefectSprite[id - 10];
-                    boxItem.waybillRenderer.sprite = null;
-                    boxItem.waybillRenderer.sortingOrder = 0;
+                else if (id < 20)
+                { //문양이 숨겨진 박스
+                    boxItem.boxRenderer.sprite = boxSprite[Random.Range(0, boxSprite.Length)];
+                    boxItem.patternRenderer.sprite = null;
+                    boxItem.patternRenderer.sortingOrder = boxItem.boxRenderer.sortingOrder + 1; //문양은 박스보다 1 앞에 보이게
+                }
+                else if (id < 30)
+                { //박스가 아닌 물건
+                    boxItem.boxRenderer.sprite = noFuncDefectSprite[id - 20];
+                    boxItem.patternRenderer.sprite = null;
+                    boxItem.patternRenderer.sortingOrder = 0;
                 }
                 else
-                { //그 외
+                { //에러
                     Debug.Log(boxItem.name + "는 잘못된 박스를 생성함");
                 }
 
                 belt.boxItem = boxItem;
+                GameManager.Instance.controlBoxNum(-1);
             }
             else
             {

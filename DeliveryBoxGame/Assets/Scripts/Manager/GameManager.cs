@@ -1,18 +1,40 @@
+using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
+    public bool isIngame; //메인화면과 인게임 구분
+    public int gameLevel; //게임 ID(n일차에 따라 변화)
+    public float beltSpeed; //벨트 속도
+    public int lifeNum; //남은 생명 수
+    private int boxNum = 0; //남은 박스 수
+
+    public Image[] lifeImage; //생명 이미지
+    public Sprite[] lifeSprite; //생명 스프라이트(생존?, 실패)
+    public TextMeshProUGUI boxNumText; //남은 박스 텍스트
+    public Camera cam;
+    public Image DamgeEffectImage; //피격 이펙트 이미지
+
+    //벨트에서 사용할 상대 위치에 따른 각도
+    public List<(Vector2, int)> angleTable = new List<(Vector2, int)>()
+    {
+        (new Vector2(0, 1), 90),
+        (new Vector2(0, -1), 270),
+        (new Vector2(1, 0), 0),
+        (new Vector2(-1, 0), 180)
+    };
+
     private static GameManager instance;
     public static GameManager Instance
     {
         get { return instance; }
     }
-
-    public static int gameLevel = 100; //게임 ID(n일차에 따라 변화)
 
     void Awake()
     {
@@ -24,12 +46,17 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            //이미 gameManager가 존재하면 새로 생성한 gamemanager는 삭제
+            //이미 gameManager가 존재하면 새로 생성한 gameManager는 삭제
             Destroy(gameObject);
         }
     }
 
-    private void Update()
+    void Start()
+    {
+        lifeNum = lifeImage.Length;
+    }
+
+    void Update()
     {
         if (Input.GetKeyDown(KeyCode.R))
         {
@@ -37,7 +64,49 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public static Dictionary<int, string[]> ReadCSVData(TextAsset csvFile)
+    public void controlBoxNum(int n, bool nSet = false)
+    {
+        if (!nSet)
+        {
+            boxNum += n;
+        }
+        else
+        {
+            boxNum = n;
+        }
+        boxNumText.text = boxNum.ToString();
+    }
+    public int getBoxNum()
+    {
+        return boxNum;
+    }
+
+    public void controlLife(int n)
+    {
+        if (n < 0)
+        {
+            //생명 감소 이펙트
+            DamgeEffectImage.DOFade(1, 0f);
+            DamgeEffectImage.DOFade(0, 2f);
+            cam.transform.DOShakePosition(1f, 0.1f);
+        }
+
+        lifeNum += n;
+
+        //살아있는 기회
+        for (int i = 0; i < lifeNum; i++)
+        {
+            lifeImage[i].sprite = lifeSprite[0];
+        }
+
+        //실패한 기회
+        for (int i = lifeImage.Length - 1; i >= lifeNum; i--)
+        {
+            lifeImage[i].sprite = lifeSprite[1];
+        }
+    }
+
+    public Dictionary<int, string[]> ReadCSVData(TextAsset csvFile)
     {
         //불러오면서 마지막줄 공백 제거
         string csvRawText = csvFile.text.Substring(0, csvFile.text.Length - 1);

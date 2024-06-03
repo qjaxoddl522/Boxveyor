@@ -52,7 +52,7 @@ public class BeltNormal : Belt
         //좌표차
         Vector2 coorDiff = new Vector2((int)myx - prevx, (int)myy - prevy);
         //리스트에서 주어진 좌표차에 대응하는 각도 찾기
-        int angle = BeltManager.angleTable.Find(tuple => tuple.Item1 == coorDiff).Item2;
+        int angle = GameManager.Instance.angleTable.Find(tuple => tuple.Item1 == coorDiff).Item2;
 
         return angle;
     }

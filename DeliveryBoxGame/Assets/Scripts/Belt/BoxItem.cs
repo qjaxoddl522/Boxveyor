@@ -12,15 +12,15 @@ public class BoxItem : MonoBehaviour
     public GameObject box; //자신 박스
     public SpriteRenderer boxRenderer;
 
-    public GameObject waybill; //운송장
-    public SpriteRenderer waybillRenderer;
+    public GameObject pattern; //운송장
+    public SpriteRenderer patternRenderer;
 
     void Awake()
     {
-        waybill = transform.GetChild(0).gameObject;
+        pattern = transform.GetChild(0).gameObject;
 
         boxRenderer = GetComponent<SpriteRenderer>();
-        waybillRenderer = waybill.GetComponent<SpriteRenderer>();
+        patternRenderer = pattern.GetComponent<SpriteRenderer>();
 
         box = gameObject;
         box.name = $"Box {_boxNum++}";

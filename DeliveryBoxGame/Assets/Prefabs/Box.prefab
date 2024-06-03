@@ -75,7 +75,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 2
-  m_Sprite: {fileID: 628441900, guid: 81036688cec20c740a14e33f9b779d41, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 81036688cec20c740a14e33f9b779d41, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -101,8 +101,8 @@ MonoBehaviour:
   boxID: 0
   box: {fileID: 0}
   boxRenderer: {fileID: 0}
-  waybill: {fileID: 9049187565696201941}
-  waybillRenderer: {fileID: 0}
+  pattern: {fileID: 0}
+  patternRenderer: {fileID: 0}
 --- !u!1 &9049187565696201941
 GameObject:
   m_ObjectHideFlags: 0
@@ -114,7 +114,7 @@ GameObject:
   - component: {fileID: 393921972414638338}
   - component: {fileID: 3953621146818711022}
   m_Layer: 0
-  m_Name: Waybill
+  m_Name: Pattern
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -175,8 +175,8 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: 1484949325, guid: cf7d44f96ba252149bc713851867225b, type: 3}
+  m_SortingOrder: 3
+  m_Sprite: {fileID: -1584298453, guid: 6c13899dc60c9fe428a332414df2ecc0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

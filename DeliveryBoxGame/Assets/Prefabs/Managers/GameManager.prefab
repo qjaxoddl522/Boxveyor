@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &69512812817416019
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1705233521532790485}
+  - component: {fileID: 5900002663389909793}
+  - component: {fileID: 7745116835204777805}
+  - component: {fileID: 3699389752322207217}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1705233521532790485
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 69512812817416019}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5900002663389909793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 69512812817416019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c2c785e3d803934eb38fa475168d79d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isIngame: 0
+  gameLevel: 100
+  beltSpeed: 1.5
+  lifeImage: []
+  lifeSprite:
+  - {fileID: 819280315, guid: efebcf9d910460a4c9e5a9af4cdf0a24, type: 3}
+  - {fileID: -1286202196, guid: efebcf9d910460a4c9e5a9af4cdf0a24, type: 3}
+--- !u!114 &7745116835204777805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 69512812817416019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c7a2d3e9eb10b84081254a5bbd898dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  talkDataCsvFile: {fileID: 4900000, guid: 911eeafe6fc07d74f8fbebe4ecce783a, type: 3}
+  portraitData:
+  - {fileID: 21300000, guid: d79af1a324cd7d449a6156a0a8925d58, type: 3}
+  - {fileID: 21300000, guid: 7d110d3849fc6694eacce3c63a906a44, type: 3}
+  - {fileID: 21300000, guid: 9a03c5790cd610846b68c2709754a9e5, type: 3}
+  - {fileID: 21300000, guid: 4eb40d9d5b45bac45bfdfc188c2cd396, type: 3}
+  - {fileID: 21300000, guid: 4dfdfb8eff805eb4db5401fdc61e9c06, type: 3}
+  - {fileID: 21300000, guid: 1b1aef303e711e342aa3c72ba5cf8a32, type: 3}
+  - {fileID: 21300000, guid: 7542a9855aff11d4894703518f25eef8, type: 3}
+  - {fileID: 21300000, guid: 7ec2cfb30b4735242ab9da4b81ea7041, type: 3}
+  - {fileID: 21300000, guid: c24a19fbc8506d64fa09491288e8c8c6, type: 3}
+  - {fileID: 21300000, guid: ab6cbe26c75d1b044a404384ab7e468f, type: 3}
+  - {fileID: 21300000, guid: e12d0b42321e3384ab896b42a7082a78, type: 3}
+  - {fileID: 21300000, guid: cea418c0f87033a4aa466ec3e78d963e, type: 3}
+  - {fileID: 21300000, guid: abaeb07615852f24cacde64ec9908d5d, type: 3}
+  - {fileID: 21300000, guid: 7c1ea394c93ecb54abbee38d557bfc4f, type: 3}
+--- !u!114 &3699389752322207217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 69512812817416019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dbb6df7bda76ca46a421d29a9422449, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  width: 5
+  height: 9
+  beltPrefab: {fileID: 3345944318853313439, guid: c721d62b38b6d9a47af1a1e221188971, type: 3}
+  beltStartPrefab: {fileID: 3345944318853313439, guid: fb0723ca94d8dd34ba96004979ee5d45, type: 3}
+  beltEndPrefab: {fileID: 4170501548168850132, guid: 065c0bc08f73a0f4a9b1af24b90e4e8e, type: 3}
+  panelPrefab: {fileID: 4600500950760822613, guid: e2ecc14f2488d1c47b090f03e539dbf9, type: 3}
+  classifierPrefab: {fileID: 7319084640314313935, guid: 241cd0ce27e725846ab9b66292f9f198, type: 3}
+  beltManager: {fileID: 0}
+  boxManager: {fileID: 0}

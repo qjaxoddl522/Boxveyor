@@ -10,9 +10,9 @@ public class DialogData : MonoBehaviour
     private Dictionary<int, string[]> talkData = new Dictionary<int, string[]>();
     [SerializeField] private Sprite[] portraitData;
 
-    void Awake()
+    void Start()
     {
-        talkData = GameManager.ReadCSVData(talkDataCsvFile);
+        talkData = GameManager.Instance.ReadCSVData(talkDataCsvFile);
     }
 
     public string getTalkData(int id, int talkIndex)

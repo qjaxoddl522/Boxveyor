@@ -99,11 +99,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   connectedBelt: {fileID: 0}
-  screenSprite:
+  normalSprite:
   - {fileID: 912874958, guid: 144ffe94cee1d8e41b3f43772898aef6, type: 3}
   - {fileID: -1241794502, guid: 144ffe94cee1d8e41b3f43772898aef6, type: 3}
   - {fileID: -580315753, guid: 144ffe94cee1d8e41b3f43772898aef6, type: 3}
   - {fileID: 1648167425, guid: 144ffe94cee1d8e41b3f43772898aef6, type: 3}
+  - {fileID: 885563732, guid: 144ffe94cee1d8e41b3f43772898aef6, type: 3}
+  - {fileID: 556194395, guid: 144ffe94cee1d8e41b3f43772898aef6, type: 3}
+  hidedSprite:
+  - {fileID: 499257395, guid: 144ffe94cee1d8e41b3f43772898aef6, type: 3}
+  - {fileID: 1351152152, guid: 144ffe94cee1d8e41b3f43772898aef6, type: 3}
+  - {fileID: 37385051, guid: 144ffe94cee1d8e41b3f43772898aef6, type: 3}
 --- !u!1 &6661898567251433355
 GameObject:
   m_ObjectHideFlags: 0

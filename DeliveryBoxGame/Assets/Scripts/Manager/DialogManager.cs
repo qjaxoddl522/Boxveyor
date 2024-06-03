@@ -30,7 +30,7 @@ public class DialogManager : MonoBehaviour
     void Start()
     {
         talkText.text = string.Empty;
-        StartDialog(GameManager.gameLevel);
+        StartDialog(GameManager.Instance.gameLevel);
     }
 
     void Update()
