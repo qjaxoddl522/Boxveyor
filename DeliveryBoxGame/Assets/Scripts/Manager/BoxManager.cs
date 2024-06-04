@@ -33,6 +33,7 @@ public class BoxManager : MonoBehaviour
             StartCoroutine(SpawnBoxPrefab(belt, belt.createBoxIDArray));
         }
         GameManager.Instance.SetGameProgress(1);
+        GameManager.Instance.GameStart();
     }
 
     public IEnumerator SpawnBoxPrefab(Belt belt, int[] boxIDArray)

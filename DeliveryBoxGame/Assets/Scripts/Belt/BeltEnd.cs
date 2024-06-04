@@ -73,6 +73,7 @@ public class BeltEnd : BeltNormal
                     if (GameManager.Instance.GetLifeNum() <= 0)
                     {
                         GameManager.Instance.SetGameProgress(2);
+                        GameManager.Instance.GameEnd();
 
                         GameObject effect = Instantiate(GameManager.Instance.effectPrefab, GameManager.Instance.effectGroup);
                         float distance = -0.5f;

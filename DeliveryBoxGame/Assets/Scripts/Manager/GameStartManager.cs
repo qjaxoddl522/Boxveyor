@@ -19,7 +19,8 @@ public class GameStartManager : MonoBehaviour
     [SerializeField] private Button startButton;
 
     //게임 시작 연출 관련
-    [SerializeField] private Image darkImage;
+    public Image darkImage;
+    public float darkAlpha; //어둠 초기 투명도(다시 어둡게 할 때 사용)
     [SerializeField] private RectTransform lampRectTransform;
     [SerializeField] private Sprite lampOnSprite;
     [SerializeField] private GameObject startText;
@@ -28,6 +29,7 @@ public class GameStartManager : MonoBehaviour
     {
         startPanelAnim = GetComponent<Animator>();
         conditionData = GameManager.Instance.ReadCSVData(conditionDataCsvFile);
+        darkAlpha = darkImage.color.a;
     }
 
     public void ShowPanel()
@@ -73,7 +75,8 @@ public class GameStartManager : MonoBehaviour
             startTextRectTransform.DOAnchorPosX(0, 1f).SetEase(Ease.OutCubic).OnComplete(() =>
             {
                 //불 켜기 + 박스 생성 시작 + start 텍스트 퇴장
-                darkImage.gameObject.SetActive(false);
+                //darkImage.gameObject.SetActive(false);
+                darkImage.DOFade(0, 1f);
                 lampRectTransform.gameObject.GetComponent<Image>().sprite = lampOnSprite;
                 boxManager.StartSpawnBox();
                 startTextRectTransform.DOAnchorPosX(textEndPosX, 1f).SetEase(Ease.InCubic).OnComplete(() =>

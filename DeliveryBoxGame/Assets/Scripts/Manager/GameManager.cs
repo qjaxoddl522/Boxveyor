@@ -15,9 +15,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float beltSpeed; //벨트 속도
     public void SetBeltSpeed(float n)
     {
-        Debug.Log("벨트 속도 변화 : " + n);
-        DOTween.To(() => beltSpeed, x => beltSpeed = x, n, 3);
-        //beltSpeed = n;
+        DOTween.To(() => beltSpeed, x => beltSpeed = x, n, Mathf.Abs(beltSpeed - n) / 2);
     }
     public float GetBeltSpeed()
     {
@@ -75,8 +73,6 @@ public class GameManager : MonoBehaviour
     private int gameProgress = 0; //게임이 진행중인지 확인(0=시작 전, 1=진행중, 2=종료)
     public void SetGameProgress(int n)
     {
-        if (n == 1 && gameProgress != n)
-            SetBeltSpeed(1);
         gameProgress = n;
     }
     public int GetGameProgress()
@@ -93,6 +89,9 @@ public class GameManager : MonoBehaviour
     public Image damgeEffectImage; //피격 이펙트 이미지
     public Transform effectGroup;
     public GameObject effectPrefab;
+
+    public GameStartManager gameStartManager;
+    public GameObject gameoverUI;
 
     //벨트에서 사용할 상대 위치에 따른 각도
     public List<(Vector2, int)> angleTable = new List<(Vector2, int)>()
@@ -135,6 +134,52 @@ public class GameManager : MonoBehaviour
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
+    }
+
+    //게임을 시작할 때 처리
+    public void GameStart()
+    {
+        SetBeltSpeed(1);
+    }
+
+    //게임이 끝났을 때 처리
+    public void GameEnd()
+    {
+        SetBeltSpeed(0);
+
+        //게임 오버
+        if (GetLifeNum() == 0)
+        {
+            Invoke("GameOver", 1.5f);
+        }
+    }
+
+    public void GameOver()
+    {
+        gameoverUI.SetActive(true);
+
+        //게임오버 UI 초기설정
+        RectTransform go = gameoverUI.transform.GetChild(0).GetComponent<RectTransform>();
+        Transform goFired = gameoverUI.transform.GetChild(1);
+        Transform goScore = gameoverUI.transform.GetChild(2);
+        Transform goRetry = gameoverUI.transform.GetChild(3);
+        Transform goMain = gameoverUI.transform.GetChild(4);
+
+        //위치, 투명도 초기화
+        Vector3 goPosition = go.anchoredPosition;
+        go.anchoredPosition = new Vector3(0, 100, 0);
+
+        Image goRetryImage = goRetry.GetComponent<Image>();
+        goRetryImage.color = new Color(goRetryImage.color.r, goRetryImage.color.g, goRetryImage.color.b, 0);
+        Image goMainImage = goMain.GetComponent<Image>();
+        goMainImage.color = new Color(goRetryImage.color.r, goRetryImage.color.g, goRetryImage.color.b, 0);
+
+        Sequence seq = DOTween.Sequence();
+
+        seq.Append(gameStartManager.darkImage.DOFade(gameStartManager.darkAlpha, 1f))
+           .Append(go.DOAnchorPos(goPosition, 2f).SetEase(Ease.OutBounce))
+           .Append(goRetryImage.DOFade(1, 1f))
+           .Append(goMainImage.DOFade(1, 1f));
     }
 
     public Dictionary<int, string[]> ReadCSVData(TextAsset csvFile)
