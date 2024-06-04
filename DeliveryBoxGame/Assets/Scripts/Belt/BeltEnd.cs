@@ -1,36 +1,45 @@
+using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class BeltEnd : BeltNormal
 {
     [SerializeField] private SpriteRenderer screen;
     [SerializeField] private Sprite[] screenSprite;
+    [SerializeField] private Sprite[] exitSprite;
 
+    private SpriteRenderer exitSpriteRenderer;
     //Screen 스프라이트
-    public int exitSpr;
+    public int screenSpr;
 
     //정답으로 인정되는 박스 ID 배열
     public int[] allowedBoxIDArray;
+
+    private void Awake()
+    {
+        exitSpriteRenderer = transform.GetChild(0).GetComponent<SpriteRenderer>();
+    }
 
     protected override void Start()
     {
         base.Start();
 
-        if (GameManager.Instance.isIngame)
+        if (GameManager.Instance.isIngameScene)
         {
             //정답 박스 ID 중 하나를 출구 스프라이트로 지정
-            exitSpr = allowedBoxIDArray[Random.Range(0, allowedBoxIDArray.Length)];
-            if (exitSpr < 10)
+            screenSpr = allowedBoxIDArray[Random.Range(0, allowedBoxIDArray.Length)];
+            if (screenSpr < 10)
             {
-                screen.sprite = boxManager.patternNormalSprite[exitSpr];
+                screen.sprite = boxManager.patternNormalSprite[screenSpr];
             }
-            else if (exitSpr < 20)
+            else if (screenSpr < 20)
             {
-                screen.sprite = boxManager.patternHidedSprite[exitSpr - 10];
+                screen.sprite = boxManager.patternHidedSprite[screenSpr - 10];
             }
-            else if (exitSpr < 30)
+            else if (screenSpr < 30)
             {
                 screen.sprite = boxManager.patternNormalSprite[boxManager.patternNormalSprite.Length - 1];
             }
@@ -41,24 +50,51 @@ public class BeltEnd : BeltNormal
     {
         base.Update();
 
-        //(이전 벨트에 의해)현재 올라간 박스가 있음
-        if (boxItem != null)
+        //(이전 벨트에 의해)현재 올라간 박스가 있는지, 게임이 진행중인지
+        if (boxItem != null && GameManager.Instance.GetGameProgress() == 1)
         {
-            if (GameManager.Instance.isIngame)
+            //인게임 씬일 때만 판단
+            if (GameManager.Instance.isIngameScene)
             {
                 if (allowedBoxIDArray.Contains(boxItem.boxID))
                 { //성공
-                    
+                    CancelInvoke("SpriteRestore");
+                    exitSpriteRenderer.sprite = exitSprite[1];
+                    Invoke("SpriteRestore", 1f);
                 }
                 else
                 { //실패
-                    GameManager.Instance.controlLife(-1);
+                    GameManager.Instance.ControlLife(-1);
+
+                    CancelInvoke("SpriteRestore");
+                    exitSpriteRenderer.sprite = exitSprite[2];
+
+                    //목숨 소진
+                    if (GameManager.Instance.GetLifeNum() <= 0)
+                    {
+                        GameManager.Instance.SetGameProgress(2);
+
+                        GameObject effect = Instantiate(GameManager.Instance.effectPrefab, GameManager.Instance.effectGroup);
+                        float distance = -0.5f;
+                        effect.transform.position = transform.position + transform.right * distance;
+
+                        exitSpriteRenderer.transform.DOShakePosition(1f, 0.05f, 10, 90, false, false).SetLoops(-1);
+                    }
+                    else
+                    {
+                        Invoke("SpriteRestore", 1f);
+                    }
                 }
             }
-
             boxManager.boxPool.Release(boxItem);
             isBoxOn = false;
             boxItem = null;
         }
+    }
+
+    //변경된 스프라이트 복구
+    private void SpriteRestore()
+    {
+        exitSpriteRenderer.sprite = exitSprite[0];
     }
 }

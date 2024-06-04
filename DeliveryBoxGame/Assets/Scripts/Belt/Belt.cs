@@ -27,7 +27,7 @@ public class Belt : MonoBehaviour
         if (boxItem != null && boxItem.box != null)
             StartCoroutine(StartBeltMove());
 
-        beltAnimator.speed = GameManager.Instance.beltSpeed;
+        beltAnimator.speed = GameManager.Instance.GetBeltSpeed();
     }
 
     //다음 벨트로 이동을 관할
@@ -47,7 +47,7 @@ public class Belt : MonoBehaviour
                 
                 while (boxItem.box.transform.position != nextBeltPosition)
                 {
-                    var step = GameManager.Instance.beltSpeed * Time.deltaTime;
+                    var step = GameManager.Instance.GetBeltSpeed() * Time.deltaTime;
 
                     boxItem.box.transform.position =
                         Vector2.MoveTowards(boxItem.transform.position, nextBeltPosition, step);

@@ -49,10 +49,16 @@ MonoBehaviour:
   isIngame: 0
   gameLevel: 100
   beltSpeed: 1.5
+  lifeNum: 0
   lifeImage: []
   lifeSprite:
   - {fileID: 819280315, guid: efebcf9d910460a4c9e5a9af4cdf0a24, type: 3}
   - {fileID: -1286202196, guid: efebcf9d910460a4c9e5a9af4cdf0a24, type: 3}
+  boxNumText: {fileID: 0}
+  cam: {fileID: 0}
+  damgeEffectImage: {fileID: 0}
+  effectGroup: {fileID: 0}
+  effectPrefab: {fileID: 696578921202671164, guid: bc7191e9e348c894cacd1b01ecffb5e7, type: 3}
 --- !u!114 &7745116835204777805
 MonoBehaviour:
   m_ObjectHideFlags: 0

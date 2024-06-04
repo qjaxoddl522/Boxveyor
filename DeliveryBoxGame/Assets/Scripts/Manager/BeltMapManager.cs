@@ -61,7 +61,7 @@ public class BeltMapManager : MonoBehaviour
             case 100: //운송장 확인하는 2방향 분류
                 {
                     //박스 수 설정
-                    GameManager.Instance.controlBoxNum(10, true);
+                    GameManager.Instance.ControlBoxNum(10, true);
 
                     //시작 지점 생성
                     int stx = AssignStartPoint(new int[] { 0, 1 });
@@ -87,7 +87,7 @@ public class BeltMapManager : MonoBehaviour
             case 200: //3방향 분류
                 {
                     //박스 수 설정
-                    GameManager.Instance.controlBoxNum(10, true);
+                    GameManager.Instance.ControlBoxNum(10, true);
 
                     //시작 지점 생성
                     int stx = AssignStartPoint(new int[] { 0, 1, 2 });
@@ -112,7 +112,7 @@ public class BeltMapManager : MonoBehaviour
             case 300: //불량확인 2분류 후 스캐너 사용 2방향 분류
                 {
                     //박스 수 설정
-                    GameManager.Instance.controlBoxNum(10, true);
+                    GameManager.Instance.ControlBoxNum(10, true);
 
                     //시작 지점 설정
                     int stx = AssignStartPoint(new int[] { 20, 10, 11 });
@@ -353,7 +353,7 @@ public class BeltMapManager : MonoBehaviour
                             int idx = Array.IndexOf(_dr, beltMap[x, y][1]); //진행 방향의 인덱스를 찾아 pos에 반영
                             pos = new Vector3(x - (width / 2) + _dx[idx], -(y - (height / 2) + _dy[idx]), 0);
                             var endBelt = Instantiate(beltEndPrefab, pos, rot, beltManager.transform).GetComponent<BeltEnd>();
-                            endBelt.exitSpr = beltMap[x, y][2];
+                            endBelt.screenSpr = beltMap[x, y][2];
                             //더미값(999)과 기본 정보를 제외
                             endBelt.allowedBoxIDArray = beltMap[x, y].Where(i => i != 999).Skip(3).ToArray();
                         }

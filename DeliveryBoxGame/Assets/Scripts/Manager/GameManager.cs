@@ -9,17 +9,90 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    public bool isIngame; //메인화면과 인게임 구분
+    public bool isIngameScene; //메인화면과 인게임 구분
+
     public int gameLevel; //게임 ID(n일차에 따라 변화)
-    public float beltSpeed; //벨트 속도
-    public int lifeNum; //남은 생명 수
-    private int boxNum = 0; //남은 박스 수
+    [SerializeField] private float beltSpeed; //벨트 속도
+    public void SetBeltSpeed(float n)
+    {
+        Debug.Log("벨트 속도 변화 : " + n);
+        DOTween.To(() => beltSpeed, x => beltSpeed = x, n, 3);
+        //beltSpeed = n;
+    }
+    public float GetBeltSpeed()
+    {
+        return beltSpeed;
+    }
+
+    private int lifeNum; //남은 생명 수
+    public void ControlLife(int n)
+    {
+        if (n < 0)
+        {
+            //생명 감소 이펙트
+            damgeEffectImage.DOFade(1, 0f);
+            damgeEffectImage.DOFade(0, 2f);
+            cam.transform.DOShakePosition(1f, 0.1f);
+        }
+
+        lifeNum += n;
+
+        //살아있는 기회
+        for (int i = 0; i < lifeNum; i++)
+        {
+            lifeImage[i].sprite = lifeSprite[0];
+        }
+
+        //실패한 기회
+        for (int i = lifeImage.Length - 1; i >= lifeNum; i--)
+        {
+            lifeImage[i].sprite = lifeSprite[1];
+        }
+    }
+    public int GetLifeNum()
+    {
+        return lifeNum;
+    }
+
+    private int boxNum = 999; //남은 박스 수
+    public void ControlBoxNum(int n, bool nSet = false)
+    {
+        if (!nSet)
+        {
+            boxNum += n;
+        }
+        else
+        {
+            boxNum = n;
+        }
+        boxNumText.text = boxNum.ToString();
+    }
+    public int GetBoxNum()
+    {
+        return boxNum;
+    }
+
+    private int gameProgress = 0; //게임이 진행중인지 확인(0=시작 전, 1=진행중, 2=종료)
+    public void SetGameProgress(int n)
+    {
+        if (n == 1 && gameProgress != n)
+            SetBeltSpeed(1);
+        gameProgress = n;
+    }
+    public int GetGameProgress()
+    {
+        return gameProgress;
+    }
 
     public Image[] lifeImage; //생명 이미지
     public Sprite[] lifeSprite; //생명 스프라이트(생존?, 실패)
     public TextMeshProUGUI boxNumText; //남은 박스 텍스트
-    public Camera cam;
-    public Image DamgeEffectImage; //피격 이펙트 이미지
+
+    //이펙트 관련
+    public Camera cam; //화면 흔들림 효과 용도
+    public Image damgeEffectImage; //피격 이펙트 이미지
+    public Transform effectGroup;
+    public GameObject effectPrefab;
 
     //벨트에서 사용할 상대 위치에 따른 각도
     public List<(Vector2, int)> angleTable = new List<(Vector2, int)>()
@@ -61,48 +134,6 @@ public class GameManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.R))
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        }
-    }
-
-    public void controlBoxNum(int n, bool nSet = false)
-    {
-        if (!nSet)
-        {
-            boxNum += n;
-        }
-        else
-        {
-            boxNum = n;
-        }
-        boxNumText.text = boxNum.ToString();
-    }
-    public int getBoxNum()
-    {
-        return boxNum;
-    }
-
-    public void controlLife(int n)
-    {
-        if (n < 0)
-        {
-            //생명 감소 이펙트
-            DamgeEffectImage.DOFade(1, 0f);
-            DamgeEffectImage.DOFade(0, 2f);
-            cam.transform.DOShakePosition(1f, 0.1f);
-        }
-
-        lifeNum += n;
-
-        //살아있는 기회
-        for (int i = 0; i < lifeNum; i++)
-        {
-            lifeImage[i].sprite = lifeSprite[0];
-        }
-
-        //실패한 기회
-        for (int i = lifeImage.Length - 1; i >= lifeNum; i--)
-        {
-            lifeImage[i].sprite = lifeSprite[1];
         }
     }
 

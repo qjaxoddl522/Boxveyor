@@ -142,7 +142,11 @@ MonoBehaviour:
   - {fileID: -1241794502, guid: 144ffe94cee1d8e41b3f43772898aef6, type: 3}
   - {fileID: -580315753, guid: 144ffe94cee1d8e41b3f43772898aef6, type: 3}
   - {fileID: 1648167425, guid: 144ffe94cee1d8e41b3f43772898aef6, type: 3}
-  exitSpr: 0
+  exitSprite:
+  - {fileID: 1263597428, guid: 1838909ad93b8334dad58edecd35ba53, type: 3}
+  - {fileID: 1264275940, guid: 1838909ad93b8334dad58edecd35ba53, type: 3}
+  - {fileID: -454045096, guid: 1838909ad93b8334dad58edecd35ba53, type: 3}
+  screenSpr: 0
   allowedBoxIDArray: 
 --- !u!212 &3419369708589851625
 SpriteRenderer:

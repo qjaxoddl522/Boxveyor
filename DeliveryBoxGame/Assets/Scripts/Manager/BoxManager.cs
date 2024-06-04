@@ -32,11 +32,12 @@ public class BoxManager : MonoBehaviour
         {
             StartCoroutine(SpawnBoxPrefab(belt, belt.createBoxIDArray));
         }
+        GameManager.Instance.SetGameProgress(1);
     }
 
     public IEnumerator SpawnBoxPrefab(Belt belt, int[] boxIDArray)
     {
-        while (GameManager.Instance.getBoxNum() > 0)
+        while (GameManager.Instance.GetBoxNum() > 0)
         {
             if (belt.boxItem == null)
             {
@@ -74,7 +75,8 @@ public class BoxManager : MonoBehaviour
                 }
 
                 belt.boxItem = boxItem;
-                GameManager.Instance.controlBoxNum(-1);
+                if (GameManager.Instance.isIngameScene)
+                    GameManager.Instance.ControlBoxNum(-1);
             }
             else
             {
