@@ -5,7 +5,7 @@ using UnityEngine;
 public class SaveManager : MonoBehaviour
 {
     //지금까지 분류한 박스의 수
-    private int boxScoreTotal = 9999;
+    private int boxScoreTotal = 0;
     public void SetBoxScoreTotal(int n, bool isSet = true) 
     {
         if (isSet)
