@@ -61,10 +61,13 @@ public class BeltEnd : BeltNormal
                     CancelInvoke("SpriteRestore");
                     exitSpriteRenderer.sprite = exitSprite[1];
                     Invoke("SpriteRestore", 1f);
+
+                    GameManager.Instance.SetBoxScore(1, false);
+                    SaveManager.Instance.SetBoxScoreTotal(1, false);
                 }
                 else
                 { //½ÇÆÐ
-                    GameManager.Instance.ControlLife(-1);
+                    GameManager.Instance.SetLife(-1, false);
 
                     CancelInvoke("SpriteRestore");
                     exitSpriteRenderer.sprite = exitSprite[2];

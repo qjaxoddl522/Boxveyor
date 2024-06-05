@@ -61,7 +61,7 @@ public class BeltMapManager : MonoBehaviour
             case 100: //운송장 확인하는 2방향 분류
                 {
                     //박스 수 설정
-                    GameManager.Instance.ControlBoxNum(10, true);
+                    GameManager.Instance.SetBoxNum(10);
 
                     //시작 지점 생성
                     int stx = AssignStartPoint(new int[] { 0, 1 });
@@ -87,7 +87,7 @@ public class BeltMapManager : MonoBehaviour
             case 200: //3방향 분류
                 {
                     //박스 수 설정
-                    GameManager.Instance.ControlBoxNum(10, true);
+                    GameManager.Instance.SetBoxNum(10);
 
                     //시작 지점 생성
                     int stx = AssignStartPoint(new int[] { 0, 1, 2 });
@@ -112,7 +112,7 @@ public class BeltMapManager : MonoBehaviour
             case 300: //불량확인 2분류 후 스캐너 사용 2방향 분류
                 {
                     //박스 수 설정
-                    GameManager.Instance.ControlBoxNum(10, true);
+                    GameManager.Instance.SetBoxNum(10);
 
                     //시작 지점 설정
                     int stx = AssignStartPoint(new int[] { 20, 10, 11 });

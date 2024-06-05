@@ -12,10 +12,11 @@ public class GameManager : MonoBehaviour
     public bool isIngameScene; //메인화면과 인게임 구분
 
     public int gameLevel; //게임 ID(n일차에 따라 변화)
+
     [SerializeField] private float beltSpeed; //벨트 속도
     public void SetBeltSpeed(float n)
     {
-        DOTween.To(() => beltSpeed, x => beltSpeed = x, n, Mathf.Abs(beltSpeed - n) / 2);
+        DOTween.To(() => beltSpeed, x => beltSpeed = x, n, Mathf.Abs(beltSpeed - n) * 2);
     }
     public float GetBeltSpeed()
     {
@@ -23,17 +24,23 @@ public class GameManager : MonoBehaviour
     }
 
     private int lifeNum; //남은 생명 수
-    public void ControlLife(int n)
+    public void SetLife(int n, bool isSet = true)
     {
-        if (n < 0)
+        if (isSet)
         {
-            //생명 감소 이펙트
-            damgeEffectImage.DOFade(1, 0f);
-            damgeEffectImage.DOFade(0, 2f);
-            cam.transform.DOShakePosition(1f, 0.1f);
+            lifeNum = n;
         }
-
-        lifeNum += n;
+        else
+        {
+            if (n < 0)
+            {
+                //생명 감소 이펙트
+                damgeEffectImage.DOFade(1, 0f);
+                damgeEffectImage.DOFade(0, 2f);
+                cam.transform.DOShakePosition(1f, 0.1f);
+            }
+            lifeNum += n;
+        }
 
         //살아있는 기회
         for (int i = 0; i < lifeNum; i++)
@@ -47,38 +54,41 @@ public class GameManager : MonoBehaviour
             lifeImage[i].sprite = lifeSprite[1];
         }
     }
-    public int GetLifeNum()
-    {
-        return lifeNum;
-    }
+    public int GetLifeNum() { return lifeNum; }
 
-    private int boxNum = 999; //남은 박스 수
-    public void ControlBoxNum(int n, bool nSet = false)
+    private int boxNum; //남은 박스 수
+    public void SetBoxNum(int n, bool isSet = true)
     {
-        if (!nSet)
-        {
-            boxNum += n;
-        }
-        else
+        if (isSet)
         {
             boxNum = n;
         }
+        else
+        {
+            boxNum += n;
+        }
         boxNumText.text = boxNum.ToString();
     }
-    public int GetBoxNum()
+    public int GetBoxNum() { return boxNum; }
+
+    //이번 맵에서 분류한 박스의 수
+    private int boxScore = 0;
+    public void SetBoxScore(int n, bool isSet = true)
     {
-        return boxNum;
+        if (isSet)
+        {
+            boxScore = n;
+        }
+        else
+        {
+            boxScore += n;
+        }
     }
+    public int GetBoxScore() { return boxScore; }
 
     private int gameProgress = 0; //게임이 진행중인지 확인(0=시작 전, 1=진행중, 2=종료)
-    public void SetGameProgress(int n)
-    {
-        gameProgress = n;
-    }
-    public int GetGameProgress()
-    {
-        return gameProgress;
-    }
+    public void SetGameProgress(int n) { gameProgress = n; }
+    public int GetGameProgress() { return gameProgress; }
 
     public Image[] lifeImage; //생명 이미지
     public Sprite[] lifeSprite; //생명 스프라이트(생존?, 실패)
@@ -158,28 +168,43 @@ public class GameManager : MonoBehaviour
     {
         gameoverUI.SetActive(true);
 
-        //게임오버 UI 초기설정
+        //게임오버 UI 초기 선언
         RectTransform go = gameoverUI.transform.GetChild(0).GetComponent<RectTransform>();
         Transform goFired = gameoverUI.transform.GetChild(1);
+        TextMeshProUGUI goFiredTextBack = goFired.GetChild(0).GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI goFiredTextFront = goFired.GetChild(1).GetComponent<TextMeshProUGUI>();
         Transform goScore = gameoverUI.transform.GetChild(2);
+        Image goScoreImage = goScore.GetChild(0).GetComponent<Image>();
+        TextMeshProUGUI goScoreText = goScore.GetChild(1).GetComponent<TextMeshProUGUI>();
         Transform goRetry = gameoverUI.transform.GetChild(3);
         Transform goMain = gameoverUI.transform.GetChild(4);
+
+        //수치 설정
+        goScoreText.text = SaveManager.Instance.GetBoxScoreTotal().ToString();
 
         //위치, 투명도 초기화
         Vector3 goPosition = go.anchoredPosition;
         go.anchoredPosition = new Vector3(0, 100, 0);
+
+        goFiredTextBack.color = new Color(goFiredTextBack.color.r, goFiredTextBack.color.g, goFiredTextBack.color.b, 0);
+        goFiredTextFront.color = new Color(goFiredTextFront.color.r, goFiredTextFront.color.g, goFiredTextFront.color.b, 0);
+        goScoreImage.color = new Color(goScoreImage.color.r, goScoreImage.color.g, goScoreImage.color.b, 0);
+        goScoreText.color = new Color(goScoreText.color.r, goScoreText.color.g, goScoreText.color.b, 0);
 
         Image goRetryImage = goRetry.GetComponent<Image>();
         goRetryImage.color = new Color(goRetryImage.color.r, goRetryImage.color.g, goRetryImage.color.b, 0);
         Image goMainImage = goMain.GetComponent<Image>();
         goMainImage.color = new Color(goRetryImage.color.r, goRetryImage.color.g, goRetryImage.color.b, 0);
 
+        float textFadeTime = 1.5f;
+        //시퀀스 작성
         Sequence seq = DOTween.Sequence();
-
         seq.Append(gameStartManager.darkImage.DOFade(gameStartManager.darkAlpha, 1f))
            .Append(go.DOAnchorPos(goPosition, 2f).SetEase(Ease.OutBounce))
-           .Append(goRetryImage.DOFade(1, 1f))
-           .Append(goMainImage.DOFade(1, 1f));
+           .Append(goFiredTextBack.DOFade(1, textFadeTime)).Join(goFiredTextFront.DOFade(1, textFadeTime))
+           .Append(goScoreImage.DOFade(1, textFadeTime)).Join(goScoreText.DOFade(1, textFadeTime))
+           .Append(goRetryImage.DOFade(1, 0.5f))
+           .Append(goMainImage.DOFade(1, 0.5f));
     }
 
     public Dictionary<int, string[]> ReadCSVData(TextAsset csvFile)

@@ -77,7 +77,7 @@ public class BoxManager : MonoBehaviour
 
                 belt.boxItem = boxItem;
                 if (GameManager.Instance.isIngameScene)
-                    GameManager.Instance.ControlBoxNum(-1);
+                    GameManager.Instance.SetBoxNum(-1, false);
             }
             else
             {
@@ -85,7 +85,8 @@ public class BoxManager : MonoBehaviour
                 yield return null;
                 continue;
             }
-            yield return new WaitForSeconds(boxSpawnInterval + Random.Range(-boxSpawnIntervalRandomRange, boxSpawnIntervalRandomRange));
+            float randomRange = boxSpawnIntervalRandomRange * boxSpawnInterval;
+            yield return new WaitForSeconds(boxSpawnInterval + Random.Range(-randomRange, randomRange));
         }
     }
 
