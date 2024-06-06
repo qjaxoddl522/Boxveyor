@@ -63,20 +63,20 @@ public class BeltEnd : BeltNormal
                     Invoke("SpriteRestore", 1f);
 
                     GameManager.Instance.SetBoxScore(1, false);
-                    SaveManager.Instance.SetBoxScoreTotal(1, false);
                 }
                 else
                 { //실패
-                    GameManager.Instance.SetLife(-1, false);
+                    SaveManager.Instance.SetLife(-1, false);
 
                     CancelInvoke("SpriteRestore");
                     exitSpriteRenderer.sprite = exitSprite[2];
 
-                    //목숨 소진
-                    if (GameManager.Instance.GetLifeNum() <= 0)
+                    //게임 오버
+                    if (SaveManager.Instance.GetLifeNum() <= 0)
                     {
                         GameManager.Instance.SetGameProgress(2);
-                        GameManager.Instance.GameEnd();
+                        GameManager.Instance.SetBeltSpeed(0);
+                        GameManager.Instance.Invoke("GameOver", 1.5f);
 
                         GameObject effect = Instantiate(GameManager.Instance.effectPrefab, GameManager.Instance.effectGroup);
                         float distance = -0.5f;
@@ -88,6 +88,13 @@ public class BeltEnd : BeltNormal
                     {
                         Invoke("SpriteRestore", 1f);
                     }
+                }
+
+                //스테이지 클리어
+                if (FindObjectsOfType<BoxItem>().Length == 1)
+                {
+                    GameManager.Instance.SetGameProgress(2);
+                    GameManager.Instance.Invoke("GameClear", 1.5f);
                 }
             }
             boxManager.boxPool.Release(boxItem);

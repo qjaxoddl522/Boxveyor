@@ -40,9 +40,9 @@ public class GameStartManager : MonoBehaviour
     public void ShowGUI()
     {
         string conditionString = string.Empty;
-        for (int i = 0; i < conditionData[GameManager.Instance.gameLevel].Length; i++)
+        for (int i = 0; i < conditionData[GameManager.Instance.GetGameLevel()].Length; i++)
         {
-            conditionString += $"{i+1}. {conditionData[GameManager.Instance.gameLevel][i]}\n";
+            conditionString += $"{i+1}. {conditionData[GameManager.Instance.GetGameLevel()][i]}\n";
         }
         //마지막 엔터는 제외
         conditionText.text = conditionString.Substring(0, conditionString.Length - 1);

@@ -35,8 +35,9 @@ public class BeltMapManager : MonoBehaviour
 
     void Start()
     {
+        GameManager.Instance.GameSetting();
         GenerateBeltMap();
-        DebugBeltMap();
+        //DebugBeltMap();
         PlaceBeltMap();
     }
 
@@ -56,7 +57,7 @@ public class BeltMapManager : MonoBehaviour
         //도착 지점 리스트를 분류기별로 구분 [x, y, 패널이 필요한 벨트 여부]
         Dictionary<int, List<int[]>> endPointDict = new Dictionary<int, List<int[]>>();
 
-        switch (GameManager.Instance.gameLevel) 
+        switch (GameManager.Instance.GetGameLevel())
         {
             case 100: //운송장 확인하는 2방향 분류
                 {
@@ -68,8 +69,8 @@ public class BeltMapManager : MonoBehaviour
 
                     //도착 지점 생성(하단)
                     endPointDict[0] = new List<int[]>();
-                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 0 }, 0, 270));
-                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 1 }, 3, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 0 }, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 1 }, 270));
 
                     //2방향 분류기 배치
                     cls.Add(AssignClassifier(1, 4, 3, 5, new int[] { 0, 2 }));
@@ -94,7 +95,9 @@ public class BeltMapManager : MonoBehaviour
 
                     //도착 지점 생성(하단)
                     endPointDict[0] = new List<int[]>();
-                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 0 }, 0, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 0 }, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 1 }, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 2 }, 270));
 
                     //3방향 분류기 배치
                     cls.Add(AssignClassifier(1, 4, 3, 5, new int[] { 0, 1, 2 }));
@@ -119,12 +122,12 @@ public class BeltMapManager : MonoBehaviour
 
                     //도착 지점 생성(우측)
                     endPointDict[0] = new List<int[]>();
-                    endPointDict[0].Add(AssignEndPoint(width - 1, 3, width - 1, 5, new int[] { 20 }, 3, 0));
+                    endPointDict[0].Add(AssignEndPoint(width - 1, 3, width - 1, 5, new int[] { 20 }, 0));
 
                     //도착 지점 생성(하단)
                     endPointDict[1] = new List<int[]>();
-                    endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 10 }, 0, 270));
-                    endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 11 }, 2, 270));
+                    endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 10 }, 270));
+                    endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 11 }, 270));
 
                     //첫 번째 2방향 분류기 배치
                     cls.Add(AssignClassifier(1, 2, 3, 3, new int[] { 0, 2 }));
@@ -205,7 +208,7 @@ public class BeltMapManager : MonoBehaviour
 
     //도착 지점 생성 후 정보가 담긴 리스트 반환
     //(x범위, y범위, 이 endPoint에서 성공처리되는 박스ID 배열, 출구 스프라이트, 출구 방향)
-    private int[] AssignEndPoint(int x1, int y1, int x2, int y2, int[] SuccessBoxArray, int exitSpr, int endDir)
+    private int[] AssignEndPoint(int x1, int y1, int x2, int y2, int[] SuccessBoxArray, int endDir)
     {
         int edx, edy;
         while (true)
@@ -214,7 +217,7 @@ public class BeltMapManager : MonoBehaviour
             edy = Random.Range(y1, y2 + 1);
             if (beltMap[edx, edy].Count == 0)
             {
-                beltMap[edx, edy].AddRange(new int[] { 3, endDir, exitSpr });
+                beltMap[edx, edy].AddRange(new int[] { 3, endDir});
                 beltMap[edx, edy].AddRange(SuccessBoxArray);
 
                 return new int[] { edx, edy, 0 };
@@ -353,9 +356,8 @@ public class BeltMapManager : MonoBehaviour
                             int idx = Array.IndexOf(_dr, beltMap[x, y][1]); //진행 방향의 인덱스를 찾아 pos에 반영
                             pos = new Vector3(x - (width / 2) + _dx[idx], -(y - (height / 2) + _dy[idx]), 0);
                             var endBelt = Instantiate(beltEndPrefab, pos, rot, beltManager.transform).GetComponent<BeltEnd>();
-                            endBelt.screenSpr = beltMap[x, y][2];
                             //더미값(999)과 기본 정보를 제외
-                            endBelt.allowedBoxIDArray = beltMap[x, y].Where(i => i != 999).Skip(3).ToArray();
+                            endBelt.allowedBoxIDArray = beltMap[x, y].Where(i => i != 999).Skip(2).ToArray();
                         }
 
                         //패널 추가
