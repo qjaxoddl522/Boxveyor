@@ -85,8 +85,17 @@ public class BoxManager : MonoBehaviour
                 yield return null;
                 continue;
             }
+
+            //대기 시간 설정
             float randomRange = boxSpawnIntervalRandomRange * boxSpawnInterval;
-            yield return new WaitForSeconds(boxSpawnInterval + Random.Range(-randomRange, randomRange));
+            float remainTime = boxSpawnInterval + Random.Range(-randomRange, randomRange);
+
+            while (remainTime > 0) 
+            {
+                if (!GameManager.Instance.GetIsPause())
+                    remainTime -= Time.deltaTime;
+                yield return null;
+            }
         }
     }
 

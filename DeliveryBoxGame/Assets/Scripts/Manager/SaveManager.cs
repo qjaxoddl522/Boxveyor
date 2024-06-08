@@ -25,17 +25,18 @@ public class SaveManager : MonoBehaviour
         }
         else
         {
-            if (n < 0)
+            if (n < 0 && GameManager.Instance.isIngameScene)
             {
                 GameManager.Instance.DamageEffect();
             }
             lifeNum += n;
         }
-        GameManager.Instance.RefreshLifeImage();
+        if (GameManager.Instance.isIngameScene)
+            GameManager.Instance.RefreshLifeImage();
     }
     public int GetLifeNum() { return lifeNum; }
 
-    //지금까지 분류한 박스의 수
+    //지금까지 분류한 박스의 수(진행 중인 게임 제외)
     private int boxScoreTotal = 0;
     public void SetBoxScoreTotal(int n, bool isSet = true) 
     {
@@ -58,13 +59,16 @@ public class SaveManager : MonoBehaviour
         {
             instance = this;
             DontDestroyOnLoad(instance);
-
-            InitGame();
         }
         else
         {
             Destroy(gameObject);
         }
+    }
+
+    void Start()
+    {
+        InitGame();
     }
 
     //게임 수치 초기화

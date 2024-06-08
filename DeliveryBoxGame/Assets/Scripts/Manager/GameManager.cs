@@ -4,9 +4,11 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Sequence = DG.Tweening.Sequence;
 
 public class GameManager : MonoBehaviour
 {
@@ -74,6 +76,9 @@ public class GameManager : MonoBehaviour
     public GameObject effectPrefab;
 
     public GameStartManager gameStartManager;
+    public GameObject pauseUI;
+    private bool isPause = false;
+    public bool GetIsPause() { return isPause; }
     public GameObject gameclearUI;
     public GameObject gameoverUI;
 
@@ -99,6 +104,7 @@ public class GameManager : MonoBehaviour
         if (instance == null)
         {
             instance = this;
+            //PlayerPrefs.DeleteAll();
         }
         else
         {
@@ -112,6 +118,20 @@ public class GameManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.R))
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+
+        //뒤로가기
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (isIngameScene)
+            {
+                GamePause();
+            }
+            //메인화면이면 게임 종료
+            else
+            {
+                Application.Quit();
+            }
         }
     }
 
@@ -135,6 +155,28 @@ public class GameManager : MonoBehaviour
     public void GameStart()
     {
         Instance.SetBeltSpeed(1);
+    }
+
+    //게임 일시정지
+    public void GamePause()
+    {
+        if (gameProgress == 1)
+        {
+            //일시 정지
+            if (!isPause)
+            {
+                isPause = true;
+            }
+            //일시 정지 해제
+            else
+            {
+                isPause = false;
+            }
+            pauseUI.SetActive(isPause);
+            gameStartManager.darkImage.color = AlphaSet(gameStartManager.darkImage.color, 
+                (isPause) ? gameStartManager.darkAlpha : 0);
+            
+        }
     }
 
     public void GameClear()
@@ -163,17 +205,19 @@ public class GameManager : MonoBehaviour
         gcScoreText.text = "+" + score.ToString();
 
         //위치, 투명도 설정
-        gcImage.color = AlphaZero(gcImage.color);
+        gcImage.color = AlphaSet(gcImage.color, 0);
 
-        gcTotalScoreImage.color = AlphaZero(gcTotalScoreImage.color);
-        gcTotalScoreText.color = AlphaZero(gcTotalScoreText.color);
+        gcTotalScoreImage.color = AlphaSet(gcTotalScoreImage.color, 0);
+        gcTotalScoreText.color = AlphaSet(gcTotalScoreText.color, 0);
 
-        gcScoreText.color = AlphaZero(gcScoreText.color);
+        gcScoreText.color = AlphaSet(gcScoreText.color, 0);
         
         Image gcNextImage = goNext.GetComponent<Image>();
         Image gcMainImage = goMain.GetComponent<Image>();
-        gcNextImage.color = AlphaZero(gcNextImage.color);
-        gcMainImage.color = AlphaZero(gcMainImage.color);
+        gcNextImage.color = AlphaSet(gcNextImage.color, 0);
+        gcMainImage.color = AlphaSet(gcMainImage.color, 0);
+        goNext.GetComponent<Button>().interactable = false;
+        goMain.GetComponent<Button>().interactable = false;
 
         float textFadeTime = 1f;
         //시퀀스
@@ -186,10 +230,14 @@ public class GameManager : MonoBehaviour
            .Append(gcTotalScoreImage.DOFade(1, textFadeTime).SetEase(Ease.InCubic))
            .Join(gcTotalScoreText.DOFade(1, textFadeTime).SetEase(Ease.InCubic))
            .Join(gcScoreText.DOFade(1, textFadeTime).SetEase(Ease.InCubic))
-           //버튼 등장, 점수 더하기
+           //버튼 등장 후 상호작용 활성화, 점수 더하기
            .Append(gcNextImage.DOFade(1, 0.5f))
-           .Join(gcMainImage.DOFade(1, 0.5f))
-           .Join(gcScoreText.DOFade(0, textFadeTime).SetDelay(1f))
+           .Join(gcMainImage.DOFade(1, 0.5f).OnComplete(() =>
+           {
+               goNext.GetComponent<Button>().interactable = true;
+               goMain.GetComponent<Button>().interactable = true;
+           }))
+           .Join(gcScoreText.DOFade(0, textFadeTime).SetDelay(0.5f))
            .Join(gcScore.DOMoveY(gcTotalScore.position.y, textFadeTime))
            .Join(DOVirtual.Float(originTotalScore, totalScore, textFadeTime, value =>
            {
@@ -248,14 +296,15 @@ public class GameManager : MonoBehaviour
         Transform goMain = gameoverUI.transform.GetChild(5);
 
         //수치 설정
-        int totalScore = SaveManager.Instance.GetBoxScoreTotal();
-        int bestScore = 0;
+        int totalScore = SaveManager.Instance.GetBoxScoreTotal() + boxScore;
+        int bestScore = PlayerPrefs.GetInt("bestScore");
         bool isNewRecord = (totalScore > bestScore);
         goScoreText.text = totalScore.ToString();
         goBestScoreText.text = "BEST " + Mathf.Max(totalScore, bestScore).ToString();
         if (isNewRecord)
         {
-            //최고 점수 갱신 코드 작성
+            //최고 점수 갱신
+            PlayerPrefs.SetInt("bestScore", totalScore);
         }
 
         //게임 수치 초기화
@@ -265,21 +314,23 @@ public class GameManager : MonoBehaviour
         Vector3 goPosition = goRect.anchoredPosition;
         goRect.anchoredPosition = new Vector3(0, 100, 0);
 
-        goFiredTextBack.color = AlphaZero(goFiredTextBack.color);
-        goFiredTextFront.color = AlphaZero(goFiredTextFront.color);
+        goFiredTextBack.color = AlphaSet(goFiredTextBack.color, 0);
+        goFiredTextFront.color = AlphaSet(goFiredTextFront.color, 0);
 
-        goScoreImage.color = AlphaZero(goScoreImage.color);
-        goScoreText.color = AlphaZero(goScoreText.color);
+        goScoreImage.color = AlphaSet(goScoreImage.color, 0);
+        goScoreText.color = AlphaSet(goScoreText.color, 0);
         goScore.transform.localScale = Vector3.one * 3;
 
-        goBestScoreNewText.color = AlphaZero(goBestScoreNewText.color);
-        goBestScoreText.color = AlphaZero(goBestScoreText.color);
+        goBestScoreNewText.color = AlphaSet(goBestScoreNewText.color, 0);
+        goBestScoreText.color = AlphaSet(goBestScoreText.color, 0);
         if (isNewRecord) { goBestScore.transform.localScale = Vector3.one * 3; } else { goBestScoreNewText.gameObject.SetActive(false); }
 
         Image goRetryImage = goRetry.GetComponent<Image>();
         Image goMainImage = goMain.GetComponent<Image>();
-        goRetryImage.color = AlphaZero(goRetryImage.color);
-        goMainImage.color = AlphaZero(goMainImage.color);
+        goRetryImage.color = AlphaSet(goRetryImage.color, 0);
+        goMainImage.color = AlphaSet(goMainImage.color, 0);
+        goRetry.GetComponent<Button>().interactable = false;
+        goMain.GetComponent<Button>().interactable = false;
 
         float textFadeTime = 1f;
         //시퀀스 
@@ -297,17 +348,20 @@ public class GameManager : MonoBehaviour
            //최고 점수 텍스트 등장
            .Append(goBestScoreNewText.DOFade(1, textFadeTime).SetEase(Ease.InCubic))
            .Join(goBestScoreText.DOFade(1, textFadeTime).SetEase(Ease.InCubic));
-
         //기록 갱신이면 scale효과 추가
         if (isNewRecord) { seq.Join(goBestScore.DOScale(1, textFadeTime).SetEase(Ease.InCubic)); }
-
+        //버튼 등장 후 상호작용 활성화
         seq.Append(goRetryImage.DOFade(1, 0.5f))
-           .Join(goMainImage.DOFade(1, 0.5f));
+           .Join(goMainImage.DOFade(1, 0.5f).OnComplete(() =>
+           {
+               goRetry.GetComponent<Button>().interactable = true;
+               goMain.GetComponent<Button>().interactable = true;
+           }));
     }
 
-    private Color AlphaZero(Color c)
+    private Color AlphaSet(Color c, float alpha)
     {
-        c.a = 0;
+        c.a = alpha;
         return c;
     }
 

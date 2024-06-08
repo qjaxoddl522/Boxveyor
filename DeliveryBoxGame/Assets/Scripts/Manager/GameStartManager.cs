@@ -15,6 +15,7 @@ public class GameStartManager : MonoBehaviour
     [SerializeField] private BoxManager boxManager;
 
     private Animator startPanelAnim;
+    [SerializeField] private TextMeshProUGUI dayText;
     [SerializeField] private TextMeshProUGUI conditionText;
     [SerializeField] private Button startButton;
 
@@ -42,11 +43,13 @@ public class GameStartManager : MonoBehaviour
         string conditionString = string.Empty;
         for (int i = 0; i < conditionData[GameManager.Instance.GetGameLevel()].Length; i++)
         {
-            conditionString += $"{i+1}. {conditionData[GameManager.Instance.GetGameLevel()][i]}\n";
+            conditionString += $"- {conditionData[GameManager.Instance.GetGameLevel()][i]}\n";
         }
         //마지막 엔터는 제외
+        dayText.text = $"Day {SaveManager.Instance.GetDay().ToString()}";
         conditionText.text = conditionString.Substring(0, conditionString.Length - 1);
 
+        dayText.gameObject.SetActive(true);
         conditionText.gameObject.SetActive(true);
         startButton.gameObject.SetActive(true);
     }
@@ -54,6 +57,7 @@ public class GameStartManager : MonoBehaviour
     //버튼 클릭 시 실행
     public void HidePanelGUI()
     {
+        dayText.gameObject.SetActive(false);
         conditionText.gameObject.SetActive(false);
         startButton.gameObject.SetActive(false);
 

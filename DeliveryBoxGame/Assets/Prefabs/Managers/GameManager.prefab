@@ -46,10 +46,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c2c785e3d803934eb38fa475168d79d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isIngame: 0
+  isIngameScene: 0
   gameLevel: 100
-  beltSpeed: 1.5
-  lifeNum: 0
+  beltSpeed: 0
   lifeImage: []
   lifeSprite:
   - {fileID: 819280315, guid: efebcf9d910460a4c9e5a9af4cdf0a24, type: 3}
@@ -59,6 +58,10 @@ MonoBehaviour:
   damgeEffectImage: {fileID: 0}
   effectGroup: {fileID: 0}
   effectPrefab: {fileID: 696578921202671164, guid: bc7191e9e348c894cacd1b01ecffb5e7, type: 3}
+  gameStartManager: {fileID: 0}
+  pauseUI: {fileID: 0}
+  gameclearUI: {fileID: 0}
+  gameoverUI: {fileID: 0}
 --- !u!114 &7745116835204777805
 MonoBehaviour:
   m_ObjectHideFlags: 0

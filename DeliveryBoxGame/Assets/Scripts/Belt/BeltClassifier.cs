@@ -47,7 +47,8 @@ public class BeltClassifier : Belt
         }
 
         //터치 이벤트 실행 조건
-        if (Input.GetMouseButtonDown(0) && GameManager.Instance.GetGameProgress() == 1)
+        if (Input.GetMouseButtonDown(0) && GameManager.Instance.GetGameProgress() == 1
+            && !GameManager.Instance.GetIsPause())
         {
             //화면 상의 좌표를 가져와서 월드 좌표로 변환
             Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
