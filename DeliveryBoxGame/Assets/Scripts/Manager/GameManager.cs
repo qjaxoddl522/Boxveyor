@@ -31,7 +31,7 @@ public class GameManager : MonoBehaviour
     }
     public float GetBeltSpeed() { return beltSpeed; }
 
-    private int boxNum; //남은 박스 수
+    private int boxNum = 1; //남은 박스 수(메인 화면을 위해 1이상으로 설정)
     public void SetBoxNum(int n, bool isSet = true)
     {
         if (isSet)
@@ -224,8 +224,10 @@ public class GameManager : MonoBehaviour
         Sequence seq = DOTween.Sequence();
         //어두워짐
         seq.Append(gameStartManager.darkImage.DOFade(gameStartManager.darkAlpha, 1f))
-           //게임 클리어 이미지 등장
+           //게임 클리어 이미지 등장하며 효과음 재생
            .Append(gcImage.DOFade(1, 1f))
+           .Join(DOVirtual.DelayedCall(0.3f, () =>
+           { SoundManager.Instance.PlaySfx(SoundManager.Sfx.clear); }))
            //점수 등장
            .Append(gcTotalScoreImage.DOFade(1, textFadeTime).SetEase(Ease.InCubic))
            .Join(gcTotalScoreText.DOFade(1, textFadeTime).SetEase(Ease.InCubic))
@@ -337,8 +339,9 @@ public class GameManager : MonoBehaviour
         Sequence seq = DOTween.Sequence();
         //어두워짐
         seq.Append(gameStartManager.darkImage.DOFade(gameStartManager.darkAlpha, 1f))
-           //게임 오버 이미지 내려옴
-           .Append(goRect.DOAnchorPos(goPosition, 1.5f).SetEase(Ease.OutBounce))
+           //게임 오버 이미지 내려오며 효과음 재생
+           .Append(goRect.DOAnchorPos(goPosition, 1.5f).SetEase(Ease.OutBounce).OnStart(() => 
+           { SoundManager.Instance.PlaySfx(SoundManager.Sfx.gameover); }))
            //해고되었다 텍스트 등장
            .Append(goFiredTextBack.DOFade(1, textFadeTime)).Join(goFiredTextFront.DOFade(1, textFadeTime))
            //점수 텍스트 등장

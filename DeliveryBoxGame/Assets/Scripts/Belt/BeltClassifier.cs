@@ -74,5 +74,7 @@ public class BeltClassifier : Belt
     {
         nextBeltIdx = (nextBeltIdx + 1) % (nextBeltList.Count);
         transform.rotation = Quaternion.Euler(0, 0, nextBeltDirection[nextBeltIdx]);
+
+        SoundManager.Instance.PlaySfx(SoundManager.Sfx.classifier);
     }
 }

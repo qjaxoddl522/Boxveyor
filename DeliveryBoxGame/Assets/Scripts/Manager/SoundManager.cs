@@ -10,11 +10,22 @@ public class SoundManager : MonoBehaviour
     AudioSource bgmPlayer;
 
     [Header("#SFX")]
-    public AudioSource[] sfxClip;
+    public AudioClip[] sfxClip;
     public float sfxVolume;
     public int channel; //동시에 나올 효과음의 수
     AudioSource[] sfxPlayer;
-    int channelIndex;
+    int channelIndex; //마지막으로 플레이한 채널 번호
+
+    public enum Sfx
+    {
+        button, //UI 버튼
+        classifier, //분류기
+        success, //상자 분류 성공
+        fail, //상자 분류 실패
+        clear, //클리어
+        gameover, //게임 오버
+        typing, //대사 타이핑
+    }
 
     private static SoundManager instance;
     public static SoundManager Instance
@@ -58,6 +69,32 @@ public class SoundManager : MonoBehaviour
             sfxPlayer[i] = sfxObject.AddComponent<AudioSource>();
             sfxPlayer[i].playOnAwake = false;
             sfxPlayer[i].volume = sfxVolume;
+        }
+    }
+
+    public void PlayBgm(bool isPlay)
+    {
+        if (isPlay)
+            bgmPlayer.Play();
+        else
+            bgmPlayer.Stop();
+    }
+
+    public void PlaySfx(Sfx sfx)
+    {
+        for (int i = 0; i < sfxPlayer.Length; i++)
+        {
+            //재생시켜볼 채널 인덱스
+            int loopIndex = (channelIndex + i) % sfxPlayer.Length;
+
+            //이미 재생되고 있는 효과음이면 다음 채널로
+            if (sfxPlayer[loopIndex].isPlaying)
+                continue;
+
+            channelIndex = loopIndex;
+            sfxPlayer[loopIndex].clip = sfxClip[(int)sfx];
+            sfxPlayer[loopIndex].Play();
+            break;
         }
     }
 }

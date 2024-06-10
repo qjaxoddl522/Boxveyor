@@ -50,11 +50,11 @@ public class BeltEnd : BeltNormal
     {
         base.Update();
 
-        //(이전 벨트에 의해)현재 올라간 박스가 있는지, 게임이 진행중인지
-        if (boxItem != null && GameManager.Instance.GetGameProgress() == 1)
+        //(이전 벨트에 의해)현재 올라간 박스가 있는지
+        if (boxItem != null)
         {
-            //인게임 씬일 때만 판단
-            if (GameManager.Instance.isIngameScene)
+            //인게임 씬일 때만 판단, 게임이 진행중인지
+            if (GameManager.Instance.isIngameScene && GameManager.Instance.GetGameProgress() == 1)
             {
                 if (allowedBoxIDArray.Contains(boxItem.boxID))
                 { //성공
@@ -63,10 +63,12 @@ public class BeltEnd : BeltNormal
                     Invoke("SpriteRestore", 1f);
 
                     GameManager.Instance.SetBoxScore(1, false);
+                    SoundManager.Instance.PlaySfx(SoundManager.Sfx.success);
                 }
                 else
                 { //실패
                     SaveManager.Instance.SetLife(-1, false);
+                    SoundManager.Instance.PlaySfx(SoundManager.Sfx.fail);
 
                     CancelInvoke("SpriteRestore");
                     exitSpriteRenderer.sprite = exitSprite[2];
@@ -78,10 +80,10 @@ public class BeltEnd : BeltNormal
                         GameManager.Instance.SetBeltSpeed(0);
                         GameManager.Instance.Invoke("GameOver", 1.5f);
 
+                        //출구 고장 이펙트
                         GameObject effect = Instantiate(GameManager.Instance.effectPrefab, GameManager.Instance.effectGroup);
-                        float distance = -0.5f;
-                        effect.transform.position = transform.position + transform.right * distance;
-
+                        float distance = 0.5f;
+                        effect.transform.position = transform.position - transform.right * distance;
                         exitSpriteRenderer.transform.DOShakePosition(1f, 0.05f, 10, 90, false, false).SetLoops(-1);
                     }
                     else

@@ -141,7 +141,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 48
+        width: 44
         height: 24
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -160,9 +160,9 @@ TextureImporter:
       name: startButton_1
       rect:
         serializedVersion: 2
-        x: 48
+        x: 44
         y: 0
-        width: 48
+        width: 44
         height: 24
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -171,7 +171,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 013eb3ed6e400524484c403bf2f7f28b
+      spriteID: 7345179750e88344db6508909d934aa2
       internalID: 419277021
       vertices: []
       indices: 

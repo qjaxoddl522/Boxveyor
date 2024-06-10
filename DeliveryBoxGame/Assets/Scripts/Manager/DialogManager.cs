@@ -107,6 +107,8 @@ public class DialogManager : MonoBehaviour
         foreach (char c in talkData.ToCharArray())
         {
             talkText.text += c;
+            if (c != ' ')
+                SoundManager.Instance.PlaySfx(SoundManager.Sfx.typing);
             yield return new WaitForSeconds(typeSpeed);
         }
     }

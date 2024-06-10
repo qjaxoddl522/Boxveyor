@@ -85,6 +85,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2495008412413561843}
   - component: {fileID: 4020300073915160516}
+  - component: {fileID: 838239050767369608}
   m_Layer: 0
   m_Name: SceneLoader
   m_TagString: Untagged
@@ -123,6 +124,18 @@ MonoBehaviour:
   transition: {fileID: 8354172663652700827}
   transitionTime: 1
   image: {fileID: 1130313418905827234}
+--- !u!114 &838239050767369608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1893505618340628961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e374700064268e946a1dfc5b0a3100cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5104039424748347882
 GameObject:
   m_ObjectHideFlags: 0
