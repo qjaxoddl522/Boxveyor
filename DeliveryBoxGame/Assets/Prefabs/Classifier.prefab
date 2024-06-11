@@ -51,7 +51,6 @@ MonoBehaviour:
   nextBelt: {fileID: 0}
   boxItem: {fileID: 0}
   isBoxOn: 0
-  isBeltEnd: 0
   nextBeltList: []
 --- !u!95 &4902442499208363523
 Animator:
@@ -114,7 +113,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 835197614, guid: de0b1c050dc5586438a572d94dd30ab3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

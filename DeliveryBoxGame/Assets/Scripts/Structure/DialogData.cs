@@ -12,7 +12,7 @@ public class DialogData : MonoBehaviour
 
     void Start()
     {
-        talkData = GameManager.Instance.ReadCSVData(talkDataCsvFile);
+        talkData = SaveManager.Instance.ReadCSVData(talkDataCsvFile);
     }
 
     public string getTalkData(int id, int talkIndex)

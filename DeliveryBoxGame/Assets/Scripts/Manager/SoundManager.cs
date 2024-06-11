@@ -5,9 +5,19 @@ using UnityEngine;
 public class SoundManager : MonoBehaviour
 {
     [Header("#BGM")]
-    public AudioClip bgmClip;
+    public AudioClip[] bgmClip;
     public float bgmVolume;
     AudioSource bgmPlayer;
+
+    public enum Bgm
+    {
+        stop, //정지
+        pause, //일시 정지
+        main, //메인 화면
+        lv100 = 3, //gameLevel 100번대
+        lv200 = 6, //gameLevel 200번대
+        lv300 = 10, //gameLevel 300번대
+    }
 
     [Header("#SFX")]
     public AudioClip[] sfxClip;
@@ -25,6 +35,7 @@ public class SoundManager : MonoBehaviour
         clear, //클리어
         gameover, //게임 오버
         typing, //대사 타이핑
+        startButton, //시작 버튼
     }
 
     private static SoundManager instance;
@@ -57,7 +68,6 @@ public class SoundManager : MonoBehaviour
         bgmPlayer.playOnAwake = false;
         bgmPlayer.loop = true;
         bgmPlayer.volume = bgmVolume;
-        bgmPlayer.clip = bgmClip;
 
         //효과음 플레이어 초기화
         GameObject sfxObject = new GameObject("SfxPlayer");
@@ -72,13 +82,32 @@ public class SoundManager : MonoBehaviour
         }
     }
 
-    public void PlayBgm(bool isPlay)
+    public void PlayBgm(Bgm bgm)
     {
-        if (isPlay)
-            bgmPlayer.Play();
-        else
+        if (bgm == Bgm.stop)
             bgmPlayer.Stop();
+        else if (bgm == Bgm.pause)
+        {
+            if (bgmPlayer.isPlaying)
+                bgmPlayer.Pause();
+            else
+                bgmPlayer.Play();
+        }
+        else
+        {
+            int randomIndex = 0;
+            //3개
+            if (bgm == Bgm.lv100 || bgm == Bgm.lv300)
+                randomIndex = Random.Range(0, 3);
+            //4개
+            else if (bgm == Bgm.lv200)
+                randomIndex = Random.Range(0, 4);
+            bgmPlayer.clip = bgmClip[(int)bgm + randomIndex];
+            bgmPlayer.Play();
+        }
     }
+
+    public bool IsBgmPlaying() { return bgmPlayer.isPlaying; }
 
     public void PlaySfx(Sfx sfx)
     {

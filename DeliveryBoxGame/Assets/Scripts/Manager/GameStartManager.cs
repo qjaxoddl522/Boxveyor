@@ -29,7 +29,7 @@ public class GameStartManager : MonoBehaviour
     void Awake()
     {
         startPanelAnim = GetComponent<Animator>();
-        conditionData = GameManager.Instance.ReadCSVData(conditionDataCsvFile);
+        conditionData = SaveManager.Instance.ReadCSVData(conditionDataCsvFile);
         darkAlpha = darkImage.color.a;
     }
 
@@ -61,6 +61,8 @@ public class GameStartManager : MonoBehaviour
         conditionText.gameObject.SetActive(false);
         startButton.gameObject.SetActive(false);
 
+        SoundManager.Instance.PlayBgm(SoundManager.Bgm.stop);
+        SoundManager.Instance.PlaySfx(SoundManager.Sfx.startButton);
         startPanelAnim.SetBool("isShow", false);
     }
 
@@ -92,4 +94,10 @@ public class GameStartManager : MonoBehaviour
             });
         });
     }
+}
+
+//이번 게임의 정보가 들어가있는 클래스
+public class GameInfo : MonoBehaviour
+{
+
 }

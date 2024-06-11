@@ -44,7 +44,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4217cea25de785043b6b278a4a9957e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bgmClip: {fileID: 0}
+  bgmClip:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 8300000, guid: 2fef77ce0d75d1c4992dbc8a7144c709, type: 3}
+  - {fileID: 8300000, guid: 033766cc31c97904bae4404b8a079544, type: 3}
+  - {fileID: 8300000, guid: 06906d718be5b6a4cb2df8732bf39832, type: 3}
+  - {fileID: 8300000, guid: 0ad591428b0c18c4da51fe3bf98dbc63, type: 3}
+  - {fileID: 8300000, guid: fc5af015011ea3745b7f78ea1dd1049f, type: 3}
+  - {fileID: 8300000, guid: 559c232a43caebe41870ce54786f604e, type: 3}
+  - {fileID: 8300000, guid: 51a4f1157b7ff1449b5e5cf064d584c7, type: 3}
+  - {fileID: 8300000, guid: 89f935015cc98724a862a586326fdf21, type: 3}
+  - {fileID: 8300000, guid: bef0cef2ded0f0645ad90c6e5bdd4965, type: 3}
+  - {fileID: 8300000, guid: 35967e8a4dfb1664e9b066939272c0a4, type: 3}
+  - {fileID: 8300000, guid: 1f2ad53bacc245642854dbdc8ea71a9b, type: 3}
   bgmVolume: 0.5
   sfxClip:
   - {fileID: 8300000, guid: b6a9080f01d63c943be127cc4d42c6b1, type: 3}
@@ -54,5 +67,6 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 4c57b4b7b7628014582ab33a9740dae7, type: 3}
   - {fileID: 8300000, guid: f03ba2cf157302844aaad99f39291529, type: 3}
   - {fileID: 8300000, guid: 307d84975c8c7f543842e311e1a709dc, type: 3}
+  - {fileID: 8300000, guid: 4c1951a39afcc2243b772e51a8f5ab08, type: 3}
   sfxVolume: 0.5
   channel: 16
