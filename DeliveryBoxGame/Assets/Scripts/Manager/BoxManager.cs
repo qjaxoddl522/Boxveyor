@@ -80,7 +80,10 @@ public class BoxManager : MonoBehaviour
 
                 belt.boxItem = boxItem;
                 if (GameManager.Instance.isIngameScene)
+                {
                     GameManager.Instance.SetBoxNum(-1, false);
+                    
+                }
             }
             else
             {

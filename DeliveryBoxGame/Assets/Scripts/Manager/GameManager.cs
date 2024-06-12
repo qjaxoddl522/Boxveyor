@@ -91,6 +91,8 @@ public class GameManager : MonoBehaviour
         (new Vector2(-1, 0), 180)
     };
 
+    public GameInfo gameInfo;
+
     private static GameManager instance;
     public static GameManager Instance
     {
@@ -104,6 +106,7 @@ public class GameManager : MonoBehaviour
         if (instance == null)
         {
             instance = this;
+            gameInfo = new GameInfo();
             //PlayerPrefs.DeleteAll();
         }
         else
@@ -375,5 +378,27 @@ public class GameManager : MonoBehaviour
     {
         c.a = alpha;
         return c;
+    }
+
+    /* 이번 게임의 정보가 들어가있는 클래스 */
+    public class GameInfo
+    {
+        //벨트 속도가 변화하는 큐(N개의 박스가 남았을 때, 벨트의 속도를 M으로 조정)
+        //BeltMapManager에서 데이터 삽입
+        private Queue<(int, float)> beltSpeedQueue = new Queue<(int, float)>();
+        public (int, float) PopBeltSpeedQueue()
+        {
+            if (beltSpeedQueue.Count == 0)
+                return (-1, -1);
+            return beltSpeedQueue.Dequeue();
+        }
+        public void SetBeltSpeedQueue(Queue<(int, float)> queue)
+        {
+            beltSpeedQueue = new Queue<(int, float)>(queue);
+        }
+        public void AppendBeltSpeedQueue(int boxNum, float beltSpeed)
+        {
+            beltSpeedQueue.Enqueue((boxNum, beltSpeed));
+        }
     }
 }

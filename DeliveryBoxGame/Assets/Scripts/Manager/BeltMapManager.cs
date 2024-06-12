@@ -61,8 +61,12 @@ public class BeltMapManager : MonoBehaviour
         {
             case 100: //운송장 확인하는 2방향 분류
                 {
+                    /* 게임 정보 설정 */
+                    GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
                     GameManager.Instance.SetBoxNum(10);
+                    //큐에 삽입
+                    //gameInfo.SetBeltSpeedQueue();
 
                     //시작 지점 생성
                     int stx = AssignStartPoint(new int[] { 0, 1 });

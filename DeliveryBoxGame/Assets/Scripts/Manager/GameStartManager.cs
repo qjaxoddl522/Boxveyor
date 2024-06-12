@@ -95,9 +95,3 @@ public class GameStartManager : MonoBehaviour
         });
     }
 }
-
-//이번 게임의 정보가 들어가있는 클래스
-public class GameInfo : MonoBehaviour
-{
-
-}
