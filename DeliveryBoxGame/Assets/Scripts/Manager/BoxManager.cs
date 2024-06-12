@@ -9,8 +9,8 @@ public class BoxManager : MonoBehaviour
 {
     [SerializeField]private GameObject _boxPrefab; //생성할 박스 프리팹
 
-    public float boxSpawnInterval; //박스 생성 주기
-    public float boxSpawnIntervalRandomRange; //박스 생성 주기 랜덤 시간
+    private int speedUpBoxNum; //이 박스의 수가 되면 벨트 속도 올라감
+    private float speedUpBelt; //조정되는 벨트 속도
 
     public List<BeltStart> startBeltList; //이 벨트에 박스가 생성됨
 
@@ -36,12 +36,14 @@ public class BoxManager : MonoBehaviour
         {
             GameManager.Instance.SetGameProgress(1);
             GameManager.Instance.GameStart();
+            (speedUpBoxNum, speedUpBelt) = GameManager.Instance.gameInfo.PopBeltSpeedQueue();
         }
     }
 
     public IEnumerator SpawnBoxPrefab(Belt belt, int[] boxIDArray)
     {
-        while (GameManager.Instance.GetBoxNum() > 0)
+        GameManager gm = GameManager.Instance;
+        while (gm.GetBoxNum() > 0)
         {
             if (belt.boxItem == null)
             {
@@ -79,10 +81,14 @@ public class BoxManager : MonoBehaviour
                 }
 
                 belt.boxItem = boxItem;
-                if (GameManager.Instance.isIngameScene)
+                if (gm.isIngameScene)
                 {
-                    GameManager.Instance.SetBoxNum(-1, false);
-                    
+                    gm.SetBoxNum(-1, false);
+                    if (gm.GetBoxNum() == speedUpBoxNum)
+                    {
+                        gm.SetBeltSpeed(speedUpBelt);
+                        (speedUpBoxNum, speedUpBelt) = gm.gameInfo.PopBeltSpeedQueue();
+                    }
                 }
             }
             else
@@ -93,12 +99,12 @@ public class BoxManager : MonoBehaviour
             }
 
             //대기 시간 설정
-            float randomRange = boxSpawnIntervalRandomRange * boxSpawnInterval;
-            float remainTime = boxSpawnInterval + Random.Range(-randomRange, randomRange);
+            float randomRange = gm.boxSpawnIntervalRandomRange * gm.boxSpawnInterval;
+            float remainTime = gm.boxSpawnInterval + Random.Range(-randomRange, randomRange);
 
             while (remainTime > 0) 
             {
-                if (!GameManager.Instance.GetIsPause())
+                if (!gm.GetIsPause())
                     remainTime -= Time.deltaTime;
                 yield return null;
             }

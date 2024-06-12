@@ -24,10 +24,18 @@ public class GameManager : MonoBehaviour
     }
     public int GetGameLevel() { return gameLevel; }
 
+    public float boxSpawnIntervalRandomRange; //박스 생성 주기 랜덤 범위
+    public float boxSpawnInterval; //박스 생성 주기
+    public float initBoxSpawnInterval; //초기 박스 생성 주기
+
     [SerializeField] private float beltSpeed; //벨트 속도
-    public void SetBeltSpeed(float n)
+    [SerializeField] private float initBeltSpeed; //초기 벨트 속도(박스 생성 주기와 맞추기 위함)
+    public void SetBeltSpeed(float targetBeltSpeed)
     {
-        DOTween.To(() => beltSpeed, x => beltSpeed = x, n, Mathf.Abs(beltSpeed - n) * 2);
+        float animationTime = Mathf.Abs(beltSpeed - targetBeltSpeed) * 2;
+        float targetInterval = (targetBeltSpeed != 0) ? initBoxSpawnInterval * (initBeltSpeed / targetBeltSpeed) : 0;
+        DOTween.To(() => beltSpeed, x => beltSpeed = x, targetBeltSpeed, animationTime);
+        DOTween.To(() => boxSpawnInterval, x => boxSpawnInterval = x, targetInterval, animationTime);
     }
     public float GetBeltSpeed() { return beltSpeed; }
 
@@ -163,7 +171,7 @@ public class GameManager : MonoBehaviour
     //게임을 시작할 때 처리
     public void GameStart()
     {
-        Instance.SetBeltSpeed(1);
+        Instance.SetBeltSpeed(initBeltSpeed);
         SoundManager.Instance.PlayBgm(SoundManager.Bgm.lv100);
     }
 
@@ -391,10 +399,6 @@ public class GameManager : MonoBehaviour
             if (beltSpeedQueue.Count == 0)
                 return (-1, -1);
             return beltSpeedQueue.Dequeue();
-        }
-        public void SetBeltSpeedQueue(Queue<(int, float)> queue)
-        {
-            beltSpeedQueue = new Queue<(int, float)>(queue);
         }
         public void AppendBeltSpeedQueue(int boxNum, float beltSpeed)
         {

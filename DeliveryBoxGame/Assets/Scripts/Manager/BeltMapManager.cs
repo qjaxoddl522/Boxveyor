@@ -64,9 +64,10 @@ public class BeltMapManager : MonoBehaviour
                     /* 게임 정보 설정 */
                     GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
-                    GameManager.Instance.SetBoxNum(10);
-                    //큐에 삽입
-                    //gameInfo.SetBeltSpeedQueue();
+                    GameManager.Instance.SetBoxNum(15);
+                    //큐에 삽입(boxNum 내림차순)
+                    gameInfo.AppendBeltSpeedQueue(10, 1.5f);
+                    gameInfo.AppendBeltSpeedQueue(5, 2f);
 
                     //시작 지점 생성
                     int stx = AssignStartPoint(new int[] { 0, 1 });

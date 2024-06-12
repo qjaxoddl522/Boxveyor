@@ -48,7 +48,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isIngameScene: 0
   gameLevel: 100
+  boxSpawnInterval: 0
+  initBoxSpawnInterval: 3
+  boxSpawnIntervalRandomRange: 0.1
   beltSpeed: 0
+  initBeltSpeed: 1
   lifeImage: []
   lifeSprite:
   - {fileID: 819280315, guid: efebcf9d910460a4c9e5a9af4cdf0a24, type: 3}
