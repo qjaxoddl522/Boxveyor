@@ -36,6 +36,8 @@ public class SoundManager : MonoBehaviour
         gameover, //게임 오버
         typing, //대사 타이핑
         startButton, //시작 버튼
+        empExplode, //드론 폭탄 터짐
+        droneExplode, //드론 터짐
     }
 
     private static SoundManager instance;

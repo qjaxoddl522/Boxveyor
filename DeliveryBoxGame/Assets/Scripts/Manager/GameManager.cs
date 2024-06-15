@@ -32,6 +32,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float initBeltSpeed; //초기 벨트 속도(박스 생성 주기와 맞추기 위함)
     public void SetBeltSpeed(float targetBeltSpeed)
     {
+        //벨트 속도의 유연한 변화
         float animationTime = Mathf.Abs(beltSpeed - targetBeltSpeed) * 2;
         float targetInterval = (targetBeltSpeed != 0) ? initBoxSpawnInterval * (initBeltSpeed / targetBeltSpeed) : 0;
         DOTween.To(() => beltSpeed, x => beltSpeed = x, targetBeltSpeed, animationTime);
@@ -134,6 +135,7 @@ public class GameManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.R))
         {
+            DOTween.KillAll(true);
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
 
@@ -171,8 +173,17 @@ public class GameManager : MonoBehaviour
     //게임을 시작할 때 처리
     public void GameStart()
     {
-        Instance.SetBeltSpeed(initBeltSpeed);
-        SoundManager.Instance.PlayBgm(SoundManager.Bgm.lv100);
+        SetBeltSpeed(initBeltSpeed);
+
+        SoundManager.Bgm bgm;
+        int lv = (GetGameLevel() / 100);
+        if (lv == 1)
+            bgm = SoundManager.Bgm.lv100;
+        else if (lv == 2)
+            bgm = SoundManager.Bgm.lv200;
+        else// if (lv == 3)
+            bgm = SoundManager.Bgm.lv300;
+        SoundManager.Instance.PlayBgm(bgm);
     }
 
     //게임 일시정지
@@ -388,6 +399,8 @@ public class GameManager : MonoBehaviour
         return c;
     }
 
+    [Header("#Game Info")]
+    [SerializeField] private GameObject speedUpText;
     /* 이번 게임의 정보가 들어가있는 클래스 */
     public class GameInfo
     {
@@ -396,6 +409,28 @@ public class GameManager : MonoBehaviour
         private Queue<(int, float)> beltSpeedQueue = new Queue<(int, float)>();
         public (int, float) PopBeltSpeedQueue()
         {
+            //pop한다는 건 beltSpeed가 변화했다는 것
+            //게임 시작 전 pop이 아니면 speedUpText 움직이기
+            if (instance.GetGameProgress() == 1)
+            {
+                RectTransform speedUpTextRectTransform = instance.speedUpText.GetComponent<RectTransform>();
+                instance.speedUpText.SetActive(true);
+
+                Vector3 nowPos = speedUpTextRectTransform.anchoredPosition;
+                nowPos.x = -96;
+                speedUpTextRectTransform.anchoredPosition = nowPos;
+                float EndPosX = nowPos.x * -1;
+
+                //텍스트 등장
+                speedUpTextRectTransform.DOAnchorPosX(0, 1f).SetEase(Ease.OutCubic).OnComplete(() =>
+                {
+                    //텍스트 퇴장
+                    speedUpTextRectTransform.DOAnchorPosX(EndPosX, 1f).SetEase(Ease.InCubic).OnComplete(() =>
+                    {
+                        instance.speedUpText.SetActive(false);
+                    });
+                });
+            }
             if (beltSpeedQueue.Count == 0)
                 return (-1, -1);
             return beltSpeedQueue.Dequeue();
@@ -404,5 +439,10 @@ public class GameManager : MonoBehaviour
         {
             beltSpeedQueue.Enqueue((boxNum, beltSpeed));
         }
+
+        //일반 드론 생성 주기
+        public float normalDroneSpawnInterval;
+        //폭탄 드론 생성 주기
+        public float bombDroneSpawnInterval;
     }
 }

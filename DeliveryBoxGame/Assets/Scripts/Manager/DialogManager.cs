@@ -33,26 +33,21 @@ public class DialogManager : MonoBehaviour
         StartDialog(GameManager.Instance.GetGameLevel());
     }
 
-    void Update()
+    //터치 이벤트
+    private void OnTouchDown(Vector2 position, Collider2D collider)
     {
         if (isTalk)
         {
             //대사 타이핑 스킵
             if (talkText.text.Length < talkData.Length)
             {
-                if (Input.GetMouseButtonUp(0))
-                {
-                    StopCoroutine(typeCorutine);
-                    talkText.text = talkData;
-                }
+                StopCoroutine(typeCorutine);
+                talkText.text = talkData;
             }
+            //이미 대사가 전부 나왔으면 다음 대사 타이핑
             else
             {
-                //여기에 다음 대사 넘김의 조건 추가
-                if (Input.GetMouseButtonUp(0))
-                {
-                    NextLine();
-                }
+                NextLine();
             }
         }
     }
@@ -117,5 +112,15 @@ public class DialogManager : MonoBehaviour
     public void ShowPanel()
     {
         gameStartManager.ShowPanel();
+    }
+
+    private void OnEnable()
+    {
+        TouchManager.Instance.OnTouchDown += OnTouchDown;
+    }
+
+    private void OnDisable()
+    {
+        TouchManager.Instance.OnTouchDown -= OnTouchDown;
     }
 }

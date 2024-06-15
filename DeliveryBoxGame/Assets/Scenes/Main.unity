@@ -677,6 +677,10 @@ PrefabInstance:
       propertyPath: beltSpeed
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5900002663389909793, guid: 466ae1bee07182347a1cfd495159a274, type: 3}
+      propertyPath: boxSpawnInterval
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7745116835204777805, guid: 466ae1bee07182347a1cfd495159a274, type: 3}
       propertyPath: m_Enabled
       value: 0

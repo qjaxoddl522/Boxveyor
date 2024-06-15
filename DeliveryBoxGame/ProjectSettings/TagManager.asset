@@ -41,6 +41,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Dark
+    uniqueID: 1882581067
+    locked: 0
   - name: UI
     uniqueID: 416036687
     locked: 0

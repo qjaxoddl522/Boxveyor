@@ -93,7 +93,7 @@ public class BeltEnd : BeltNormal
                 }
 
                 //스테이지 클리어
-                if (FindObjectsOfType<BoxItem>().Length == 1)
+                if (FindObjectsOfType<BoxItem>().Length == 1 && SaveManager.Instance.GetLifeNum() > 0)
                 {
                     GameManager.Instance.SetGameProgress(2);
                     GameManager.Instance.Invoke("GameClear", 1.5f);
