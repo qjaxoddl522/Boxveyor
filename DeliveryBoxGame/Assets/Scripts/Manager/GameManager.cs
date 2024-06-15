@@ -6,6 +6,7 @@ using System.Linq;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Pool;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Sequence = DG.Tweening.Sequence;
@@ -24,12 +25,12 @@ public class GameManager : MonoBehaviour
     }
     public int GetGameLevel() { return gameLevel; }
 
-    public float boxSpawnIntervalRandomRange; //박스 생성 주기 랜덤 범위
+    public float objSpawnIntervalRandomRange; //오브젝트 생성 주기 랜덤 범위
     public float boxSpawnInterval; //박스 생성 주기
-    public float initBoxSpawnInterval; //초기 박스 생성 주기
+    private float initBoxSpawnInterval; //초기 박스 생성 주기
 
     [SerializeField] private float beltSpeed; //벨트 속도
-    [SerializeField] private float initBeltSpeed; //초기 벨트 속도(박스 생성 주기와 맞추기 위함)
+    private float initBeltSpeed; //초기 벨트 속도(박스 생성 주기와 맞추기 위함)
     public void SetBeltSpeed(float targetBeltSpeed)
     {
         //벨트 속도의 유연한 변화
@@ -85,6 +86,7 @@ public class GameManager : MonoBehaviour
     public GameObject effectPrefab;
 
     public GameStartManager gameStartManager;
+    private DroneSpawner droneSpawner;
     public GameObject pauseUI;
     private bool isPause = false;
     public bool GetIsPause() { return isPause; }
@@ -116,11 +118,11 @@ public class GameManager : MonoBehaviour
         {
             instance = this;
             gameInfo = new GameInfo();
+            droneSpawner = GetComponent<DroneSpawner>();
             //PlayerPrefs.DeleteAll();
         }
         else
         {
-            //이미 gameManager가 존재하면 새로 생성한 gameManager는 삭제
             Destroy(gameObject);
         }
     }
@@ -129,6 +131,10 @@ public class GameManager : MonoBehaviour
     {
         if (!SoundManager.Instance.IsBgmPlaying())
             SoundManager.Instance.PlayBgm(SoundManager.Bgm.main);
+
+        //초기 벨트 속도와 그에 맞는 박스 생성 속도 설정
+        initBeltSpeed = gameInfo.PopBeltSpeedQueue().Item2;
+        initBoxSpawnInterval = 3 / initBeltSpeed;
     }
 
     void Update()
@@ -174,6 +180,8 @@ public class GameManager : MonoBehaviour
     public void GameStart()
     {
         SetBeltSpeed(initBeltSpeed);
+        StartCoroutine(droneSpawner.SpawnDronePrefab(true));
+        StartCoroutine(droneSpawner.SpawnDronePrefab(false));
 
         SoundManager.Bgm bgm;
         int lv = (GetGameLevel() / 100);
@@ -440,9 +448,11 @@ public class GameManager : MonoBehaviour
             beltSpeedQueue.Enqueue((boxNum, beltSpeed));
         }
 
+        //암전 시간 (기본값에 수정이 필요할 경우 beltMapManager에서 관리)
+        public float droneDarknessTime = 3;
         //일반 드론 생성 주기
-        public float normalDroneSpawnInterval;
+        public float normalDroneSpawnInterval = 0;
         //폭탄 드론 생성 주기
-        public float bombDroneSpawnInterval;
+        public float bombDroneSpawnInterval = 0;
     }
 }

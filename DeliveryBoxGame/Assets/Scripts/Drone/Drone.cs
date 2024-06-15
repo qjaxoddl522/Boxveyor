@@ -48,8 +48,6 @@ public class Drone : MonoBehaviour
         bodyTransform = transform.GetChild(0).transform;
         bodyAnimator = bodyTransform.GetComponent<Animator>();
         bombTransform = bodyTransform.GetChild(0).transform;
-        originalX = transform.position.x;
-        targetX = transform.position.x * -1;
 
         moveSequence = DOTween.Sequence();
         floatSequence = DOTween.Sequence();
@@ -57,13 +55,19 @@ public class Drone : MonoBehaviour
 
     void Start()
     {
+        originalX = transform.position.x;
+        targetX = transform.position.x * -1;
+
+        //일반 드론
         if (bombTargetX == -99)
         {
-            bombTransform.gameObject.SetActive(false);
+            //일반 드론은 폭탄을 들고 있을 수도 아닐 수도 있다
+            bombTransform.gameObject.SetActive(Random.Range(0, 2) == 0);
             moveSequence.Append(transform.DOMoveX(targetX, Mathf.Abs(targetX - originalX) / droneSpeed)
                 .SetEase(Ease.Linear)
                 .OnComplete(PoolDestroy));
         }
+        //폭탄 드론
         else
         {
             //첫 번째 이동
@@ -80,12 +84,38 @@ public class Drone : MonoBehaviour
         Floating();
     }
 
+    void Update()
+    {
+        if (isAlive)
+        {
+            //일시 정지에 따른 정지
+            if (GameManager.Instance.GetIsPause())
+            {
+                if (moveSequence.IsPlaying())
+                    moveSequence.Pause();
+                if (floatSequence.IsPlaying())
+                    floatSequence.Pause();
+            }
+            else
+            {
+                if (!moveSequence.IsPlaying())
+                    moveSequence.Play();
+                if (!floatSequence.IsPlaying())
+                    floatSequence.Play();
+            }
+        }
+    }
+
     private void OnTouchDown(Vector2 position, Collider2D collider)
     {
         if (collider != null && collider.gameObject == gameObject)
         {
-            isPressing = true;
-            pressStartTime = Time.time;
+            //터치 시작 전 조건 확인
+            if (!GameManager.Instance.GetIsPause() && GameManager.Instance.GetGameProgress() == 1)
+            {
+                isPressing = true;
+                pressStartTime = Time.time;
+            }
         }
     }
 
@@ -93,10 +123,17 @@ public class Drone : MonoBehaviour
     {
         if (collider != null && collider.gameObject == gameObject)
         {
-            //지속 시간동안 눌렀으면
-            if (pressStartTime + touchDelay <= Time.time && isPressing && isAlive)
+            if (!GameManager.Instance.GetIsPause() && GameManager.Instance.GetGameProgress() == 1)
             {
-                ExplodeDrone();
+                //지속 시간동안 눌렀으면
+                if (pressStartTime + touchDelay <= Time.time && isPressing && isAlive)
+                {
+                    ExplodeDrone();
+                }
+            }
+            else
+            {
+                isPressing = false;
             }
         }
     }

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5900002663389909793}
   - component: {fileID: 7745116835204777805}
   - component: {fileID: 3699389752322207217}
-  - component: {fileID: 5002542776948886293}
+  - component: {fileID: 256378131129274698}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -49,7 +49,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isIngameScene: 0
   gameLevel: 100
-  boxSpawnIntervalRandomRange: 0.1
+  objSpawnIntervalRandomRange: 0.1
   boxSpawnInterval: 0
   initBoxSpawnInterval: 3
   beltSpeed: 0
@@ -108,8 +108,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dbb6df7bda76ca46a421d29a9422449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  width: 5
-  height: 9
   beltPrefab: {fileID: 3345944318853313439, guid: c721d62b38b6d9a47af1a1e221188971, type: 3}
   beltStartPrefab: {fileID: 3345944318853313439, guid: fb0723ca94d8dd34ba96004979ee5d45, type: 3}
   beltEndPrefab: {fileID: 4170501548168850132, guid: 065c0bc08f73a0f4a9b1af24b90e4e8e, type: 3}
@@ -117,7 +115,7 @@ MonoBehaviour:
   classifierPrefab: {fileID: 7319084640314313935, guid: 241cd0ce27e725846ab9b66292f9f198, type: 3}
   beltManager: {fileID: 0}
   boxManager: {fileID: 0}
---- !u!114 &5002542776948886293
+--- !u!114 &256378131129274698
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -126,6 +124,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 69512812817416019}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a52a95b145826364d84977f26a44d207, type: 3}
+  m_Script: {fileID: 11500000, guid: d94fc349277692e498da58df7fe10b95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dronePrefab: {fileID: 6441342661269019952, guid: e0d8f8cc3c2ed7d45970d76a368f0b30, type: 3}
+  dangerGroup: {fileID: 0}

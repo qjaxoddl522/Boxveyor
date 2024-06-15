@@ -10,8 +10,8 @@ using Random = UnityEngine.Random; //System의 Random과 겹치는 오류가 발생하여 정
 
 public class BeltMapManager : MonoBehaviour
 {
-    public int width; //가로
-    public int height; //세로
+    public static int width = 5; //가로
+    public static int height = 9; //세로
 
     //{벨트의 종류, 벨트의 종류에 따른 추가 정보들(다음 벨트의 방향 등), …}
     //벨트의 종류: 일반 벨트(1) or 시작 지점(2) or 도착 지점(3) or 패널이 있는 벨트(4) or 분류기(5)
@@ -66,8 +66,13 @@ public class BeltMapManager : MonoBehaviour
                     //박스 수 설정
                     GameManager.Instance.SetBoxNum(15);
                     //큐에 삽입(boxNum 내림차순)
+                    gameInfo.AppendBeltSpeedQueue(-1, 1f); //초기값
                     gameInfo.AppendBeltSpeedQueue(10, 1.5f);
                     gameInfo.AppendBeltSpeedQueue(5, 2f);
+
+                    //드론 생성 주기 설정
+                    gameInfo.normalDroneSpawnInterval = 3;
+                    gameInfo.bombDroneSpawnInterval = 5;
 
                     //시작 지점 생성
                     int stx = AssignStartPoint(new int[] { 0, 1 });

@@ -6054,6 +6054,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3f457e9e741ca149a8736f64256c472, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &2094568093
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2094568094}
+  m_Layer: 0
+  m_Name: DangerGroup
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2094568094
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094568093}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1157005267803107325
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6066,6 +6097,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameManager
       objectReference: {fileID: 0}
+    - target: {fileID: 256378131129274698, guid: 466ae1bee07182347a1cfd495159a274, type: 3}
+      propertyPath: dangerGroup
+      value: 
+      objectReference: {fileID: 2094568093}
     - target: {fileID: 1705233521532790485, guid: 466ae1bee07182347a1cfd495159a274, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -6353,6 +6388,7 @@ SceneRoots:
   - {fileID: 1157005267803107325}
   - {fileID: 3571000159940426544}
   - {fileID: 1194131527}
+  - {fileID: 2094568094}
   - {fileID: 284426115}
   - {fileID: 2003083740}
   - {fileID: 669560430}

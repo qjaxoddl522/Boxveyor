@@ -51,7 +51,7 @@ public class BoxManager : MonoBehaviour
                 //GameObject boxObject = Instantiate(boxPrefab, belt.transform.position, Quaternion.identity, gameObject.transform);
                 BoxItem boxItem = boxPool.Get();
                 boxItem.box.transform.position = belt.transform.position;
-                boxItem.box.transform.rotation = Quaternion.Euler(0, 0, Random.Range(0, 360));
+                boxItem.box.transform.rotation = Quaternion.Euler(0, 0, Random.Range(-10, 10));
                 boxItem.box.transform.parent = gameObject.transform;
 
                 boxItem.boxID = boxIDArray[Random.Range(0, boxIDArray.Length)];
@@ -99,10 +99,9 @@ public class BoxManager : MonoBehaviour
             }
 
             //대기 시간 설정
-            float randomRange = gm.boxSpawnIntervalRandomRange * gm.boxSpawnInterval;
+            float randomRange = gm.objSpawnIntervalRandomRange * gm.boxSpawnInterval;
             float remainTime = gm.boxSpawnInterval + Random.Range(-randomRange, randomRange);
-
-            while (remainTime > 0) 
+            while (remainTime > 0)
             {
                 if (!gm.GetIsPause())
                     remainTime -= Time.deltaTime;

@@ -18,7 +18,7 @@ public class SaveManager : MonoBehaviour
 
     public int maxLifeNum { get; } = 3;
     private int lifeNum; //남은 생명 수
-    public void SetLife(int n, bool isSet = true)
+    public void SetLife(int n, bool isSet = true, bool isRefresh = true)
     {
         if (isSet)
         {
@@ -32,7 +32,7 @@ public class SaveManager : MonoBehaviour
             }
             lifeNum += n;
         }
-        if (GameManager.Instance.isIngameScene)
+        if (GameManager.Instance.isIngameScene && isRefresh)
             GameManager.Instance.RefreshLifeImage();
     }
     public int GetLifeNum() { return lifeNum; }
@@ -69,14 +69,14 @@ public class SaveManager : MonoBehaviour
 
     void Start()
     {
-        InitGame();
+        InitGame(true);
     }
 
     //게임 수치 초기화
-    public void InitGame()
+    public void InitGame(bool isLifeRefresh = false)
     {
         SetBoxScoreTotal(0);
-        SetLife(maxLifeNum);
+        SetLife(maxLifeNum, true, isLifeRefresh);
         SetDay(1);
     }
 
