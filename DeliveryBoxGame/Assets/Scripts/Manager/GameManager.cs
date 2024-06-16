@@ -10,6 +10,7 @@ using UnityEngine.Pool;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Sequence = DG.Tweening.Sequence;
+using Random = UnityEngine.Random;
 
 public class GameManager : MonoBehaviour
 {
@@ -27,10 +28,10 @@ public class GameManager : MonoBehaviour
 
     public float objSpawnIntervalRandomRange; //오브젝트 생성 주기 랜덤 범위
     public float boxSpawnInterval; //박스 생성 주기
-    private float initBoxSpawnInterval; //초기 박스 생성 주기
+    public float initBoxSpawnInterval; //초기 박스 생성 주기
 
     [SerializeField] private float beltSpeed; //벨트 속도
-    private float initBeltSpeed; //초기 벨트 속도(박스 생성 주기와 맞추기 위함)
+    public float initBeltSpeed; //초기 벨트 속도(박스 생성 주기와 맞추기 위함)
     public void SetBeltSpeed(float targetBeltSpeed)
     {
         //벨트 속도의 유연한 변화
@@ -131,10 +132,6 @@ public class GameManager : MonoBehaviour
     {
         if (!SoundManager.Instance.IsBgmPlaying())
             SoundManager.Instance.PlayBgm(SoundManager.Bgm.main);
-
-        //초기 벨트 속도와 그에 맞는 박스 생성 속도 설정
-        initBeltSpeed = gameInfo.PopBeltSpeedQueue().Item2;
-        initBoxSpawnInterval = 3 / initBeltSpeed;
     }
 
     void Update()
@@ -167,21 +164,26 @@ public class GameManager : MonoBehaviour
         RefreshLifeImage();
 
         //게임 레벨 설정
+        //SetGameLevel(403);
         int day = SaveManager.Instance.GetDay();
         if (day <= 1)
-            Instance.SetGameLevel(100);
-        else if (day <= 2)
-            Instance.SetGameLevel(200);
+            SetGameLevel(Random.Range(100, 102 + 1));
         else if (day <= 3)
-            Instance.SetGameLevel(300);
+            SetGameLevel(Random.Range(200, 203 + 1));
+        else if (day <= 6)
+            SetGameLevel(Random.Range(300, 304 + 1));
+        else
+            SetGameLevel(Random.Range(400, 403 + 1));
     }
 
     //게임을 시작할 때 처리
     public void GameStart()
     {
         SetBeltSpeed(initBeltSpeed);
-        StartCoroutine(droneSpawner.SpawnDronePrefab(true));
-        StartCoroutine(droneSpawner.SpawnDronePrefab(false));
+        if (gameInfo.bombDroneSpawnInterval > 0)
+            StartCoroutine(droneSpawner.SpawnDronePrefab(true));
+        if (gameInfo.normalDroneSpawnInterval > 0)
+            StartCoroutine(droneSpawner.SpawnDronePrefab(false));
 
         SoundManager.Bgm bgm;
         int lv = (GetGameLevel() / 100);
@@ -282,7 +284,7 @@ public class GameManager : MonoBehaviour
            .Join(DOVirtual.Float(originTotalScore, totalScore, textFadeTime, value =>
            {
                gcTotalScoreText.text = Mathf.RoundToInt(value).ToString();
-           }));
+           }).SetEase(Ease.OutCirc));
 
         //게임 날짜 +1
         SaveManager.Instance.SetDay(1, false);

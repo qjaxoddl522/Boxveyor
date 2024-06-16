@@ -27,10 +27,9 @@ public class DialogManager : MonoBehaviour
 
     private Coroutine typeCorutine; //대사 타이핑 코루틴(스킵 용도)
 
-    void Start()
+    void Awake()
     {
         talkText.text = string.Empty;
-        StartDialog(GameManager.Instance.GetGameLevel());
     }
 
     //터치 이벤트

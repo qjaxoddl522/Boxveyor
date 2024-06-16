@@ -5,6 +5,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using static GameManager;
 
 public class GameStartManager : MonoBehaviour
 {
@@ -13,6 +14,8 @@ public class GameStartManager : MonoBehaviour
     private Dictionary<int, string[]> conditionData = new Dictionary<int, string[]>();
 
     [SerializeField] private BoxManager boxManager;
+    [SerializeField] private BeltMapManager beltMapManager;
+    [SerializeField] private DialogManager dialogManager;
 
     private Animator startPanelAnim;
     [SerializeField] private TextMeshProUGUI dayText;
@@ -31,6 +34,32 @@ public class GameStartManager : MonoBehaviour
         startPanelAnim = GetComponent<Animator>();
         conditionData = SaveManager.Instance.ReadCSVData(conditionDataCsvFile);
         darkAlpha = darkImage.color.a;
+    }
+
+    void Start()
+    {
+        GameManager gm = GameManager.Instance;
+        gm.GameSetting();
+        beltMapManager.GenerateBeltMap();
+        //beltMapManager.DebugBeltMap();
+        beltMapManager.PlaceBeltMap();
+
+        //초기 벨트 속도와 그에 맞는 박스 생성 속도 설정
+        gm.initBeltSpeed = gm.gameInfo.PopBeltSpeedQueue().Item2;
+        gm.initBoxSpawnInterval = 3 / gm.initBeltSpeed;
+
+        //대화가 필요한 날일 경우
+        int day = SaveManager.Instance.GetDay();
+        if (day == 1)
+            dialogManager.StartDialog(100);
+        else if (day == 2)
+            dialogManager.StartDialog(200);
+        else if (day == 4)
+            dialogManager.StartDialog(300);
+        else if (day == 7)
+            dialogManager.StartDialog(400);
+        else
+            ShowPanel();
     }
 
     public void ShowPanel()

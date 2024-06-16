@@ -14,4 +14,16 @@ public class MainManager : MonoBehaviour
         boxManager.StartSpawnBox();
         SoundManager.Instance.PlayBgm(SoundManager.Bgm.main);
     }
+
+    //업적 버튼
+    private void Achievement()
+    {
+        PlayerPrefs.DeleteAll();
+    }
+
+    //랭킹 버튼
+    private void Ranking()
+    {
+
+    }
 }

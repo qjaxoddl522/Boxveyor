@@ -17,7 +17,6 @@ public class Belt : MonoBehaviour
     protected virtual void Start()
     {
         boxManager = FindObjectOfType<BoxManager>();
-
         beltAnimator = GetComponent<Animator>();
     }
 
