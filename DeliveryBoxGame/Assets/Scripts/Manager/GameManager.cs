@@ -164,7 +164,7 @@ public class GameManager : MonoBehaviour
         RefreshLifeImage();
 
         //게임 레벨 설정
-        //SetGameLevel(403);
+        //SetGameLevel(302);
         int day = SaveManager.Instance.GetDay();
         if (day <= 1)
             SetGameLevel(Random.Range(100, 102 + 1));
