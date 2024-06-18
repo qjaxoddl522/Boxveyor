@@ -47,11 +47,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c2c785e3d803934eb38fa475168d79d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isIngameScene: 0
+  isIngameScene: 1
   gameLevel: 0
   objSpawnIntervalRandomRange: 0.1
   boxSpawnInterval: 0
+  initBoxSpawnInterval: 0
   beltSpeed: 0
+  initBeltSpeed: 0
   lifeImage: []
   lifeSprite:
   - {fileID: 819280315, guid: efebcf9d910460a4c9e5a9af4cdf0a24, type: 3}

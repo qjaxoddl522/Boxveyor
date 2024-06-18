@@ -28,15 +28,16 @@ public class BoxManager : MonoBehaviour
 
     public void StartSpawnBox()
     {
-        foreach (var belt in startBeltList)
-        {
-            StartCoroutine(SpawnBoxPrefab(belt, belt.createBoxIDArray));
-        }
         if (GameManager.Instance.isIngameScene)
         {
+            Debug.Log("게임 시작");
             (speedUpBoxNum, speedUpBelt) = GameManager.Instance.gameInfo.PopBeltSpeedQueue();
             GameManager.Instance.SetGameProgress(1);
             GameManager.Instance.GameStart();
+        }
+        foreach (var belt in startBeltList)
+        {
+            StartCoroutine(SpawnBoxPrefab(belt, belt.createBoxIDArray));
         }
     }
 

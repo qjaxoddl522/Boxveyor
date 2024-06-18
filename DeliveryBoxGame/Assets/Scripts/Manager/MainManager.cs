@@ -11,6 +11,7 @@ public class MainManager : MonoBehaviour
     {
         Application.targetFrameRate = 60;
 
+        GameManager.Instance.isIngameScene = false;
         boxManager.StartSpawnBox();
         SoundManager.Instance.PlayBgm(SoundManager.Bgm.main);
     }

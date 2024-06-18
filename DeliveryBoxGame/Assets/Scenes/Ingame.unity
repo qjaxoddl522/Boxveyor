@@ -3051,10 +3051,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: FloorGrid
       objectReference: {fileID: 0}
-    - target: {fileID: 3733459444013077853, guid: 8b3d11161b6c19f4e96979ad04776c56, type: 3}
-      propertyPath: m_SortingOrder
-      value: -1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -118,8 +118,11 @@ public class GameManager : MonoBehaviour
         if (instance == null)
         {
             instance = this;
-            gameInfo = new GameInfo();
-            droneSpawner = GetComponent<DroneSpawner>();
+            if (isIngameScene)
+            {
+                gameInfo = new GameInfo();
+                droneSpawner = GetComponent<DroneSpawner>();
+            }
             //PlayerPrefs.DeleteAll();
         }
         else
@@ -164,8 +167,8 @@ public class GameManager : MonoBehaviour
         RefreshLifeImage();
 
         //게임 레벨 설정
-        //SetGameLevel(302);
-        int day = SaveManager.Instance.GetDay();
+        SetGameLevel(403);
+        /*int day = SaveManager.Instance.GetDay();
         if (day <= 1)
             SetGameLevel(Random.Range(100, 102 + 1));
         else if (day <= 3)
@@ -173,17 +176,20 @@ public class GameManager : MonoBehaviour
         else if (day <= 6)
             SetGameLevel(Random.Range(300, 304 + 1));
         else
-            SetGameLevel(Random.Range(400, 403 + 1));
+            SetGameLevel(Random.Range(400, 403 + 1));*/
     }
 
     //게임을 시작할 때 처리
     public void GameStart()
     {
         SetBeltSpeed(initBeltSpeed);
-        if (gameInfo.bombDroneSpawnInterval > 0)
-            StartCoroutine(droneSpawner.SpawnDronePrefab(true));
-        if (gameInfo.normalDroneSpawnInterval > 0)
-            StartCoroutine(droneSpawner.SpawnDronePrefab(false));
+        if (isIngameScene)
+        {
+            if (gameInfo.bombDroneSpawnInterval > 0)
+                StartCoroutine(droneSpawner.SpawnDronePrefab(true));
+            if (gameInfo.normalDroneSpawnInterval > 0)
+                StartCoroutine(droneSpawner.SpawnDronePrefab(false));
+        }
 
         SoundManager.Bgm bgm;
         int lv = (GetGameLevel() / 100);
