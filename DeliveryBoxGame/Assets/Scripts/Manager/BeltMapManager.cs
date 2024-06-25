@@ -49,7 +49,7 @@ public class BeltMapManager : MonoBehaviour
         //도착 지점 리스트를 분류기별로 구분 [x, y, 패널이 필요한 벨트 여부]
         Dictionary<int, List<int[]>> endPointDict = new Dictionary<int, List<int[]>>();
 
-        switch (GameManager.Instance.GetGameLevel())
+        switch (SaveManager.Instance.GetGameLevel())
         {
             case 100: //2방향 분류
                 {

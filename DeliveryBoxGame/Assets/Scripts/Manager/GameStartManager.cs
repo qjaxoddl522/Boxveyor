@@ -32,7 +32,7 @@ public class GameStartManager : MonoBehaviour
     void Awake()
     {
         startPanelAnim = GetComponent<Animator>();
-        conditionData = SaveManager.Instance.ReadCSVData(conditionDataCsvFile);
+        conditionData = CsvReader.ReadCsvData(conditionDataCsvFile);
         darkAlpha = darkImage.color.a;
     }
 
@@ -70,9 +70,9 @@ public class GameStartManager : MonoBehaviour
     public void ShowGUI()
     {
         string conditionString = string.Empty;
-        for (int i = 0; i < conditionData[GameManager.Instance.GetGameLevel()].Length; i++)
+        for (int i = 0; i < conditionData[SaveManager.Instance.GetGameLevel()].Length; i++)
         {
-            conditionString += $"- {conditionData[GameManager.Instance.GetGameLevel()][i]}\n";
+            conditionString += $"- {conditionData[SaveManager.Instance.GetGameLevel()][i]}\n";
         }
         //마지막 엔터는 제외
         dayText.text = $"Day {SaveManager.Instance.GetDay().ToString()}";

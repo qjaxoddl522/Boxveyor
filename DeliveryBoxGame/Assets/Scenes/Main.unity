@@ -629,6 +629,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameManager
       objectReference: {fileID: 0}
+    - target: {fileID: 69512812817416019, guid: 466ae1bee07182347a1cfd495159a274, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 69512812817416019, guid: 466ae1bee07182347a1cfd495159a274, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1705233521532790485, guid: 466ae1bee07182347a1cfd495159a274, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1335,7 +1343,7 @@ GameObject:
   - component: {fileID: 1339054800}
   - component: {fileID: 1339054799}
   m_Layer: 5
-  m_Name: UI
+  m_Name: UICanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2087,7 +2095,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: Ingame
+          m_StringArgument: Select_Stage
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &2022045289

@@ -16,16 +16,6 @@ public class GameManager : MonoBehaviour
 {
     public bool isIngameScene; //메인화면과 인게임 구분
 
-    [SerializeField] private int gameLevel; //게임 ID(n일차에 따라 변화)
-    public void SetGameLevel(int n, bool isSet = true)
-    {
-        if (isSet)
-            gameLevel = n;
-        else
-            gameLevel += n;
-    }
-    public int GetGameLevel() { return gameLevel; }
-
     public float objSpawnIntervalRandomRange; //오브젝트 생성 주기 랜덤 범위
     public float boxSpawnInterval; //박스 생성 주기
     public float initBoxSpawnInterval; //초기 박스 생성 주기
@@ -123,7 +113,6 @@ public class GameManager : MonoBehaviour
                 gameInfo = new GameInfo();
                 droneSpawner = GetComponent<DroneSpawner>();
             }
-            //PlayerPrefs.DeleteAll();
         }
         else
         {
@@ -167,7 +156,7 @@ public class GameManager : MonoBehaviour
         RefreshLifeImage();
 
         //게임 레벨 설정
-        SetGameLevel(403);
+        //SaveManager.Instance.SetGameLevel(403);
         /*int day = SaveManager.Instance.GetDay();
         if (day <= 1)
             SetGameLevel(Random.Range(100, 102 + 1));
@@ -192,7 +181,7 @@ public class GameManager : MonoBehaviour
         }
 
         SoundManager.Bgm bgm;
-        int lv = (GetGameLevel() / 100);
+        int lv = (SaveManager.Instance.GetGameLevel() / 100);
         if (lv == 1)
             bgm = SoundManager.Bgm.lv100;
         else if (lv == 2)

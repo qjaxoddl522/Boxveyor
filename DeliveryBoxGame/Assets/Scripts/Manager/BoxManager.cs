@@ -30,7 +30,6 @@ public class BoxManager : MonoBehaviour
     {
         if (GameManager.Instance.isIngameScene)
         {
-            Debug.Log("게임 시작");
             (speedUpBoxNum, speedUpBelt) = GameManager.Instance.gameInfo.PopBeltSpeedQueue();
             GameManager.Instance.SetGameProgress(1);
             GameManager.Instance.GameStart();

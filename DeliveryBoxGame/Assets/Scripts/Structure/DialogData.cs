@@ -12,7 +12,7 @@ public class DialogData : MonoBehaviour
 
     void Start()
     {
-        talkData = SaveManager.Instance.ReadCSVData(talkDataCsvFile);
+        talkData = CsvReader.ReadCsvData(talkDataCsvFile);
     }
 
     public string getTalkData(int id, int talkIndex)

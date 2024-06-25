@@ -48,10 +48,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isIngameScene: 1
-  gameLevel: 0
   objSpawnIntervalRandomRange: 0.1
   boxSpawnInterval: 0
   initBoxSpawnInterval: 0
+  gameLevel: 0
   beltSpeed: 0
   initBeltSpeed: 0
   lifeImage: []
