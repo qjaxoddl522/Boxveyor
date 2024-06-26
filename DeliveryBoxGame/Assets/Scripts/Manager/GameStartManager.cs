@@ -38,8 +38,10 @@ public class GameStartManager : MonoBehaviour
 
     void Start()
     {
+        //목숨 설정 (엔드리스일 경우 gameData에서 불러온다)
+        SaveManager.Instance.SetLife(SaveManager.Instance.maxLifeNum, true, true);
+
         GameManager gm = GameManager.Instance;
-        gm.GameSetting();
         beltMapManager.GenerateBeltMap();
         //beltMapManager.DebugBeltMap();
         beltMapManager.PlaceBeltMap();

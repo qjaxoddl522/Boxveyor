@@ -149,25 +149,6 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    //게임 레벨 설정
-    public void GameSetting()
-    {
-        //생명 이미지 갱신
-        RefreshLifeImage();
-
-        //게임 레벨 설정
-        //SaveManager.Instance.SetGameLevel(403);
-        /*int day = SaveManager.Instance.GetDay();
-        if (day <= 1)
-            SetGameLevel(Random.Range(100, 102 + 1));
-        else if (day <= 3)
-            SetGameLevel(Random.Range(200, 203 + 1));
-        else if (day <= 6)
-            SetGameLevel(Random.Range(300, 304 + 1));
-        else
-            SetGameLevel(Random.Range(400, 403 + 1));*/
-    }
-
     //게임을 시작할 때 처리
     public void GameStart()
     {
@@ -213,7 +194,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void GameClear()
+    public void GameClear_Endless()
     {
         gameclearUI.SetActive(true);
         SoundManager.Instance.PlayBgm(SoundManager.Bgm.stop);
@@ -235,7 +216,7 @@ public class GameManager : MonoBehaviour
         int originTotalScore = SaveManager.Instance.GetBoxScoreTotal();
         int score = GetBoxScore();
         int totalScore = originTotalScore + score;
-        SaveManager.Instance.SetBoxScoreTotal(totalScore);
+        SaveManager.Instance.SetBoxScoreTotal_Endless(totalScore);
         gcTotalScoreText.text = originTotalScore.ToString();
         gcScoreText.text = "+" + score.ToString();
 
@@ -281,8 +262,8 @@ public class GameManager : MonoBehaviour
                gcTotalScoreText.text = Mathf.RoundToInt(value).ToString();
            }).SetEase(Ease.OutCirc));
 
-        //게임 날짜 +1
-        SaveManager.Instance.SetDay(1, false);
+        //엔드리스 날짜 +1
+        SaveManager.Instance.SetDay_Endless(1, false);
     }
 
     //생명 감소 이펙트
@@ -345,8 +326,8 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetInt("bestScore", totalScore);
         }
 
-        //게임 수치 초기화
-        SaveManager.Instance.InitGame();
+        //엔드리스일 경우 엔드리스 게임 수치 초기화
+        SaveManager.Instance.InitGame_Endless();
 
         //위치, 투명도 설정
         Vector3 goPosition = goRect.anchoredPosition;

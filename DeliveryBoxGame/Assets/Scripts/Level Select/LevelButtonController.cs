@@ -12,9 +12,9 @@ public class LevelButtonController : MonoBehaviour
 
     void Start()
     {
-        for (int i=0; i<levelbuttons.Length; i++)
+        for (int i=0; i<SaveManager.stageNum; i++)
         {
-            levelbuttons[i].starNum = 0;
+            levelbuttons[i].starNum = SaveManager.Instance.gameData.star[i];
 
             if (levelbuttons[i].starNum < 0)
             {
@@ -24,7 +24,7 @@ public class LevelButtonController : MonoBehaviour
             }
             else
             {
-                for (int j = 0; j < levelbuttons[j].starNum; j++)
+                for (int j = 0; j < levelbuttons[i].starNum; j++)
                 {
                     levelbuttons[i].starImages[j].sprite = starSprite;
                 }
