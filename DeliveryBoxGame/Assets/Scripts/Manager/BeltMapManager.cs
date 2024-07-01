@@ -33,7 +33,7 @@ public class BeltMapManager : MonoBehaviour
     public GameObject beltManager;
     public BoxManager boxManager;
 
-    public void GenerateBeltMap()
+    public void GenerateBeltMap(int stageID)
     {
         beltMap = new List<int>[width, height];
         
@@ -49,14 +49,14 @@ public class BeltMapManager : MonoBehaviour
         //도착 지점 리스트를 분류기별로 구분 [x, y, 패널이 필요한 벨트 여부]
         Dictionary<int, List<int[]>> endPointDict = new Dictionary<int, List<int[]>>();
 
-        switch (SaveManager.Instance.GetGameLevel())
+        switch (stageID)
         {
-            case 100: //2방향 분류
+            case 1: //2방향 분류
                 {
                     /* 게임 정보 설정 */
                     GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
-                    GameManager.Instance.SetBoxNum(20);
+                    GameManager.Instance.SetBoxNum(5);
                     //큐에 삽입(boxNum 내림차순)
                     gameInfo.AppendBeltSpeedQueue(-1, 1.25f); //초기값
 
@@ -81,7 +81,7 @@ public class BeltMapManager : MonoBehaviour
 
                     break;
                 }
-            case 101: //벨트 속도 증가 + 2방향 분류
+            case 2: //벨트 속도 증가 + 2방향 분류
                 {
                     /* 게임 정보 설정 */
                     GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
@@ -112,7 +112,7 @@ public class BeltMapManager : MonoBehaviour
 
                     break;
                 }
-            case 102: //3방향 분류
+            case 3: //3방향 분류
                 {
                     /* 게임 정보 설정 */
                     GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;

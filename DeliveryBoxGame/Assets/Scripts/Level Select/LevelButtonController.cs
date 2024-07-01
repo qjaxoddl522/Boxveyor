@@ -34,7 +34,19 @@ public class LevelButtonController : MonoBehaviour
 
     public void LevelStart(int level)
     {
-        SaveManager.Instance.SetGameLevel(level);
+        //클래식
+        if (level >= 0)
+        {
+            SaveManager.Instance.isEndless = false;
+            SaveManager.Instance.SetGameLevel(level);
+        }
+        //엔드리스
+        else
+        {
+            SaveManager.Instance.isEndless = true;
+            //스테이지 결정
+            SaveManager.Instance.SetGameLevel(3);
+        }
         buttonBehavior.BtnLoadScene("Ingame");
     }
 }

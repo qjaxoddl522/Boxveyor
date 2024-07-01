@@ -5,7 +5,6 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
-using static GameManager;
 
 public class GameStartManager : MonoBehaviour
 {
@@ -29,6 +28,12 @@ public class GameStartManager : MonoBehaviour
     [SerializeField] private Sprite lampOnSprite;
     [SerializeField] private GameObject startText;
 
+    //현재 게임의 레벨ID
+    private int level;
+
+    SaveManager sm;
+    GameManager gm;
+
     void Awake()
     {
         startPanelAnim = GetComponent<Animator>();
@@ -38,30 +43,47 @@ public class GameStartManager : MonoBehaviour
 
     void Start()
     {
-        //목숨 설정 (엔드리스일 경우 gameData에서 불러온다)
-        SaveManager.Instance.SetLife(SaveManager.Instance.maxLifeNum, true, true);
+        sm = SaveManager.Instance;
+        gm = GameManager.Instance;
 
-        GameManager gm = GameManager.Instance;
-        beltMapManager.GenerateBeltMap();
+        level = sm.GetGameLevel();
+        //클래식
+        if (!sm.isEndless)
+        {
+            sm.SetLife(SaveManager.maxLifeNum);
+
+            //대화
+            if (level == 1)
+                dialogManager.StartDialog(100);
+            else if (level == 2)
+                dialogManager.StartDialog(200);
+            else if (level == 4)
+                dialogManager.StartDialog(300);
+            else if (level == 7)
+                dialogManager.StartDialog(400);
+            else
+                ShowPanel();
+        }
+        //엔드리스
+        else
+        {
+            sm.SetLife(sm.gameData.life_endless);
+
+            //대화
+            int day = sm.GetDay_Endless();
+            if (day == 10)
+                dialogManager.StartDialog(-1);
+            else
+                ShowPanel();
+        }
+
+        beltMapManager.GenerateBeltMap(level);
         //beltMapManager.DebugBeltMap();
         beltMapManager.PlaceBeltMap();
-
+        
         //초기 벨트 속도와 그에 맞는 박스 생성 속도 설정
         gm.initBeltSpeed = gm.gameInfo.PopBeltSpeedQueue().Item2;
-        gm.initBoxSpawnInterval = 3 / gm.initBeltSpeed;
-
-        //대화가 필요한 날일 경우
-        int day = SaveManager.Instance.GetDay();
-        if (day == 1)
-            dialogManager.StartDialog(100);
-        else if (day == 2)
-            dialogManager.StartDialog(200);
-        else if (day == 4)
-            dialogManager.StartDialog(300);
-        else if (day == 7)
-            dialogManager.StartDialog(400);
-        else
-            ShowPanel();
+        gm.initBoxSpawnInterval = gm.GetBoxSpawnInterval(gm.initBeltSpeed);
     }
 
     public void ShowPanel()
@@ -72,12 +94,17 @@ public class GameStartManager : MonoBehaviour
     public void ShowGUI()
     {
         string conditionString = string.Empty;
-        for (int i = 0; i < conditionData[SaveManager.Instance.GetGameLevel()].Length; i++)
+        for (int i = 0; i < conditionData[sm.GetGameLevel()].Length; i++)
         {
-            conditionString += $"- {conditionData[SaveManager.Instance.GetGameLevel()][i]}\n";
+            conditionString += $"- {conditionData[sm.GetGameLevel()][i]}\n";
         }
-        //마지막 엔터는 제외
-        dayText.text = $"Day {SaveManager.Instance.GetDay().ToString()}";
+
+        string title;
+        if (!sm.isEndless)
+            title = $"Stage {sm.GetGameLevel().ToString()}";
+        else
+            title = $"Day {sm.GetDay_Endless().ToString()}";
+        dayText.text = title;
         conditionText.text = conditionString.Substring(0, conditionString.Length - 1);
 
         dayText.gameObject.SetActive(true);
@@ -111,14 +138,15 @@ public class GameStartManager : MonoBehaviour
             startText.SetActive(true);
             startTextRectTransform.DOAnchorPosX(0, 1f).SetEase(Ease.OutCubic).OnComplete(() =>
             {
-                //불 켜기 + 박스 생성 시작 + start 텍스트 퇴장
+                //불 켜기 + start 텍스트 퇴장
                 //darkImage.gameObject.SetActive(false);
+                GameManager.Instance.GameStart();
                 darkImage.DOFade(0, 1f);
                 lampRectTransform.gameObject.GetComponent<Image>().sprite = lampOnSprite;
-                boxManager.StartSpawnBox();
+                
                 startTextRectTransform.DOAnchorPosX(textEndPosX, 1f).SetEase(Ease.InCubic).OnComplete(() =>
                 {
-                    //텍스트 비활성화 및 램프 퇴장
+                    //텍스트 비활성화 + 램프 퇴장
                     startText.SetActive(false);
                     lampRectTransform.DOAnchorPosY(lampOriginalPosY, 1.5f).SetEase(Ease.InSine);
                 });

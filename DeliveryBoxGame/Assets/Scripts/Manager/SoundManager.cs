@@ -38,6 +38,7 @@ public class SoundManager : MonoBehaviour
         startButton, //시작 버튼
         empExplode, //드론 폭탄 터짐
         droneExplode, //드론 터짐
+        star, //클리어 별 생길 때 (3개)
     }
 
     private static SoundManager instance;

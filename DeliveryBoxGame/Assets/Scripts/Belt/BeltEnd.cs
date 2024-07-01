@@ -78,10 +78,13 @@ public class BeltEnd : BeltNormal
                     {
                         GameManager.Instance.SetGameProgress(2);
                         GameManager.Instance.SetBeltSpeed(0);
-                        GameManager.Instance.Invoke("GameOver", 1.5f);
+                        if (!SaveManager.Instance.isEndless)
+                            GameManager.Instance.Invoke("GameOver_Classic", 1.5f);
+                        else
+                            GameManager.Instance.Invoke("GameOver_Endless", 1.5f);
 
                         //출구 고장 이펙트
-                        GameObject effect = Instantiate(GameManager.Instance.effectPrefab, GameManager.Instance.effectGroup);
+                        GameObject effect = Instantiate(GameManager.Instance.smokeEffectPrefab, GameManager.Instance.effectGroup);
                         float distance = 0.5f;
                         effect.transform.position = transform.position - transform.right * distance;
                         exitSpriteRenderer.transform.DOShakePosition(1f, 0.05f, 10, 90, false, false).SetLoops(-1);
@@ -96,7 +99,10 @@ public class BeltEnd : BeltNormal
                 if (FindObjectsOfType<BoxItem>().Length == 1 && SaveManager.Instance.GetLifeNum() > 0)
                 {
                     GameManager.Instance.SetGameProgress(2);
-                    GameManager.Instance.Invoke("GameClear", 1.5f);
+                    if (!SaveManager.Instance.isEndless)
+                        GameManager.Instance.Invoke("GameClear_Classic", 1.5f);
+                    else
+                        GameManager.Instance.Invoke("GameClear_Endless", 1.5f);
                 }
             }
             boxManager.boxPool.Release(boxItem);

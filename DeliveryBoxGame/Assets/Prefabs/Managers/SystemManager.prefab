@@ -46,7 +46,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0cc5e4fbf9f3d04fa58380f8e09c646, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gameLevel: 0
+  gameData:
+    star: 00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    boxScoreTotal_endless: 0
+    life_endless: 3
+    day_endless: 1
+    boxHighScore_endless: 0
+    dayHighScore_endless: 0
+    sfxVolume: 0.5
+    bgmVolume: 0.5
+  gameLevel: 1
+  isEndless: 0
 --- !u!114 &2119420215105235216
 MonoBehaviour:
   m_ObjectHideFlags: 0

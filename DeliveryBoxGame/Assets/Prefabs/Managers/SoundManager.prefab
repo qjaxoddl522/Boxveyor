@@ -70,5 +70,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 4c1951a39afcc2243b772e51a8f5ab08, type: 3}
   - {fileID: 8300000, guid: 8da6435e3eca00e419c342ae0db9fa5d, type: 3}
   - {fileID: 8300000, guid: c297426d210c43547a114f76c3d7e6e9, type: 3}
+  - {fileID: 8300000, guid: 99dbfa846fa8e4141a50ae108d2a8156, type: 3}
+  - {fileID: 8300000, guid: a6682dbb6abe85e43b9889567bebd6f7, type: 3}
+  - {fileID: 8300000, guid: 20e3a3b0bd40cda4685f553a88287af0, type: 3}
   sfxVolume: 0.5
   channel: 16

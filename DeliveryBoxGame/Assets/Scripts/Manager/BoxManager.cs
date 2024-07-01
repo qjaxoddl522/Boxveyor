@@ -9,8 +9,8 @@ public class BoxManager : MonoBehaviour
 {
     [SerializeField]private GameObject _boxPrefab; //생성할 박스 프리팹
 
-    private int speedUpBoxNum; //이 박스의 수가 되면 벨트 속도 올라감
-    private float speedUpBelt; //조정되는 벨트 속도
+    public int speedUpBoxNum; //이 박스의 수가 되면 벨트 속도 올라감
+    public float speedUpBelt; //조정되는 벨트 속도
 
     public List<BeltStart> startBeltList; //이 벨트에 박스가 생성됨
 
@@ -28,12 +28,6 @@ public class BoxManager : MonoBehaviour
 
     public void StartSpawnBox()
     {
-        if (GameManager.Instance.isIngameScene)
-        {
-            (speedUpBoxNum, speedUpBelt) = GameManager.Instance.gameInfo.PopBeltSpeedQueue();
-            GameManager.Instance.SetGameProgress(1);
-            GameManager.Instance.GameStart();
-        }
         foreach (var belt in startBeltList)
         {
             StartCoroutine(SpawnBoxPrefab(belt, belt.createBoxIDArray));
@@ -99,12 +93,12 @@ public class BoxManager : MonoBehaviour
             }
 
             //대기 시간 설정
-            float randomRange = gm.objSpawnIntervalRandomRange * gm.boxSpawnInterval;
-            float remainTime = gm.boxSpawnInterval + Random.Range(-randomRange, randomRange);
-            while (remainTime > 0)
+            float randomRate = Random.Range(-gm.objSpawnIntervalRandomRange, gm.objSpawnIntervalRandomRange);
+            float coolTime = 0;
+            while (gm.boxSpawnInterval + gm.boxSpawnInterval * randomRate > coolTime)
             {
                 if (!gm.GetIsPause())
-                    remainTime -= Time.deltaTime;
+                    coolTime += Time.deltaTime;
                 yield return null;
             }
         }

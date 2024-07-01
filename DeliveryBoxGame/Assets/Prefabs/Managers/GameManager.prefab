@@ -48,12 +48,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isIngameScene: 1
+  boxManager: {fileID: 0}
+  boxInterval: 3
   objSpawnIntervalRandomRange: 0.1
-  boxSpawnInterval: 0
+  boxSpawnInterval: 999
   initBoxSpawnInterval: 0
-  gameLevel: 0
   beltSpeed: 0
   initBeltSpeed: 0
+  starOnSprite: {fileID: -404705134, guid: 995e8ce19aa1d1c4a970074980fd5207, type: 3}
   lifeImage: []
   lifeSprite:
   - {fileID: 819280315, guid: efebcf9d910460a4c9e5a9af4cdf0a24, type: 3}
@@ -62,11 +64,13 @@ MonoBehaviour:
   cam: {fileID: 0}
   damgeEffectImage: {fileID: 0}
   effectGroup: {fileID: 0}
-  effectPrefab: {fileID: 696578921202671164, guid: bc7191e9e348c894cacd1b01ecffb5e7, type: 3}
+  smokeEffectPrefab: {fileID: 696578921202671164, guid: bc7191e9e348c894cacd1b01ecffb5e7, type: 3}
+  starEffectPrefab: {fileID: 2821070670213206664, guid: 63143996f0d53204e93f2017a2fd60d9, type: 3}
   gameStartManager: {fileID: 0}
   pauseUI: {fileID: 0}
   gameclearUI: {fileID: 0}
   gameoverUI: {fileID: 0}
+  gcStarImage: []
   speedUpText: {fileID: 0}
 --- !u!114 &7745116835204777805
 MonoBehaviour:

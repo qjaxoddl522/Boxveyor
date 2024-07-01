@@ -34,16 +34,20 @@ public class SaveManager : MonoBehaviour
         if (File.Exists(savePath))
         {
             string jsonData = File.ReadAllText(savePath);
-            gameData = JsonUtility.FromJson<GameData>(jsonData);
+            GameData loadedData = JsonUtility.FromJson<GameData>(jsonData);
+
+            gameData = new GameData();
+            gameData.MergeData(loadedData);
 
             Debug.Log("불러옴: " + savePath);
         }
         else
         {
-            Debug.LogWarning("세이브 파일이 없어 새로 생성: " + savePath);
             gameData = new GameData();
-            SaveGame();
+
+            Debug.LogWarning("세이브 파일이 없어 새로 생성: " + savePath);
         }
+        SaveGame();
 
         //게임 상태 복원
         SetBoxScoreTotal_Endless(gameData.boxScoreTotal_endless);
@@ -52,11 +56,13 @@ public class SaveManager : MonoBehaviour
 
     //==========================================================
 
-    //스테이지 수
-    public const int stageNum = 10;
+    //상수
+    public const int stageNum = 24;
+    public const int maxLifeNum = 3;
 
     /* 인게임 내용 */
-    [SerializeField] private int gameLevel; //진행할 레벨 ID
+    //진행할 레벨 ID
+    [SerializeField] private int gameLevel;
     public void SetGameLevel(int n, bool isSet = true)
     {
         if (isSet)
@@ -65,6 +71,10 @@ public class SaveManager : MonoBehaviour
             gameLevel += n;
     }
     public int GetGameLevel() { return gameLevel; }
+
+    /* 엔드리스에서 사용 */
+    //엔드리스 스테이지인지 확인
+    public bool isEndless = false;
 
     //게임 진행 날 수(엔드리스)
     private int day_endless = 1;
@@ -75,9 +85,8 @@ public class SaveManager : MonoBehaviour
         else
             day_endless += n;
     }
-    public int GetDay() { return day_endless; }
+    public int GetDay_Endless() { return day_endless; }
 
-    public int maxLifeNum { get; } = 3;
     //남은 생명 수(엔드리스)
     private int lifeNum;
     public void SetLife(int n, bool isSet = true, bool isRefresh = true)
@@ -99,7 +108,7 @@ public class SaveManager : MonoBehaviour
     }
     public int GetLifeNum() { return lifeNum; }
 
-    //지금까지 분류한 박스의 수(진행 중인 게임 제외, 엔드리스)
+    //지금까지 분류한 박스의 수(엔드리스)
     private int boxScoreTotal_endless = 0;
     public void SetBoxScoreTotal_Endless(int n, bool isSet = true) 
     {
@@ -150,7 +159,11 @@ public class GameData
 
     //엔드리스 데이터
     public int boxScoreTotal_endless;
+    public int life_endless;
     public int day_endless;
+
+    public int boxHighScore_endless;
+    public int dayHighScore_endless;
 
     //설정
     public float sfxVolume;
@@ -163,9 +176,48 @@ public class GameData
         star[0] = 0;
 
         boxScoreTotal_endless = 0;
+        life_endless = 3;
         day_endless = 1;
+
+        boxHighScore_endless = 0;
+        dayHighScore_endless = 0;
 
         sfxVolume = 0.5f;
         bgmVolume = 0.5f;
+    }
+
+    //일반화된 배열 크기 갱신
+    public int[] UpdateDataSize(int[] originalArray, int newSize, int defaultValue)
+    {
+        int[] newArray = new int[newSize];
+        for (int i = 0; i < newSize; i++)
+        {
+            if (i < originalArray.Length)
+            {
+                newArray[i] = originalArray[i];
+            }
+            else
+            {
+                newArray[i] = defaultValue;
+            }
+        }
+        return newArray;
+    }
+
+    public void MergeData(GameData loadedData)
+    {
+        //스테이지 데이터 병합
+        star = UpdateDataSize(loadedData.star, SaveManager.stageNum, -1);
+
+        //나머지 데이터 병합
+        boxScoreTotal_endless = loadedData.boxScoreTotal_endless;
+        life_endless = loadedData.life_endless;
+        day_endless = loadedData.day_endless;
+
+        boxHighScore_endless = loadedData.boxHighScore_endless;
+        dayHighScore_endless = loadedData.dayHighScore_endless;
+
+        sfxVolume = loadedData.sfxVolume;
+        bgmVolume = loadedData.bgmVolume;
     }
 }
