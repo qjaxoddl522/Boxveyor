@@ -48,10 +48,6 @@ public class SaveManager : MonoBehaviour
             Debug.LogWarning("세이브 파일이 없어 새로 생성: " + savePath);
         }
         SaveGame();
-
-        //게임 상태 복원
-        SetBoxScoreTotal_Endless(gameData.boxScoreTotal_endless);
-        SetDay_Endless(gameData.day_endless);
     }
 
     //==========================================================
@@ -142,6 +138,16 @@ public class SaveManager : MonoBehaviour
         }
     }
 
+    void Start()
+    {
+        //게임 상태 복원
+        SetBoxScoreTotal_Endless(gameData.boxScoreTotal_endless);
+        SetDay_Endless(gameData.day_endless);
+
+        SoundManager.Instance.SetBgmVolume(float.Parse(gameData.bgmVolume));
+        SoundManager.Instance.SetSfxVolume(float.Parse(gameData.sfxVolume));
+    }
+
     //엔드리스 게임 수치 초기화
     public void InitGame_Endless(bool isLifeRefresh = false)
     {
@@ -166,8 +172,8 @@ public class GameData
     public int dayHighScore_endless;
 
     //설정
-    public float sfxVolume;
-    public float bgmVolume;
+    public string bgmVolume; //부동소수점 저장 방지를 위해 문자열 저장
+    public string sfxVolume;
 
     //초기값
     public GameData()
@@ -182,8 +188,8 @@ public class GameData
         boxHighScore_endless = 0;
         dayHighScore_endless = 0;
 
-        sfxVolume = 0.5f;
-        bgmVolume = 0.5f;
+        bgmVolume = "1";
+        sfxVolume = "1";
     }
 
     //일반화된 배열 크기 갱신
@@ -217,7 +223,7 @@ public class GameData
         boxHighScore_endless = loadedData.boxHighScore_endless;
         dayHighScore_endless = loadedData.dayHighScore_endless;
 
-        sfxVolume = loadedData.sfxVolume;
         bgmVolume = loadedData.bgmVolume;
+        sfxVolume = loadedData.sfxVolume;
     }
 }

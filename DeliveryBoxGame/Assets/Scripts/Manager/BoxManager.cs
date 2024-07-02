@@ -94,11 +94,12 @@ public class BoxManager : MonoBehaviour
 
             //대기 시간 설정
             float randomRate = Random.Range(-gm.objSpawnIntervalRandomRange, gm.objSpawnIntervalRandomRange);
+            float spawnTime = gm.boxInterval + gm.boxInterval * randomRate;
             float coolTime = 0;
-            while (gm.boxSpawnInterval + gm.boxSpawnInterval * randomRate > coolTime)
+            while (spawnTime > coolTime)
             {
                 if (!gm.GetIsPause())
-                    coolTime += Time.deltaTime;
+                    coolTime += Time.deltaTime * (gm.GetBeltSpeed() / gm.initBeltSpeed);
                 yield return null;
             }
         }

@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,6 +7,7 @@ public class SoundManager : MonoBehaviour
 {
     [Header("#BGM")]
     public AudioClip[] bgmClip;
+    public float bgmDefaultVolume;
     public float bgmVolume;
     AudioSource bgmPlayer;
 
@@ -21,6 +23,7 @@ public class SoundManager : MonoBehaviour
 
     [Header("#SFX")]
     public AudioClip[] sfxClip;
+    public float sfxDefaultVolume;
     public float sfxVolume;
     public int channel; //동시에 나올 효과음의 수
     AudioSource[] sfxPlayer;
@@ -70,7 +73,7 @@ public class SoundManager : MonoBehaviour
         bgmPlayer = bgmObject.AddComponent<AudioSource>();
         bgmPlayer.playOnAwake = false;
         bgmPlayer.loop = true;
-        bgmPlayer.volume = bgmVolume;
+        bgmVolume = bgmDefaultVolume;
 
         //효과음 플레이어 초기화
         GameObject sfxObject = new GameObject("SfxPlayer");
@@ -81,8 +84,8 @@ public class SoundManager : MonoBehaviour
         {
             sfxPlayer[i] = sfxObject.AddComponent<AudioSource>();
             sfxPlayer[i].playOnAwake = false;
-            sfxPlayer[i].volume = sfxVolume;
         }
+        sfxVolume = sfxDefaultVolume;
     }
 
     public void PlayBgm(Bgm bgm)
@@ -109,8 +112,22 @@ public class SoundManager : MonoBehaviour
             bgmPlayer.Play();
         }
     }
-
+    public void SetBgmVolume(float volume)
+    {
+        bgmPlayer.volume = bgmVolume * volume;
+    }
     public bool IsBgmPlaying() { return bgmPlayer.isPlaying; }
+    public void FadeOutBgm(float fadeTime)
+    {
+        DOTween.To(() => bgmVolume, x => {
+            bgmVolume = x;
+            SetBgmVolume(float.Parse(SaveManager.Instance.gameData.bgmVolume));
+        }, 0, fadeTime).OnComplete(() => {
+            PlayBgm(Bgm.stop);
+            bgmVolume = bgmDefaultVolume;
+            SetBgmVolume(float.Parse(SaveManager.Instance.gameData.bgmVolume));
+        });
+    }
 
     public void PlaySfx(Sfx sfx)
     {
@@ -128,5 +145,10 @@ public class SoundManager : MonoBehaviour
             sfxPlayer[loopIndex].Play();
             break;
         }
+    }
+    public void SetSfxVolume(float volume)
+    {
+        foreach (AudioSource sfx in sfxPlayer)
+            sfx.volume = sfxVolume * volume;
     }
 }

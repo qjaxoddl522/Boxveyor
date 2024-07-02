@@ -1,9 +1,12 @@
 using DG.Tweening;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Random = UnityEngine.Random;
 
 public class BeltEnd : BeltNormal
 {
@@ -79,9 +82,12 @@ public class BeltEnd : BeltNormal
                         GameManager.Instance.SetGameProgress(2);
                         GameManager.Instance.SetBeltSpeed(0);
                         if (!SaveManager.Instance.isEndless)
-                            GameManager.Instance.Invoke("GameOver_Classic", 1.5f);
+                            GameManager.Instance.Invoke("GameOver_Classic", GameManager.Instance.gameEndInvokeTime);
                         else
-                            GameManager.Instance.Invoke("GameOver_Endless", 1.5f);
+                            GameManager.Instance.Invoke("GameOver_Endless", GameManager.Instance.gameEndInvokeTime);
+
+                        //배경음 정지
+                        SoundManager.Instance.FadeOutBgm(GameManager.Instance.gameEndInvokeTime);
 
                         //출구 고장 이펙트
                         GameObject effect = Instantiate(GameManager.Instance.smokeEffectPrefab, GameManager.Instance.effectGroup);
@@ -100,9 +106,12 @@ public class BeltEnd : BeltNormal
                 {
                     GameManager.Instance.SetGameProgress(2);
                     if (!SaveManager.Instance.isEndless)
-                        GameManager.Instance.Invoke("GameClear_Classic", 1.5f);
+                        GameManager.Instance.Invoke("GameClear_Classic", GameManager.Instance.gameEndInvokeTime);
                     else
-                        GameManager.Instance.Invoke("GameClear_Endless", 1.5f);
+                        GameManager.Instance.Invoke("GameClear_Endless", GameManager.Instance.gameEndInvokeTime);
+
+                    //배경음 정지
+                    SoundManager.Instance.FadeOutBgm(GameManager.Instance.gameEndInvokeTime);
                 }
             }
             boxManager.boxPool.Release(boxItem);

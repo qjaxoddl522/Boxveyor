@@ -83,7 +83,6 @@ public class GameStartManager : MonoBehaviour
         
         //초기 벨트 속도와 그에 맞는 박스 생성 속도 설정
         gm.initBeltSpeed = gm.gameInfo.PopBeltSpeedQueue().Item2;
-        gm.initBoxSpawnInterval = gm.GetBoxSpawnInterval(gm.initBeltSpeed);
     }
 
     public void ShowPanel()
@@ -119,7 +118,7 @@ public class GameStartManager : MonoBehaviour
         conditionText.gameObject.SetActive(false);
         startButton.gameObject.SetActive(false);
 
-        SoundManager.Instance.PlayBgm(SoundManager.Bgm.stop);
+        SoundManager.Instance.FadeOutBgm(GameManager.Instance.gameEndInvokeTime);
         SoundManager.Instance.PlaySfx(SoundManager.Sfx.startButton);
         startPanelAnim.SetBool("isShow", false);
     }

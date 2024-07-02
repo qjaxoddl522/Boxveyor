@@ -49,10 +49,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isIngameScene: 1
   boxManager: {fileID: 0}
-  boxInterval: 3
-  objSpawnIntervalRandomRange: 0.1
-  boxSpawnInterval: 999
-  initBoxSpawnInterval: 0
+  <boxInterval>k__BackingField: 3
+  <objSpawnIntervalRandomRange>k__BackingField: 0.1
+  <gameEndInvokeTime>k__BackingField: 1.5
   beltSpeed: 0
   initBeltSpeed: 0
   starOnSprite: {fileID: -404705134, guid: 995e8ce19aa1d1c4a970074980fd5207, type: 3}
@@ -70,7 +69,6 @@ MonoBehaviour:
   pauseUI: {fileID: 0}
   gameclearUI: {fileID: 0}
   gameoverUI: {fileID: 0}
-  gcStarImage: []
   speedUpText: {fileID: 0}
 --- !u!114 &7745116835204777805
 MonoBehaviour:

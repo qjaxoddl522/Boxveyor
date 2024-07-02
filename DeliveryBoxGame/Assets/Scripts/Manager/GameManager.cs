@@ -1,15 +1,11 @@
 using DG.Tweening;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Pool;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UnityEngine.VFX;
 using Sequence = DG.Tweening.Sequence;
 
 public class GameManager : MonoBehaviour
@@ -17,29 +13,21 @@ public class GameManager : MonoBehaviour
     public bool isIngameScene; //메인화면과 인게임 구분
 
     [Header("# Custom Field")]
-    [SerializeField] BoxManager boxManager; //게임 시작 시 사용
-    [SerializeField] private float boxInterval; //박스 사이 간격
-    public float objSpawnIntervalRandomRange; //오브젝트 생성 주기 랜덤 범위
+    [SerializeField] private BoxManager boxManager; //게임 시작 시 사용
+    [field: SerializeField] public float boxInterval { get; private set; } //박스 사이 간격
+    [field: SerializeField] public float objSpawnIntervalRandomRange { get; private set; } //오브젝트 생성 주기 랜덤 범위
+    [field: SerializeField] public float gameEndInvokeTime { get; private set; } //게임 종료 시 UI 등장 유예시간
 
     [Header("# Auto Field")]
-    public float boxSpawnInterval; //박스 생성 주기
-    public float initBoxSpawnInterval; //초기 박스 생성 주기
-
     [SerializeField] private float beltSpeed; //벨트 속도
-    public float initBeltSpeed; //초기 벨트 속도 (박스 생성 주기와 맞추기 위함)
+    public float initBeltSpeed; //초기 벨트 속도 (박스 간격 일관성 유지)
     public void SetBeltSpeed(float targetBeltSpeed)
     {
         //벨트 속도의 유연한 변화
         float animationTime = Mathf.Abs(beltSpeed - targetBeltSpeed) * 2.5f;
-        float targetBoxSpawnInterval = GetBoxSpawnInterval(targetBeltSpeed);
         DOTween.To(() => beltSpeed, x => beltSpeed = x, targetBeltSpeed, animationTime);
-        DOTween.To(() => boxSpawnInterval, x => boxSpawnInterval = x, targetBoxSpawnInterval, animationTime).OnComplete(() =>
-        {
-            boxSpawnInterval = targetBoxSpawnInterval;
-        });
     }
     public float GetBeltSpeed() { return beltSpeed; }
-    public float GetBoxSpawnInterval(float beltSpeed) { return (beltSpeed != 0) ? (float)Math.Round(boxInterval / beltSpeed, 1) : 999; }
 
     //남은 박스 수(메인 화면을 위해 1이상으로 설정)
     private int boxNum = 1;
@@ -420,7 +408,6 @@ public class GameManager : MonoBehaviour
     public void GameOver_Classic()
     {
         gameoverUI.SetActive(true);
-        SoundManager.Instance.PlayBgm(SoundManager.Bgm.stop);
 
         //위치, 투명도 설정
         Vector3 goPosition = goRect.anchoredPosition;
@@ -441,9 +428,9 @@ public class GameManager : MonoBehaviour
         goMain.GetComponent<Button>().interactable = false;
 
         float textFadeTime = 1f;
-        //시퀀스 
+        //시퀀스
         Sequence seq = DOTween.Sequence();
-        //어두워짐
+           //어두워짐
         seq.Append(gameStartManager.darkImage.DOFade(gameStartManager.darkAlpha, 1f))
            //게임 오버 이미지 내려오며 효과음 재생
            .Append(goRect.DOAnchorPos(goPosition, 1.5f).SetEase(Ease.OutBounce).OnStart(() => 

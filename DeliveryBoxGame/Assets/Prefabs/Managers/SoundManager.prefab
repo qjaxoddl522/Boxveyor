@@ -58,7 +58,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: bef0cef2ded0f0645ad90c6e5bdd4965, type: 3}
   - {fileID: 8300000, guid: 35967e8a4dfb1664e9b066939272c0a4, type: 3}
   - {fileID: 8300000, guid: 1f2ad53bacc245642854dbdc8ea71a9b, type: 3}
-  bgmVolume: 0.5
+  bgmDefaultVolume: 0.5
+  bgmVolume: 0
   sfxClip:
   - {fileID: 8300000, guid: b6a9080f01d63c943be127cc4d42c6b1, type: 3}
   - {fileID: 8300000, guid: 5b040838301f08b458c9e93fd21dffab, type: 3}
@@ -73,5 +74,6 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 99dbfa846fa8e4141a50ae108d2a8156, type: 3}
   - {fileID: 8300000, guid: a6682dbb6abe85e43b9889567bebd6f7, type: 3}
   - {fileID: 8300000, guid: 20e3a3b0bd40cda4685f553a88287af0, type: 3}
-  sfxVolume: 0.5
+  sfxDefaultVolume: 0.5
+  sfxVolume: 0
   channel: 16

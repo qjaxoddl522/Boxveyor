@@ -721,7 +721,7 @@ public class BeltMapManager : MonoBehaviour
         int[] beltOrderIndex = Enumerable.Range(0, endPoint.Count).ToArray();
         int[] diff = new int[endPoint.Count]; //각 endPoint와의 거리
         for (int i = 0; i < endPoint.Count; i++)
-            diff[i] = Math.Abs(clx - endPoint[i][0]) + Math.Abs(cly - endPoint[i][1]);
+            diff[i] = Mathf.Abs(clx - endPoint[i][0]) + Mathf.Abs(cly - endPoint[i][1]);
         Array.Sort(diff, beltOrderIndex); //diff 배열대로 beltOrderIndex 정렬(내림차순)
 
         //분류기 ~ 도착 지점 벨트 생성
