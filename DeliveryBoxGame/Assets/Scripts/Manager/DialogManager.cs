@@ -73,7 +73,7 @@ public class DialogManager : MonoBehaviour
         }
 
         //다음 대사 가져오기
-        var talkPortraitData = dialogData.getTalkData(talkID, talkIndex);
+        var talkPortraitData = dialogData.GetTalkData(talkID, talkIndex);
 
         //대화 종료
         if (talkPortraitData == null)
@@ -90,7 +90,7 @@ public class DialogManager : MonoBehaviour
         //다음 대사 및 캐릭터 이미지 적용
         talkData = talkPortraitData.Split('|')[0];
         talkText.text = string.Empty;
-        characterImage.sprite = dialogData.getPortrait(int.Parse(talkPortraitData.Split('|')[1]));
+        characterImage.sprite = dialogData.GetPortrait(int.Parse(talkPortraitData.Split('|')[1]));
         typeCorutine = StartCoroutine(typeLine(talkData));
         talkIndex++;
     }

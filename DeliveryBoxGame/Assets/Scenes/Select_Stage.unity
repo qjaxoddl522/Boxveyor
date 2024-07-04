@@ -3336,6 +3336,10 @@ PrefabInstance:
       propertyPath: isIngameScene
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5900002663389909793, guid: 466ae1bee07182347a1cfd495159a274, type: 3}
+      propertyPath: buttonBehavior
+      value: 
+      objectReference: {fileID: 104477254}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

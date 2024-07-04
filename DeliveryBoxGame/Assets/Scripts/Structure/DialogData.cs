@@ -15,7 +15,12 @@ public class DialogData : MonoBehaviour
         talkData = CsvReader.ReadCsvData(talkDataCsvFile);
     }
 
-    public string getTalkData(int id, int talkIndex)
+    public bool CheckDataExists(int id)
+    {
+        return talkData.ContainsKey(id);
+    }
+
+    public string GetTalkData(int id, int talkIndex)
     {
         //마지막 대사면 null리턴
         if (talkIndex == talkData[id].Length)
@@ -23,7 +28,7 @@ public class DialogData : MonoBehaviour
         return talkData[id][talkIndex];
     }
 
-    public Sprite getPortrait(int id)
+    public Sprite GetPortrait(int id)
     {
         return portraitData[id];
     }

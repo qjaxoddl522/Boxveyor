@@ -53,14 +53,8 @@ public class GameStartManager : MonoBehaviour
             sm.SetLife(SaveManager.maxLifeNum);
 
             //대화
-            if (level == 1)
-                dialogManager.StartDialog(100);
-            else if (level == 2)
-                dialogManager.StartDialog(200);
-            else if (level == 4)
-                dialogManager.StartDialog(300);
-            else if (level == 7)
-                dialogManager.StartDialog(400);
+            if (dialogManager.dialogData.CheckDataExists(level))
+                dialogManager.StartDialog(level);
             else
                 ShowPanel();
         }
@@ -71,8 +65,8 @@ public class GameStartManager : MonoBehaviour
 
             //대화
             int day = sm.GetDay_Endless();
-            if (day == 10)
-                dialogManager.StartDialog(-1);
+            if (dialogManager.dialogData.CheckDataExists(day+100))
+                dialogManager.StartDialog(day+100);
             else
                 ShowPanel();
         }

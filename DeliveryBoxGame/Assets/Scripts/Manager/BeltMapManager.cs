@@ -35,6 +35,8 @@ public class BeltMapManager : MonoBehaviour
 
     public void GenerateBeltMap(int stageID)
     {
+        GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
+
         beltMap = new List<int>[width, height];
         
         //리스트로 초기화
@@ -54,11 +56,10 @@ public class BeltMapManager : MonoBehaviour
             case 1: //2방향 분류
                 {
                     /* 게임 정보 설정 */
-                    GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
-                    GameManager.Instance.SetBoxNum(5);
+                    GameManager.Instance.SetBoxNum(10);
                     //큐에 삽입(boxNum 내림차순)
-                    gameInfo.AppendBeltSpeedQueue(-1, 1.25f); //초기값
+                    gameInfo.AppendBeltSpeedQueue(-1, 1.0f); //초기값
 
                     //시작 지점 생성
                     int stx = AssignStartPoint(new int[] { 0, 1 });
@@ -81,23 +82,21 @@ public class BeltMapManager : MonoBehaviour
 
                     break;
                 }
-            case 2: //벨트 속도 증가 + 2방향 분류
+            case 2: //2방향 분류
                 {
                     /* 게임 정보 설정 */
-                    GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
-                    GameManager.Instance.SetBoxNum(20);
+                    GameManager.Instance.SetBoxNum(15);
                     //큐에 삽입(boxNum 내림차순)
-                    gameInfo.AppendBeltSpeedQueue(-1, 1f); //초기값
-                    gameInfo.AppendBeltSpeedQueue(10, 1.5f); //초기값
+                    gameInfo.AppendBeltSpeedQueue(-1, 1.2f); //초기값
 
                     //시작 지점 생성
-                    int stx = AssignStartPoint(new int[] { 2, 3 });
+                    int stx = AssignStartPoint(new int[] { 1, 2 });
 
                     //도착 지점 생성(하단)
                     endPointDict[0] = new List<int[]>();
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 1 }, 270));
                     endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 2 }, 270));
-                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 3 }, 270));
 
                     //2방향 분류기 배치
                     cls.Add(AssignClassifier(1, 4, 3, 5, new int[] { 0, 2 }));
@@ -115,11 +114,10 @@ public class BeltMapManager : MonoBehaviour
             case 3: //3방향 분류
                 {
                     /* 게임 정보 설정 */
-                    GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
                     GameManager.Instance.SetBoxNum(20);
                     //큐에 삽입(boxNum 내림차순)
-                    gameInfo.AppendBeltSpeedQueue(-1, 1f); //초기값
+                    gameInfo.AppendBeltSpeedQueue(-1, 1.0f); //초기값
 
                     //시작 지점 생성
                     int stx = AssignStartPoint(new int[] { 2, 3, 4 });
@@ -143,10 +141,231 @@ public class BeltMapManager : MonoBehaviour
 
                     break;
                 }
+            case 4: //벨트 속도 증가 + 2방향 분류
+                {
+                    /* 게임 정보 설정 */
+                    //박스 수 설정
+                    GameManager.Instance.SetBoxNum(25);
+                    //큐에 삽입(boxNum 내림차순)
+                    gameInfo.AppendBeltSpeedQueue(-1, 1.0f); //초기값
+                    gameInfo.AppendBeltSpeedQueue(15, 1.2f);
+
+                    //시작 지점 생성
+                    int stx = AssignStartPoint(new int[] { 0, 4 });
+
+                    //도착 지점 생성(하단)
+                    endPointDict[0] = new List<int[]>();
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 0 }, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 4 }, 270));
+
+                    //2방향 분류기 배치
+                    cls.Add(AssignClassifier(1, 4, 3, 5, new int[] { 0, 2 }));
+                    int clx = cls[0][0]; int cly = cls[0][1];
+
+                    //시작 지점 ~ 분류기 벨트 생성
+                    if (!AssignBelt(stx, 1, clx, cly, false))
+                        Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
+
+                    //2방향 분류기 ~ 도착 지점 벨트 생성
+                    AssignClassifierEndToOther(clx, cly, endPointDict[0]);
+
+                    break;
+                }
+            case 5: //벨트 속도 증가 + 2방향 분류
+                {
+                    /* 게임 정보 설정 */
+                    //박스 수 설정
+                    GameManager.Instance.SetBoxNum(30);
+                    //큐에 삽입(boxNum 내림차순)
+                    gameInfo.AppendBeltSpeedQueue(-1, 1.1f); //초기값
+                    gameInfo.AppendBeltSpeedQueue(20, 1.3f);
+                    gameInfo.AppendBeltSpeedQueue(10, 1.5f);
+
+                    //시작 지점 생성
+                    int stx = AssignStartPoint(new int[] { 0, 4 });
+
+                    //도착 지점 생성(하단)
+                    endPointDict[0] = new List<int[]>();
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 0 }, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 4 }, 270));
+
+                    //2방향 분류기 배치
+                    cls.Add(AssignClassifier(1, 4, 3, 5, new int[] { 0, 2 }));
+                    int clx = cls[0][0]; int cly = cls[0][1];
+
+                    //시작 지점 ~ 분류기 벨트 생성
+                    if (!AssignBelt(stx, 1, clx, cly, false))
+                        Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
+
+                    //2방향 분류기 ~ 도착 지점 벨트 생성
+                    AssignClassifierEndToOther(clx, cly, endPointDict[0]);
+
+                    break;
+                }
+            case 6: //3방향 분류
+                {
+                    /* 게임 정보 설정 */
+                    //박스 수 설정
+                    GameManager.Instance.SetBoxNum(25);
+                    //큐에 삽입(boxNum 내림차순)
+                    gameInfo.AppendBeltSpeedQueue(-1, 1.2f); //초기값
+
+                    //시작 지점 생성
+                    int stx = AssignStartPoint(new int[] { 0, 1, 2 });
+
+                    //도착 지점 생성(하단)
+                    endPointDict[0] = new List<int[]>();
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 0 }, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 1 }, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 2 }, 270));
+
+                    //3방향 분류기 배치
+                    cls.Add(AssignClassifier(1, 4, 3, 5, new int[] { 0, 1, 2 }));
+                    int clx = cls[0][0]; int cly = cls[0][1];
+
+                    //시작 지점 ~ 분류기 벨트 생성
+                    if (!AssignBelt(stx, 1, clx, cly, false))
+                        Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
+
+                    //3방향 분류기 ~ 도착 지점 벨트 생성
+                    AssignClassifierEndToOther(clx, cly, endPointDict[0]);
+
+                    break;
+                }
+            case 7: //벨트 속도 증가 + 3방향 분류
+                {
+                    /* 게임 정보 설정 */
+                    //박스 수 설정
+                    GameManager.Instance.SetBoxNum(35);
+                    //큐에 삽입(boxNum 내림차순)
+                    gameInfo.AppendBeltSpeedQueue(-1, 1.0f); //초기값
+                    gameInfo.AppendBeltSpeedQueue(30, 1.2f);
+                    gameInfo.AppendBeltSpeedQueue(20, 1.4f);
+
+                    //시작 지점 생성
+                    int stx = AssignStartPoint(new int[] { 1, 2, 3 });
+
+                    //도착 지점 생성(하단)
+                    endPointDict[0] = new List<int[]>();
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 1 }, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 2 }, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 3 }, 270));
+
+                    //3방향 분류기 배치
+                    cls.Add(AssignClassifier(1, 4, 3, 5, new int[] { 0, 1, 2 }));
+                    int clx = cls[0][0]; int cly = cls[0][1];
+
+                    //시작 지점 ~ 분류기 벨트 생성
+                    if (!AssignBelt(stx, 1, clx, cly, false))
+                        Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
+
+                    //3방향 분류기 ~ 도착 지점 벨트 생성
+                    AssignClassifierEndToOther(clx, cly, endPointDict[0]);
+
+                    break;
+                }
+            case 8: //2방향 분류 + 2방향 분류
+                {
+                    /* 게임 정보 설정 */
+                    //박스 수 설정
+                    GameManager.Instance.SetBoxNum(35);
+                    //큐에 삽입(boxNum 내림차순)
+                    gameInfo.AppendBeltSpeedQueue(-1, 1.0f); //초기값
+
+                    //시작 지점 생성 1
+                    int stx = AssignStartPoint(new int[] { 0, 1 }, 0, 1);
+
+                    //도착 지점 생성 1
+                    endPointDict[0] = new List<int[]>();
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width / 2, height - 1, new int[] { 0 }, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width / 2, height - 1, new int[] { 1 }, 270));
+
+                    //2방향 분류기 배치
+                    cls.Add(AssignClassifier(1, 4, 1, 5, new int[] { 0, 1 }));
+                    int clx = cls[0][0]; int cly = cls[0][1];
+
+                    //시작 지점 ~ 분류기 벨트 생성
+                    if (!AssignBelt(stx, 1, clx, cly, false))
+                        Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
+
+                    //2방향 분류기 ~ 도착 지점 벨트 생성
+                    AssignClassifierEndToOther(clx, cly, endPointDict[0]);
+
+                    //시작 지점 생성 2
+                    stx = AssignStartPoint(new int[] { 3, 4 }, 3, 4);
+
+                    //도착 지점 생성 2
+                    endPointDict[1] = new List<int[]>();
+                    endPointDict[1].Add(AssignEndPoint(width / 2, height - 1, width - 1, height - 1, new int[] { 3 }, 270));
+                    endPointDict[1].Add(AssignEndPoint(width / 2, height - 1, width - 1, height - 1, new int[] { 4 }, 270));
+
+                    //2방향 분류기 배치
+                    cls.Add(AssignClassifier(3, 4, 3, 5, new int[] { 1, 2 }));
+                    clx = cls[1][0]; cly = cls[1][1];
+
+                    //시작 지점 ~ 분류기 벨트 생성
+                    if (!AssignBelt(stx, 1, clx, cly, false))
+                        Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
+
+                    //2방향 분류기 ~ 도착 지점 벨트 생성
+                    AssignClassifierEndToOther(clx, cly, endPointDict[1]);
+
+                    break;
+                }
+            case 9: //2방향 분류 + 2방향 분류 + 벨트 속도 증가
+                {
+                    /* 게임 정보 설정 */
+                    //박스 수 설정
+                    GameManager.Instance.SetBoxNum(40);
+                    //큐에 삽입(boxNum 내림차순)
+                    gameInfo.AppendBeltSpeedQueue(-1, 1.0f); //초기값
+                    gameInfo.AppendBeltSpeedQueue(30, 1.1f);
+                    gameInfo.AppendBeltSpeedQueue(20, 1.2f);
+                    gameInfo.AppendBeltSpeedQueue(10, 1.3f);
+
+                    //시작 지점 생성 1
+                    int stx = AssignStartPoint(new int[] { 0, 1 }, 0, 1);
+
+                    //도착 지점 생성 1
+                    endPointDict[0] = new List<int[]>();
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width / 2, height - 1, new int[] { 0 }, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width / 2, height - 1, new int[] { 1 }, 270));
+
+                    //2방향 분류기 배치
+                    cls.Add(AssignClassifier(1, 4, 1, 5, new int[] { 0, 1 }));
+                    int clx = cls[0][0]; int cly = cls[0][1];
+
+                    //시작 지점 ~ 분류기 벨트 생성
+                    if (!AssignBelt(stx, 1, clx, cly, false))
+                        Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
+
+                    //2방향 분류기 ~ 도착 지점 벨트 생성
+                    AssignClassifierEndToOther(clx, cly, endPointDict[0]);
+
+                    //시작 지점 생성 2
+                    stx = AssignStartPoint(new int[] { 3, 4 }, 3, 4);
+
+                    //도착 지점 생성 2
+                    endPointDict[1] = new List<int[]>();
+                    endPointDict[1].Add(AssignEndPoint(width / 2, height - 1, width - 1, height - 1, new int[] { 3 }, 270));
+                    endPointDict[1].Add(AssignEndPoint(width / 2, height - 1, width - 1, height - 1, new int[] { 4 }, 270));
+
+                    //2방향 분류기 배치
+                    cls.Add(AssignClassifier(3, 4, 3, 5, new int[] { 1, 2 }));
+                    clx = cls[1][0]; cly = cls[1][1];
+
+                    //시작 지점 ~ 분류기 벨트 생성
+                    if (!AssignBelt(stx, 1, clx, cly, false))
+                        Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
+
+                    //2방향 분류기 ~ 도착 지점 벨트 생성
+                    AssignClassifierEndToOther(clx, cly, endPointDict[1]);
+
+                    break;
+                }
             case 200: //스캔 2방향 분류
                 {
                     /* 게임 정보 설정 */
-                    GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
                     GameManager.Instance.SetBoxNum(30);
                     //큐에 삽입(boxNum 내림차순)
@@ -176,7 +395,6 @@ public class BeltMapManager : MonoBehaviour
             case 201: //스캔 3방향 분류
                 {
                     /* 게임 정보 설정 */
-                    GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
                     GameManager.Instance.SetBoxNum(25);
                     //큐에 삽입(boxNum 내림차순)
@@ -207,7 +425,6 @@ public class BeltMapManager : MonoBehaviour
             case 202: //벨트 속도 증가 + 스캔 3방향 분류
                 {
                     /* 게임 정보 설정 */
-                    GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
                     GameManager.Instance.SetBoxNum(25);
                     //큐에 삽입(boxNum 내림차순)
@@ -239,7 +456,6 @@ public class BeltMapManager : MonoBehaviour
             case 203: //벨트 속도 증가 + 3방향 분류
                 {
                     /* 게임 정보 설정 */
-                    GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
                     GameManager.Instance.SetBoxNum(30);
                     //큐에 삽입(boxNum 내림차순)
@@ -272,7 +488,6 @@ public class BeltMapManager : MonoBehaviour
             case 300: //불량확인 2방향 분류 + 2방향 분류
                 {
                     /* 게임 정보 설정 */
-                    GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
                     GameManager.Instance.SetBoxNum(30);
                     //큐에 삽입(boxNum 내림차순)
@@ -316,7 +531,6 @@ public class BeltMapManager : MonoBehaviour
             case 301: //불량확인 2방향 분류 + 스캔 2방향 분류
                 {
                     /* 게임 정보 설정 */
-                    GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
                     GameManager.Instance.SetBoxNum(30);
                     //큐에 삽입(boxNum 내림차순)
@@ -360,7 +574,6 @@ public class BeltMapManager : MonoBehaviour
             case 302: //불량확인 2방향 분류 + 2방향 분류 + 벨트 속도 증가
                 {
                     /* 게임 정보 설정 */
-                    GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
                     GameManager.Instance.SetBoxNum(40);
                     //큐에 삽입(boxNum 내림차순)
@@ -406,7 +619,6 @@ public class BeltMapManager : MonoBehaviour
             case 303: //불량확인 2방향 분류 + 3방향 분류 + 벨트 속도 증가
                 {
                     /* 게임 정보 설정 */
-                    GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
                     GameManager.Instance.SetBoxNum(30);
                     //큐에 삽입(boxNum 내림차순)
@@ -452,7 +664,6 @@ public class BeltMapManager : MonoBehaviour
             case 304: //불량확인 2방향 분류 + 스캔 2방향 분류 + 벨트 속도 증가
                 {
                     /* 게임 정보 설정 */
-                    GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
                     GameManager.Instance.SetBoxNum(30);
                     //큐에 삽입(boxNum 내림차순)
@@ -498,7 +709,6 @@ public class BeltMapManager : MonoBehaviour
             case 400: //불량확인 2방향 분류 + 벨트 속도 증가 + 3방향 분류 + 드론
                 {
                     /* 게임 정보 설정 */
-                    GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
                     GameManager.Instance.SetBoxNum(50);
                     //큐에 삽입(boxNum 내림차순)
@@ -548,7 +758,6 @@ public class BeltMapManager : MonoBehaviour
             case 401: //벨트 속도 증가 + 2방향 분류 + 스캔 2방향 분류
                 {
                     /* 게임 정보 설정 */
-                    GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
                     GameManager.Instance.SetBoxNum(50);
                     //큐에 삽입(boxNum 내림차순)
@@ -598,7 +807,6 @@ public class BeltMapManager : MonoBehaviour
             case 402: //2방향 분류 + 2방향 분류 + 드론
                 {
                     /* 게임 정보 설정 */
-                    GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
                     GameManager.Instance.SetBoxNum(50);
                     //큐에 삽입(boxNum 내림차순)
@@ -650,7 +858,6 @@ public class BeltMapManager : MonoBehaviour
             case 403: //벨트 속도 증가 + 스캔 3방향 분류 + 드론
                 {
                     /* 게임 정보 설정 */
-                    GameManager.GameInfo gameInfo = GameManager.Instance.gameInfo;
                     //박스 수 설정
                     GameManager.Instance.SetBoxNum(60);
                     //큐에 삽입(boxNum 내림차순)

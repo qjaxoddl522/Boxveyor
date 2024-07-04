@@ -13,7 +13,8 @@ public class GameManager : MonoBehaviour
     public bool isIngameScene; //메인화면과 인게임 구분
 
     [Header("# Custom Field")]
-    [SerializeField] private BoxManager boxManager; //게임 시작 시 사용
+    [SerializeField] private ButtonBehavior buttonBehavior;
+    [SerializeField] private BoxManager boxManager;
     [field: SerializeField] public float boxInterval { get; private set; } //박스 사이 간격
     [field: SerializeField] public float objSpawnIntervalRandomRange { get; private set; } //오브젝트 생성 주기 랜덤 범위
     [field: SerializeField] public float gameEndInvokeTime { get; private set; } //게임 종료 시 UI 등장 유예시간
@@ -225,6 +226,11 @@ public class GameManager : MonoBehaviour
             {
                 GamePause();
             }
+            //스테이지 선택화면이면 메인화면으로
+            else if (SceneManager.GetActiveScene().name == "Select_Stage")
+            {
+                buttonBehavior.BtnLoadScene("Main");
+            }
             //메인화면이면 게임 종료
             else
             {
@@ -286,23 +292,25 @@ public class GameManager : MonoBehaviour
     public void GameClear_Classic()
     {
         gameclearUI.SetActive(true);
-        SoundManager.Instance.PlayBgm(SoundManager.Bgm.stop);
 
         //수치 설정
         SaveManager sm = SaveManager.Instance;
         int star = sm.GetLifeNum();
-        int nowlevel = sm.GetGameLevel() - 1;
-        sm.gameData.star[nowlevel] = Mathf.Max(sm.gameData.star[nowlevel], star);
-        sm.gameData.star[nowlevel + 1] = Mathf.Max(sm.gameData.star[nowlevel + 1], 0);
+        int nowlevelIdx = sm.GetGameLevel() - 1;
+        sm.gameData.star[nowlevelIdx] = Mathf.Max(sm.gameData.star[nowlevelIdx], star);
+        if (sm.GetGameLevel() < SaveManager.stageNum)
+            sm.gameData.star[nowlevelIdx + 1] = Mathf.Max(sm.gameData.star[nowlevelIdx + 1], 0);
         sm.SaveGame();
-        //다음 버튼을 눌렀을 때 등장해야하는 레벨 설정
-        sm.SetGameLevel(nowlevel + 1);
-
-        //위치, 투명도 설정
-        gcImage.color = AlphaSet(gcImage.color, 0);
 
         gcTotalScore.gameObject.SetActive(false);
         gcScore.gameObject.SetActive(false);
+        if (sm.GetGameLevel() == SaveManager.stageNum)
+            gcNext.gameObject.SetActive(false);
+        //다음 버튼을 눌렀을 때 등장해야하는 레벨 설정
+        sm.SetGameLevel(sm.GetGameLevel() + 1);
+
+        //위치, 투명도 설정
+        gcImage.color = AlphaSet(gcImage.color, 0);
 
         foreach (Image st in gcStarImage)
             st.color = AlphaSet(st.color, 0);
@@ -347,7 +355,6 @@ public class GameManager : MonoBehaviour
     public void GameClear_Endless()
     {
         gameclearUI.SetActive(true);
-        SoundManager.Instance.PlayBgm(SoundManager.Bgm.stop);
 
         //수치 설정
         SaveManager sm = SaveManager.Instance;
@@ -359,11 +366,10 @@ public class GameManager : MonoBehaviour
         gcScoreText.text = "+" + score.ToString();
         //엔드리스 날짜 +1
         sm.SetDay_Endless(1, false);
+        gcStarGroup.gameObject.SetActive(false);
 
         //위치, 투명도 설정
         gcImage.color = AlphaSet(gcImage.color, 0);
-
-        gcStarGroup.gameObject.SetActive(false);
 
         gcTotalScoreImage.color = AlphaSet(gcTotalScoreImage.color, 0);
         gcTotalScoreText.color = AlphaSet(gcTotalScoreText.color, 0);
@@ -409,16 +415,16 @@ public class GameManager : MonoBehaviour
     {
         gameoverUI.SetActive(true);
 
+        goScoreImage.gameObject.SetActive(false);
+        goScoreText.gameObject.SetActive(false);
+        goBestScore.gameObject.SetActive(false);
+
         //위치, 투명도 설정
         Vector3 goPosition = goRect.anchoredPosition;
         goRect.anchoredPosition = new Vector3(0, 100, 0);
 
         goFiredTextBack.color = AlphaSet(goFiredTextBack.color, 0);
         goFiredTextFront.color = AlphaSet(goFiredTextFront.color, 0);
-
-        goScoreImage.gameObject.SetActive(false);
-        goScoreText.gameObject.SetActive(false);
-        goBestScore.gameObject.SetActive(false);
 
         Image goRetryImage = goRetry.GetComponent<Image>();
         Image goMainImage = goMain.GetComponent<Image>();
@@ -449,7 +455,6 @@ public class GameManager : MonoBehaviour
     public void GameOver_Endless()
     {
         gameoverUI.SetActive(true);
-        SoundManager.Instance.PlayBgm(SoundManager.Bgm.stop);
 
         //수치 설정
         SaveManager sm = SaveManager.Instance;

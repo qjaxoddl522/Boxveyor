@@ -38,6 +38,7 @@ public class SaveManager : MonoBehaviour
 
             gameData = new GameData();
             gameData.MergeData(loadedData);
+            gameData.CheckNewStage();
 
             Debug.Log("불러옴: " + savePath);
         }
@@ -225,5 +226,18 @@ public class GameData
 
         bgmVolume = loadedData.bgmVolume;
         sfxVolume = loadedData.sfxVolume;
+    }
+
+    // 업데이트 후 새로운 스테이지가 존재할 경우 해금 처리
+    public void CheckNewStage()
+    {
+        for (int i = SaveManager.stageNum - 1; i > 0; i--)
+        {
+            if (star[i-1] > 0 && star[i] == -1)
+            {
+                star[i] = 0;
+                break;
+            }
+        }
     }
 }
