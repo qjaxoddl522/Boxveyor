@@ -15,7 +15,7 @@ public class GameManager : MonoBehaviour
     [Header("# Custom Field")]
     [SerializeField] private ButtonBehavior buttonBehavior;
     [SerializeField] private BoxManager boxManager;
-    [field: SerializeField] public float boxInterval { get; private set; } //박스 사이 간격
+    [field: SerializeField] public float boxInterval { get; set; } //박스 사이 간격
     [field: SerializeField] public float objSpawnIntervalRandomRange { get; private set; } //오브젝트 생성 주기 랜덤 범위
     [field: SerializeField] public float gameEndInvokeTime { get; private set; } //게임 종료 시 UI 등장 유예시간
 

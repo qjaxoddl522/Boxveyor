@@ -1,6 +1,7 @@
 using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -31,9 +32,11 @@ public class LevelSwipeController : MonoBehaviour
 
     void Awake()
     {
-        currentPage = 1;
-        targetPos = levelPagesRect.localPosition;
         dragDistance = Screen.width / 10;
+
+        currentPage = SaveManager.Instance.gameData.lastPlayedStage / 9 + 1;
+        levelPagesRect.localPosition += (currentPage - 1) * pageStep;
+        targetPos = levelPagesRect.localPosition;
         UpdateBar();
         UpdateArrow();
     }

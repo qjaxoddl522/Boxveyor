@@ -163,6 +163,8 @@ public class GameData
 {
     //스테이지 별 개수
     public int[] star;
+    //페이지 위치 저장을 위해 사용
+    public int lastPlayedStage;
 
     //엔드리스 데이터
     public int boxScoreTotal_endless;
@@ -181,6 +183,7 @@ public class GameData
     {
         star = Enumerable.Repeat(-1, SaveManager.stageNum).ToArray();
         star[0] = 0;
+        lastPlayedStage = 0;
 
         boxScoreTotal_endless = 0;
         life_endless = 3;
@@ -215,6 +218,7 @@ public class GameData
     {
         //스테이지 데이터 병합
         star = UpdateDataSize(loadedData.star, SaveManager.stageNum, -1);
+        lastPlayedStage = loadedData.lastPlayedStage;
 
         //나머지 데이터 병합
         boxScoreTotal_endless = loadedData.boxScoreTotal_endless;

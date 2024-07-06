@@ -48,6 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isIngameScene: 1
+  buttonBehavior: {fileID: 0}
   boxManager: {fileID: 0}
   <boxInterval>k__BackingField: 3
   <objSpawnIntervalRandomRange>k__BackingField: 0.1
