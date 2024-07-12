@@ -34,20 +34,22 @@ public class LevelButtonController : MonoBehaviour
 
     public void LevelStart(int level)
     {
+        SaveManager sm = SaveManager.Instance;
         //클래식
         if (level >= 0)
         {
-            SaveManager.Instance.gameData.lastPlayedStage = level;
-            SaveManager.Instance.isEndless = false;
-            SaveManager.Instance.SetGameLevel(level);
+            sm.gameData.lastPlayedStage = level;
+            sm.isEndless = false;
+            sm.SetGameLevel(level);
         }
         //엔드리스
         else
         {
-            SaveManager.Instance.gameData.lastPlayedStage = SaveManager.stageNum;
-            SaveManager.Instance.isEndless = true;
+            sm.gameData.lastPlayedStage = SaveManager.stageNum;
+            sm.isEndless = true;
             //스테이지 결정
-            SaveManager.Instance.SetGameLevel(3);
+            int stage = sm.GetStage_Endless(sm.GetDay_Endless());
+            sm.SetGameLevel(stage);
         }
         buttonBehavior.BtnLoadScene("Ingame");
     }

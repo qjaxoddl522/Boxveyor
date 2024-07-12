@@ -4,8 +4,11 @@ using UnityEngine;
 
 public class CsvReader : MonoBehaviour
 {
-    public static Dictionary<int, string[]> ReadCsvData(TextAsset csvFile)
+    public static Dictionary<int, string[]> ReadCsvData(string csvFileName)
     {
+        //Resources 폴더에서 파일 불러오기
+        TextAsset csvFile = Resources.Load<TextAsset>(csvFileName);
+
         //불러오면서 마지막줄 공백 제거
         string csvRawText = csvFile.text.Substring(0, csvFile.text.Length - 1);
 

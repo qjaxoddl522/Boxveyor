@@ -77,7 +77,7 @@ public class BeltEnd : BeltNormal
                     exitSpriteRenderer.sprite = exitSprite[2];
 
                     //게임 오버
-                    if (SaveManager.Instance.GetLifeNum() <= 0)
+                    if (SaveManager.Instance.GetLife() <= 0)
                     {
                         GameManager.Instance.SetGameProgress(2);
                         GameManager.Instance.SetBeltSpeed(0);
@@ -102,7 +102,7 @@ public class BeltEnd : BeltNormal
                 }
 
                 //스테이지 클리어
-                if (FindObjectsOfType<BoxItem>().Length == 1 && SaveManager.Instance.GetLifeNum() > 0)
+                if (FindObjectsOfType<BoxItem>().Length == 1 && SaveManager.Instance.GetLife() > 0)
                 {
                     GameManager.Instance.SetGameProgress(2);
                     if (!SaveManager.Instance.isEndless)

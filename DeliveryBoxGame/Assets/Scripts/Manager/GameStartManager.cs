@@ -8,8 +8,6 @@ using DG.Tweening;
 
 public class GameStartManager : MonoBehaviour
 {
-    //csv 파일
-    [SerializeField] private TextAsset conditionDataCsvFile;
     private Dictionary<int, string[]> conditionData = new Dictionary<int, string[]>();
 
     [SerializeField] private BoxManager boxManager;
@@ -37,7 +35,7 @@ public class GameStartManager : MonoBehaviour
     void Awake()
     {
         startPanelAnim = GetComponent<Animator>();
-        conditionData = CsvReader.ReadCsvData(conditionDataCsvFile);
+        conditionData = CsvReader.ReadCsvData("ConditionData");
         darkAlpha = darkImage.color.a;
     }
 
@@ -65,10 +63,14 @@ public class GameStartManager : MonoBehaviour
 
             //대화
             int day = sm.GetDay_Endless();
-            if (dialogManager.dialogData.CheckDataExists(day+100))
-                dialogManager.StartDialog(day+100);
+            if (day == 1)
+                dialogManager.StartDialog(999);
             else
                 ShowPanel();
+
+            //엔드리스 데이터 임시 초기화 (강종컨 방지)
+            sm.gameData.InitEndlessData();
+            sm.SaveGame();
         }
 
         beltMapManager.GenerateBeltMap(level);

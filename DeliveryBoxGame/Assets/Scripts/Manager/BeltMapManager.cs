@@ -661,7 +661,7 @@ public class BeltMapManager : MonoBehaviour
 
                     break;
                 }
-            case 18: //불량확인 2방향 분류 + 2방향 분류 + 스캔 2방향 분류 + 벨트 속도 증가
+            case 18: //불량확인 2방향 분류 + 2방향 분류 + 스캔 2방향 분류 + 벨트 속도 증가 + 박스 간격 축소
                 {
                     /* 게임 정보 설정 */
                     //박스 수 설정
@@ -727,18 +727,52 @@ public class BeltMapManager : MonoBehaviour
 
                     break;
                 }
-            case 302: //불량확인 2방향 분류 + 2방향 분류 + 벨트 속도 증가
+            case 19: //벨트 속도 증가 + 2방향 분류 + 드론
                 {
                     /* 게임 정보 설정 */
                     //박스 수 설정
-                    GameManager.Instance.SetBoxNum(40);
+                    GameManager.Instance.SetBoxNum(30);
                     //큐에 삽입(boxNum 내림차순)
-                    gameInfo.AppendBeltSpeedQueue(-1, 1.25f); //초기값
-                    gameInfo.AppendBeltSpeedQueue(30, 1.5f);
-                    gameInfo.AppendBeltSpeedQueue(15, 1.75f);
+                    gameInfo.AppendBeltSpeedQueue(-1, 1.5f); //초기값
+                    gameInfo.AppendBeltSpeedQueue(15, 1.8f);
+                    //드론 생성 주기 설정
+                    gameInfo.normalDroneSpawnInterval = 10;
+                    gameInfo.bombDroneSpawnInterval = 10;
+
+                    //시작 지점 생성
+                    int stx = AssignStartPoint(new int[] { 0, 4 });
+
+                    //도착 지점 생성(하단)
+                    endPointDict[0] = new List<int[]>();
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 0 }, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 4 }, 270));
+
+                    //2방향 분류기 배치
+                    cls.Add(AssignClassifier(1, 4, 3, 5, new int[] { 0, 2 }));
+                    int clx = cls[0][0]; int cly = cls[0][1];
+
+                    //시작 지점 ~ 분류기 벨트 생성
+                    if (!AssignBelt(stx, 1, clx, cly))
+                        Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
+
+                    //2방향 분류기 ~ 도착 지점 벨트 생성
+                    AssignClassifierEndToOther(clx, cly, endPointDict[0]);
+
+                    break;
+                }
+            case 20: //불량확인 2방향 분류 + 2방향 분류 + 드론
+                {
+                    /* 게임 정보 설정 */
+                    //박스 수 설정
+                    GameManager.Instance.SetBoxNum(30);
+                    //큐에 삽입(boxNum 내림차순)
+                    gameInfo.AppendBeltSpeedQueue(-1, 1.3f); //초기값
+                    //드론 생성 주기 설정
+                    gameInfo.normalDroneSpawnInterval = 8;
+                    gameInfo.bombDroneSpawnInterval = 8;
 
                     //시작 지점 설정
-                    int stx = AssignStartPoint(new int[] { 20, 2, 3 });
+                    int stx = AssignStartPoint(new int[] { 20, 1, 2 });
 
                     //도착 지점 생성(우측)
                     endPointDict[0] = new List<int[]>();
@@ -746,15 +780,15 @@ public class BeltMapManager : MonoBehaviour
 
                     //도착 지점 생성(하단)
                     endPointDict[1] = new List<int[]>();
+                    endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 1 }, 270));
                     endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 2 }, 270));
-                    endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 3 }, 270));
 
                     //첫 번째 2방향 분류기 배치
                     cls.Add(AssignClassifier(1, 2, 3, 3, new int[] { 0, 2 }));
                     int cl1x = cls[0][0]; int cl1y = cls[0][1];
 
                     //시작 지점 ~ 첫 번째 분류기 벨트 생성
-                    if (!AssignBelt(stx, 1, cl1x, cl1y, 0))
+                    if (!AssignBelt(stx, 1, cl1x, cl1y))
                         Debug.Log("시작 지점 ~ 분류기1 벨트 생성 중단됨");
 
                     //두 번째 2방향 분류기 배치
@@ -772,63 +806,21 @@ public class BeltMapManager : MonoBehaviour
 
                     break;
                 }
-            case 303: //불량확인 2방향 분류 + 3방향 분류 + 벨트 속도 증가
+            case 21: //불량확인 2방향 분류 + 스캔 3방향 분류 + 벨트 속도 증가 + 드론
                 {
                     /* 게임 정보 설정 */
                     //박스 수 설정
-                    GameManager.Instance.SetBoxNum(30);
+                    GameManager.Instance.SetBoxNum(35);
                     //큐에 삽입(boxNum 내림차순)
-                    gameInfo.AppendBeltSpeedQueue(-1, 1.5f); //초기값
-                    gameInfo.AppendBeltSpeedQueue(10, 2f);
+                    gameInfo.AppendBeltSpeedQueue(-1, 1.1f); //초기값
+                    gameInfo.AppendBeltSpeedQueue(30, 1.3f);
+                    gameInfo.AppendBeltSpeedQueue(25, 1.5f);
+                    //드론 생성 주기 설정
+                    gameInfo.normalDroneSpawnInterval = 8;
+                    gameInfo.bombDroneSpawnInterval = 8;
 
                     //시작 지점 설정
-                    int stx = AssignStartPoint(new int[] { 20, 2, 3, 4 });
-
-                    //도착 지점 생성(우측)
-                    endPointDict[0] = new List<int[]>();
-                    endPointDict[0].Add(AssignEndPoint(width - 1, 3, width - 1, 5, new int[] { 20 }, 0));
-
-                    //도착 지점 생성(하단)
-                    endPointDict[1] = new List<int[]>();
-                    endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 2 }, 270));
-                    endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 3 }, 270));
-                    endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 4 }, 270));
-
-                    //첫 번째 2방향 분류기 배치
-                    cls.Add(AssignClassifier(1, 2, 3, 3, new int[] { 0, 2 }));
-                    int cl1x = cls[0][0]; int cl1y = cls[0][1];
-
-                    //시작 지점 ~ 첫 번째 분류기 벨트 생성
-                    if (!AssignBelt(stx, 1, cl1x, cl1y, 0))
-                        Debug.Log("시작 지점 ~ 분류기1 벨트 생성 중단됨");
-
-                    //두 번째 3방향 분류기 배치
-                    cls.Add(AssignClassifier(1, 5, 2, 6, new int[] { 0, 1, 2 }));
-                    int cl2x = cls[1][0]; int cl2y = cls[1][1];
-
-                    //첫 번째 분류기 출구와 이을 두 번째 분류기 입구 추가
-                    endPointDict[0].Add(new int[] { cl2x, cl2y, 0 });
-
-                    //첫 번째 2방향 분류기 ~ 도착 지점 + 두 번째 분류기 벨트 생성
-                    AssignClassifierEndToOther(cl1x, cl1y, endPointDict[0]);
-
-                    //두 번째 3방향 분류기 ~ 도착 지점 벨트 생성
-                    AssignClassifierEndToOther(cl2x, cl2y, endPointDict[1]);
-
-                    break;
-                }
-            case 304: //불량확인 2방향 분류 + 스캔 2방향 분류 + 벨트 속도 증가
-                {
-                    /* 게임 정보 설정 */
-                    //박스 수 설정
-                    GameManager.Instance.SetBoxNum(30);
-                    //큐에 삽입(boxNum 내림차순)
-                    gameInfo.AppendBeltSpeedQueue(-1, 1f); //초기값
-                    gameInfo.AppendBeltSpeedQueue(20, 1.5f);
-                    gameInfo.AppendBeltSpeedQueue(10, 1.75f);
-
-                    //시작 지점 설정
-                    int stx = AssignStartPoint(new int[] { 20, 10, 11 });
+                    int stx = AssignStartPoint(new int[] { 20, 10, 11, 12 });
 
                     //도착 지점 생성(우측)
                     endPointDict[0] = new List<int[]>();
@@ -838,70 +830,22 @@ public class BeltMapManager : MonoBehaviour
                     endPointDict[1] = new List<int[]>();
                     endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 10 }, 270));
                     endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 11 }, 270));
+                    endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 12 }, 270));
 
                     //첫 번째 2방향 분류기 배치
-                    cls.Add(AssignClassifier(1, 2, 3, 3, new int[] { 0, 2 }));
+                    cls.Add(AssignClassifier(1, 2, 3, 2, new int[] { 0, 2 }));
                     int cl1x = cls[0][0]; int cl1y = cls[0][1];
 
                     //시작 지점 ~ 첫 번째 분류기 벨트 생성
-                    if (!AssignBelt(stx, 1, cl1x, cl1y, 0))
-                        Debug.Log("시작 지점 ~ 분류기1 벨트 생성 중단됨");
-
-                    //두 번째 3방향 분류기 배치
-                    cls.Add(AssignClassifier(1, 5, 2, 6, new int[] { 0, 2 }));
-                    int cl2x = cls[1][0]; int cl2y = cls[1][1];
-
-                    //첫 번째 분류기 출구와 이을 두 번째 분류기 입구 추가 + 스캐너
-                    endPointDict[0].Add(new int[] { cl2x, cl2y, 1 });
-
-                    //첫 번째 2방향 분류기 ~ 도착 지점 + 두 번째 분류기 벨트 생성
-                    AssignClassifierEndToOther(cl1x, cl1y, endPointDict[0]);
-
-                    //두 번째 3방향 분류기 ~ 도착 지점 벨트 생성
-                    AssignClassifierEndToOther(cl2x, cl2y, endPointDict[1]);
-
-                    break;
-                }
-            case 400: //불량확인 2방향 분류 + 벨트 속도 증가 + 3방향 분류 + 드론
-                {
-                    /* 게임 정보 설정 */
-                    //박스 수 설정
-                    GameManager.Instance.SetBoxNum(50);
-                    //큐에 삽입(boxNum 내림차순)
-                    gameInfo.AppendBeltSpeedQueue(-1, 1.25f); //초기값
-                    gameInfo.AppendBeltSpeedQueue(30, 1.5f);
-                    gameInfo.AppendBeltSpeedQueue(10, 1.75f);
-                    //드론 생성 주기 설정
-                    gameInfo.normalDroneSpawnInterval = 5;
-                    gameInfo.bombDroneSpawnInterval = 6;
-
-                    //시작 지점 설정
-                    int stx = AssignStartPoint(new int[] { 20, 0, 3, 4 });
-
-                    //도착 지점 생성(우측)
-                    endPointDict[0] = new List<int[]>();
-                    endPointDict[0].Add(AssignEndPoint(width - 1, 3, width - 1, 5, new int[] { 20 }, 0));
-
-                    //도착 지점 생성(하단)
-                    endPointDict[1] = new List<int[]>();
-                    endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 0 }, 270));
-                    endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 3 }, 270));
-                    endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 4 }, 270));
-
-                    //첫 번째 2방향 분류기 배치
-                    cls.Add(AssignClassifier(1, 2, 3, 3, new int[] { 0, 2 }));
-                    int cl1x = cls[0][0]; int cl1y = cls[0][1];
-
-                    //시작 지점 ~ 첫 번째 분류기 벨트 생성
-                    if (!AssignBelt(stx, 1, cl1x, cl1y, 0))
+                    if (!AssignBelt(stx, 1, cl1x, cl1y))
                         Debug.Log("시작 지점 ~ 분류기1 벨트 생성 중단됨");
 
                     //두 번째 3방향 분류기 배치
                     cls.Add(AssignClassifier(1, 5, 2, 6, new int[] { 0, 1, 2 }));
                     int cl2x = cls[1][0]; int cl2y = cls[1][1];
 
-                    //첫 번째 분류기 출구와 이을 두 번째 분류기 입구 추가
-                    endPointDict[0].Add(new int[] { cl2x, cl2y, 0 });
+                    //첫 번째 분류기 출구와 이을 두 번째 분류기 입구 추가 + 스캐너
+                    endPointDict[0].Add(new int[] { cl2x, cl2y, 3 });
 
                     //첫 번째 2방향 분류기 ~ 도착 지점 + 두 번째 분류기 벨트 생성
                     AssignClassifierEndToOther(cl1x, cl1y, endPointDict[0]);
@@ -911,22 +855,77 @@ public class BeltMapManager : MonoBehaviour
 
                     break;
                 }
-            case 401: //벨트 속도 증가 + 2방향 분류 + 스캔 2방향 분류
+            case 22: //2방향 분류 + 2방향 분류 + 드론
                 {
                     /* 게임 정보 설정 */
                     //박스 수 설정
-                    GameManager.Instance.SetBoxNum(50);
+                    GameManager.Instance.SetBoxNum(35);
                     //큐에 삽입(boxNum 내림차순)
-                    gameInfo.AppendBeltSpeedQueue(-1, 1f); //초기값
-                    gameInfo.AppendBeltSpeedQueue(20, 1.25f);
+                    gameInfo.AppendBeltSpeedQueue(-1, 1.2f); //초기값
+                    //드론 생성 주기 설정
+                    gameInfo.normalDroneSpawnInterval = 8;
+                    gameInfo.bombDroneSpawnInterval = 8;
 
                     //시작 지점 생성 1
-                    int stx = AssignStartPoint(new int[] { 0, 1 }, 0, 1);
+                    int stx = AssignStartPoint(new int[] { 3, 4 }, 0, 1);
 
                     //도착 지점 생성 1
                     endPointDict[0] = new List<int[]>();
-                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width / 2, height - 1, new int[] { 0 }, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width / 2, height - 1, new int[] { 3 }, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width / 2, height - 1, new int[] { 4 }, 270));
+
+                    //2방향 분류기 배치
+                    cls.Add(AssignClassifier(1, 4, 1, 5, new int[] { 0, 1 }));
+                    int clx = cls[0][0]; int cly = cls[0][1];
+
+                    //시작 지점 ~ 분류기 벨트 생성
+                    if (!AssignBelt(stx, 1, clx, cly, 0))
+                        Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
+
+                    //2방향 분류기 ~ 도착 지점 벨트 생성
+                    AssignClassifierEndToOther(clx, cly, endPointDict[0]);
+
+                    //시작 지점 생성 2
+                    stx = AssignStartPoint(new int[] { 1, 2 }, 3, 4);
+
+                    //도착 지점 생성 2
+                    endPointDict[1] = new List<int[]>();
+                    endPointDict[1].Add(AssignEndPoint(width / 2, height - 1, width - 1, height - 1, new int[] { 1 }, 270));
+                    endPointDict[1].Add(AssignEndPoint(width / 2, height - 1, width - 1, height - 1, new int[] { 2 }, 270));
+
+                    //2방향 분류기 배치
+                    cls.Add(AssignClassifier(3, 4, 3, 5, new int[] { 1, 2 }));
+                    clx = cls[1][0]; cly = cls[1][1];
+
+                    //시작 지점 ~ 분류기 벨트 생성
+                    if (!AssignBelt(stx, 1, clx, cly))
+                        Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
+
+                    //2방향 분류기 ~ 도착 지점 벨트 생성
+                    AssignClassifierEndToOther(clx, cly, endPointDict[1]);
+
+                    break;
+                }
+            case 23: //2방향 분류 + 스캔 2방향 분류 + 드론 + 박스 간격 축소
+                {
+                    /* 게임 정보 설정 */
+                    //박스 수 설정
+                    GameManager.Instance.SetBoxNum(35);
+                    //큐에 삽입(boxNum 내림차순)
+                    gameInfo.AppendBeltSpeedQueue(-1, 1.0f); //초기값
+                    //박스 간격 설정
+                    GameManager.Instance.boxInterval = 2.8f;
+                    //드론 생성 주기 설정
+                    gameInfo.normalDroneSpawnInterval = 8;
+                    gameInfo.bombDroneSpawnInterval = 8;
+
+                    //시작 지점 생성 1
+                    int stx = AssignStartPoint(new int[] { 1, 2 }, 0, 1);
+
+                    //도착 지점 생성 1
+                    endPointDict[0] = new List<int[]>();
                     endPointDict[0].Add(AssignEndPoint(0, height - 1, width / 2, height - 1, new int[] { 1 }, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width / 2, height - 1, new int[] { 2 }, 270));
 
                     //2방향 분류기 배치
                     cls.Add(AssignClassifier(1, 4, 1, 5, new int[] { 0, 1 }));
@@ -952,7 +951,7 @@ public class BeltMapManager : MonoBehaviour
                     clx = cls[1][0]; cly = cls[1][1];
 
                     //시작 지점 ~ 분류기 벨트 생성
-                    if (!AssignBelt(stx, 1, clx, cly, 2))
+                    if (!AssignBelt(stx, 1, clx, cly, 3))
                         Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
 
                     //2방향 분류기 ~ 도착 지점 벨트 생성
@@ -960,16 +959,186 @@ public class BeltMapManager : MonoBehaviour
 
                     break;
                 }
-            case 402: //2방향 분류 + 2방향 분류 + 드론
+            case 24: //2방향 분류 + 2방향 분류 + 드론 + 박스 간격 축소 + 벨트 속도 증가
+                {
+                    /* 게임 정보 설정 */
+                    //박스 수 설정
+                    GameManager.Instance.SetBoxNum(40);
+                    //큐에 삽입(boxNum 내림차순)
+                    gameInfo.AppendBeltSpeedQueue(-1, 1.2f); //초기값
+                    //박스 간격 설정
+                    GameManager.Instance.boxInterval = 2.8f;
+                    //드론 생성 주기 설정
+                    gameInfo.normalDroneSpawnInterval = 10;
+                    gameInfo.bombDroneSpawnInterval = 10;
+
+                    //시작 지점 생성 1
+                    int stx = AssignStartPoint(new int[] { 3, 4 }, 0, 1);
+
+                    //도착 지점 생성 1
+                    endPointDict[0] = new List<int[]>();
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width / 2, height - 1, new int[] { 3 }, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width / 2, height - 1, new int[] { 4 }, 270));
+
+                    //2방향 분류기 배치
+                    cls.Add(AssignClassifier(1, 4, 1, 5, new int[] { 0, 1 }));
+                    int clx = cls[0][0]; int cly = cls[0][1];
+
+                    //시작 지점 ~ 분류기 벨트 생성
+                    if (!AssignBelt(stx, 1, clx, cly, 0))
+                        Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
+
+                    //2방향 분류기 ~ 도착 지점 벨트 생성
+                    AssignClassifierEndToOther(clx, cly, endPointDict[0]);
+
+                    //시작 지점 생성 2
+                    stx = AssignStartPoint(new int[] { 1, 2 }, 3, 4);
+
+                    //도착 지점 생성 2
+                    endPointDict[1] = new List<int[]>();
+                    endPointDict[1].Add(AssignEndPoint(width / 2, height - 1, width - 1, height - 1, new int[] { 1 }, 270));
+                    endPointDict[1].Add(AssignEndPoint(width / 2, height - 1, width - 1, height - 1, new int[] { 2 }, 270));
+
+                    //2방향 분류기 배치
+                    cls.Add(AssignClassifier(3, 4, 3, 5, new int[] { 1, 2 }));
+                    clx = cls[1][0]; cly = cls[1][1];
+
+                    //시작 지점 ~ 분류기 벨트 생성
+                    if (!AssignBelt(stx, 1, clx, cly))
+                        Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
+
+                    //2방향 분류기 ~ 도착 지점 벨트 생성
+                    AssignClassifierEndToOther(clx, cly, endPointDict[1]);
+
+                    break;
+                }
+
+            case 100: //2방향 분류 + 스캔 2방향 분류 + 스캔 2방향 분류 + 벨트 속도 증가
                 {
                     /* 게임 정보 설정 */
                     //박스 수 설정
                     GameManager.Instance.SetBoxNum(50);
                     //큐에 삽입(boxNum 내림차순)
-                    gameInfo.AppendBeltSpeedQueue(-1, 1f); //초기값
+                    gameInfo.AppendBeltSpeedQueue(-1, 1.3f); //초기값
+                    gameInfo.AppendBeltSpeedQueue(40, 1.5f);
+                    gameInfo.AppendBeltSpeedQueue(30, 1.7f);
+
+                    //시작 지점 생성 1
+                    int stx = AssignStartPoint(new int[] { 2, 3 }, 0, 1);
+
+                    //도착 지점 생성 1
+                    endPointDict[0] = new List<int[]>();
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width / 2, height - 1, new int[] { 2 }, 270));
+                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width / 2, height - 1, new int[] { 3 }, 270));
+
+                    //2방향 분류기 배치
+                    cls.Add(AssignClassifier(1, 4, 1, 5, new int[] { 0, 1 }));
+                    int clx = cls[0][0]; int cly = cls[0][1];
+
+                    //시작 지점 ~ 분류기 벨트 생성
+                    if (!AssignBelt(stx, 1, clx, cly))
+                        Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
+
+                    //2방향 분류기 ~ 도착 지점 벨트 생성
+                    AssignClassifierEndToOther(clx, cly, endPointDict[0]);
+
+                    //시작 지점 생성 2
+                    stx = AssignStartPoint(new int[] { 10, 11, 12 }, 3, 4);
+
+                    //도착 지점 생성 2 (우측)
+                    endPointDict[1] = new List<int[]>();
+                    endPointDict[1].Add(AssignEndPoint(width - 1, 3, width - 1, 4, new int[] { 10 }, 0));
+
+                    //도착 지점 생성 2
+                    endPointDict[2] = new List<int[]>();
+                    endPointDict[2].Add(AssignEndPoint(width / 2, height - 1, width - 1, height - 1, new int[] { 11 }, 270));
+                    endPointDict[2].Add(AssignEndPoint(width / 2, height - 1, width - 1, height - 1, new int[] { 12 }, 270));
+
+                    //첫 번째 2방향 분류기 배치
+                    cls.Add(AssignClassifier(3, 3, 3, 4, new int[] { 1, 2 }));
+                    int cl1x = cls[1][0]; int cl1y = cls[1][1];
+
+                    //시작 지점 ~ 첫 번째 분류기 벨트 생성
+                    if (!AssignBelt(stx, 1, cl1x, cl1y, 2))
+                        Debug.Log("시작 지점 ~ 분류기1 벨트 생성 중단됨");
+
+                    //두 번째 2방향 분류기 배치
+                    cls.Add(AssignClassifier(3, 5, 3, 6, new int[] { 1, 2 }));
+                    int cl2x = cls[2][0]; int cl2y = cls[2][1];
+
+                    //첫 번째 분류기 출구와 이을 두 번째 분류기 입구 추가
+                    endPointDict[1].Add(new int[] { cl2x, cl2y, 0 });
+
+                    //첫 번째 2방향 분류기 ~ 도착 지점 + 두 번째 분류기 벨트 생성
+                    AssignClassifierEndToOther(cl1x, cl1y, endPointDict[1]);
+
+                    //두 번째 2방향 분류기 ~ 도착 지점 벨트 생성
+                    AssignClassifierEndToOther(cl2x, cl2y, endPointDict[2]);
+
+                    break;
+                }
+            case 101: //불량확인 2방향 분류 + 스캔 3방향 분류 + 벨트 속도 증가 + 박스 간격 축소
+                {
+                    /* 게임 정보 설정 */
+                    //박스 수 설정
+                    GameManager.Instance.SetBoxNum(50);
+                    //큐에 삽입(boxNum 내림차순)
+                    gameInfo.AppendBeltSpeedQueue(-1, 1.7f); //초기값
+                    gameInfo.AppendBeltSpeedQueue(30, 2.0f);
+                    gameInfo.AppendBeltSpeedQueue(10, 2.3f);
+                    //박스 간격 설정
+                    GameManager.Instance.boxInterval = 2.5f;
+
+                    //시작 지점 설정
+                    int stx = AssignStartPoint(new int[] { 20, 10, 11, 12 });
+
+                    //도착 지점 생성(우측)
+                    endPointDict[0] = new List<int[]>();
+                    endPointDict[0].Add(AssignEndPoint(width - 1, 3, width - 1, 5, new int[] { 20 }, 0));
+
+                    //도착 지점 생성(하단)
+                    endPointDict[1] = new List<int[]>();
+                    endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 10 }, 270));
+                    endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 11 }, 270));
+                    endPointDict[1].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 12 }, 270));
+
+                    //첫 번째 2방향 분류기 배치
+                    cls.Add(AssignClassifier(1, 2, 3, 2, new int[] { 0, 2 }));
+                    int cl1x = cls[0][0]; int cl1y = cls[0][1];
+
+                    //시작 지점 ~ 첫 번째 분류기 벨트 생성
+                    if (!AssignBelt(stx, 1, cl1x, cl1y))
+                        Debug.Log("시작 지점 ~ 분류기1 벨트 생성 중단됨");
+
+                    //두 번째 3방향 분류기 배치
+                    cls.Add(AssignClassifier(1, 5, 2, 6, new int[] { 0, 1, 2 }));
+                    int cl2x = cls[1][0]; int cl2y = cls[1][1];
+
+                    //첫 번째 분류기 출구와 이을 두 번째 분류기 입구 추가 + 스캐너
+                    endPointDict[0].Add(new int[] { cl2x, cl2y, 3 });
+
+                    //첫 번째 2방향 분류기 ~ 도착 지점 + 두 번째 분류기 벨트 생성
+                    AssignClassifierEndToOther(cl1x, cl1y, endPointDict[0]);
+
+                    //두 번째 3방향 분류기 ~ 도착 지점 벨트 생성
+                    AssignClassifierEndToOther(cl2x, cl2y, endPointDict[1]);
+
+                    break;
+                }
+            case 102: //2방향 분류 + 2방향 분류 + 벨트 속도 증가 + 박스 간격 축소 + 드론
+                {
+                    /* 게임 정보 설정 */
+                    //박스 수 설정
+                    GameManager.Instance.SetBoxNum(45);
+                    //큐에 삽입(boxNum 내림차순)
+                    gameInfo.AppendBeltSpeedQueue(-1, 1.5f); //초기값
+                    gameInfo.AppendBeltSpeedQueue(30, 1.7f);
+                    gameInfo.AppendBeltSpeedQueue(15, 2.0f);
+                    //박스 간격 설정
+                    GameManager.Instance.boxInterval = 2.8f;
                     //드론 생성 주기 설정
-                    gameInfo.normalDroneSpawnInterval = 8;
-                    gameInfo.bombDroneSpawnInterval = 8;
+                    gameInfo.normalDroneSpawnInterval = 9;
+                    gameInfo.bombDroneSpawnInterval = 9;
 
                     //시작 지점 생성 1
                     int stx = AssignStartPoint(new int[] { 0, 1 }, 0, 1);
@@ -984,65 +1153,30 @@ public class BeltMapManager : MonoBehaviour
                     int clx = cls[0][0]; int cly = cls[0][1];
 
                     //시작 지점 ~ 분류기 벨트 생성
-                    if (!AssignBelt(stx, 1, clx, cly, 0))
+                    if (!AssignBelt(stx, 1, clx, cly))
                         Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
 
                     //2방향 분류기 ~ 도착 지점 벨트 생성
                     AssignClassifierEndToOther(clx, cly, endPointDict[0]);
 
                     //시작 지점 생성 2
-                    stx = AssignStartPoint(new int[] { 3, 4 }, 3, 4);
+                    stx = AssignStartPoint(new int[] { 2, 3 }, 3, 4);
 
                     //도착 지점 생성 2
                     endPointDict[1] = new List<int[]>();
+                    endPointDict[1].Add(AssignEndPoint(width / 2, height - 1, width - 1, height - 1, new int[] { 2 }, 270));
                     endPointDict[1].Add(AssignEndPoint(width / 2, height - 1, width - 1, height - 1, new int[] { 3 }, 270));
-                    endPointDict[1].Add(AssignEndPoint(width / 2, height - 1, width - 1, height - 1, new int[] { 4 }, 270));
 
                     //2방향 분류기 배치
                     cls.Add(AssignClassifier(3, 4, 3, 5, new int[] { 1, 2 }));
                     clx = cls[1][0]; cly = cls[1][1];
 
                     //시작 지점 ~ 분류기 벨트 생성
-                    if (!AssignBelt(stx, 1, clx, cly, 0))
+                    if (!AssignBelt(stx, 1, clx, cly))
                         Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
 
                     //2방향 분류기 ~ 도착 지점 벨트 생성
                     AssignClassifierEndToOther(clx, cly, endPointDict[1]);
-
-                    break;
-                }
-            case 403: //벨트 속도 증가 + 스캔 3방향 분류 + 드론
-                {
-                    /* 게임 정보 설정 */
-                    //박스 수 설정
-                    GameManager.Instance.SetBoxNum(60);
-                    //큐에 삽입(boxNum 내림차순)
-                    gameInfo.AppendBeltSpeedQueue(-1, 1.75f); //초기값
-                    gameInfo.AppendBeltSpeedQueue(40, 2f);
-                    gameInfo.AppendBeltSpeedQueue(20, 2.25f);
-                    //드론 생성 주기 설정
-                    gameInfo.normalDroneSpawnInterval = 8;
-                    gameInfo.bombDroneSpawnInterval = 8;
-
-                    //시작 지점 생성
-                    int stx = AssignStartPoint(new int[] { 10, 11, 12 });
-
-                    //도착 지점 생성(하단)
-                    endPointDict[0] = new List<int[]>();
-                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 10 }, 270));
-                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 11 }, 270));
-                    endPointDict[0].Add(AssignEndPoint(0, height - 1, width - 1, height - 1, new int[] { 12 }, 270));
-
-                    //3방향 분류기 배치
-                    cls.Add(AssignClassifier(1, 4, 3, 5, new int[] { 0, 1, 2 }));
-                    int clx = cls[0][0]; int cly = cls[0][1];
-
-                    //시작 지점 ~ 분류기 벨트 생성
-                    if (!AssignBelt(stx, 1, clx, cly, 2))
-                        Debug.Log("시작 지점 ~ 분류기 벨트 생성 중단됨");
-
-                    //2방향 분류기 ~ 도착 지점 벨트 생성
-                    AssignClassifierEndToOther(clx, cly, endPointDict[0]);
 
                     break;
                 }

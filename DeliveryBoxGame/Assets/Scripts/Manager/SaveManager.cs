@@ -55,6 +55,7 @@ public class SaveManager : MonoBehaviour
 
     //상수
     public const int stageNum = 24;
+    public const int addtionalEndlessStageNum = 3; //엔드리스용 추가 스테이지 수
     public const int maxLifeNum = 3;
 
     /* 인게임 내용 */
@@ -72,6 +73,14 @@ public class SaveManager : MonoBehaviour
     /* 엔드리스에서 사용 */
     //엔드리스 스테이지인지 확인
     public bool isEndless = false;
+
+    //날짜에 기반한 스테이지 선정
+    public int GetStage_Endless(int day)
+    {
+        if (((day+1) * 3) < stageNum)
+            return ((day+1) * 3) + Random.Range(1, 4);
+        return 100 + Random.Range(0, addtionalEndlessStageNum);
+    }
 
     //게임 진행 날 수(엔드리스)
     private int day_endless = 1;
@@ -103,7 +112,7 @@ public class SaveManager : MonoBehaviour
         if (GameManager.Instance.isIngameScene && isRefresh)
             GameManager.Instance.RefreshLifeImage();
     }
-    public int GetLifeNum() { return lifeNum; }
+    public int GetLife() { return lifeNum; }
 
     //지금까지 분류한 박스의 수(엔드리스)
     private int boxScoreTotal_endless = 0;
@@ -114,7 +123,7 @@ public class SaveManager : MonoBehaviour
         else
             boxScoreTotal_endless += n;
     }
-    public int GetBoxScoreTotal() { return boxScoreTotal_endless; }
+    public int GetBoxScoreTotal_Endless() { return boxScoreTotal_endless; }
 
     private static SaveManager instance;
     public static SaveManager Instance
@@ -149,12 +158,20 @@ public class SaveManager : MonoBehaviour
         SoundManager.Instance.SetSfxVolume(float.Parse(gameData.sfxVolume));
     }
 
-    //엔드리스 게임 수치 초기화
-    public void InitGame_Endless(bool isLifeRefresh = false)
+    //데이터를 게임에 동기화
+    public void SyncDataToGame_Endless(bool isLifeImageRefresh)
     {
-        SetBoxScoreTotal_Endless(0);
-        SetLife(maxLifeNum, true, isLifeRefresh);
-        SetDay_Endless(1);
+        SetBoxScoreTotal_Endless(gameData.boxScoreTotal_endless);
+        SetLife(gameData.life_endless, true, isLifeImageRefresh);
+        SetDay_Endless(gameData.day_endless);
+    }
+
+    //게임을 데이터에 동기화
+    public void SyncGameToData_Endless()
+    {
+        gameData.boxScoreTotal_endless = GetBoxScoreTotal_Endless();
+        gameData.life_endless = GetLife();
+        gameData.day_endless = GetDay_Endless();
     }
 }
 
@@ -185,15 +202,20 @@ public class GameData
         star[0] = 0;
         lastPlayedStage = 0;
 
-        boxScoreTotal_endless = 0;
-        life_endless = 3;
-        day_endless = 1;
+        InitEndlessData();
 
         boxHighScore_endless = 0;
         dayHighScore_endless = 0;
 
         bgmVolume = "1";
         sfxVolume = "1";
+    }
+
+    public void InitEndlessData()
+    {
+        boxScoreTotal_endless = 0;
+        life_endless = SaveManager.maxLifeNum;
+        day_endless = 1;
     }
 
     //일반화된 배열 크기 갱신

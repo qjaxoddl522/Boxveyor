@@ -257,7 +257,7 @@ public class GameManager : MonoBehaviour
         }
 
         SoundManager.Bgm bgm;
-        int lv = (SaveManager.Instance.GetGameLevel() / 3) + 1;
+        int lv = (SaveManager.Instance.GetGameLevel() % 9 / 3) + 1;
         if (lv == 1)
             bgm = SoundManager.Bgm.lv100;
         else if (lv == 2)
@@ -280,6 +280,7 @@ public class GameManager : MonoBehaviour
             //일시 정지 해제
             else
             {
+                SaveManager.Instance.SaveGame();
                 isPause = false;
             }
             pauseUI.SetActive(isPause);
@@ -295,7 +296,7 @@ public class GameManager : MonoBehaviour
 
         //수치 설정
         SaveManager sm = SaveManager.Instance;
-        int star = sm.GetLifeNum();
+        int star = sm.GetLife();
         int nowlevelIdx = sm.GetGameLevel() - 1;
         sm.gameData.star[nowlevelIdx] = Mathf.Max(sm.gameData.star[nowlevelIdx], star);
         if (sm.GetGameLevel() < SaveManager.stageNum)
@@ -358,15 +359,22 @@ public class GameManager : MonoBehaviour
 
         //수치 설정
         SaveManager sm = SaveManager.Instance;
-        int originTotalScore = sm.GetBoxScoreTotal();
+        int originTotalScore = sm.GetBoxScoreTotal_Endless();
         int score = GetBoxScore();
         int totalScore = originTotalScore + score;
         sm.SetBoxScoreTotal_Endless(totalScore);
         gcTotalScoreText.text = originTotalScore.ToString();
         gcScoreText.text = "+" + score.ToString();
-        //엔드리스 날짜 +1
+
+        //엔드리스 데이터 설정
         sm.SetDay_Endless(1, false);
+        //스테이지 결정
+        int stage = sm.GetStage_Endless(sm.GetDay_Endless());
+        sm.SetGameLevel(stage);
         gcStarGroup.gameObject.SetActive(false);
+        //임시 초기화했던 엔드리스 데이터 다시 저장
+        sm.SyncGameToData_Endless();
+        sm.SaveGame();
 
         //위치, 투명도 설정
         gcImage.color = AlphaSet(gcImage.color, 0);
@@ -459,7 +467,7 @@ public class GameManager : MonoBehaviour
         //수치 설정
         SaveManager sm = SaveManager.Instance;
 
-        int totalBox = sm.GetBoxScoreTotal() + boxScore;
+        int totalBox = sm.GetBoxScoreTotal_Endless() + boxScore;
         int bestBox = sm.gameData.boxHighScore_endless;
         bool isNewRecord_Box = (totalBox > bestBox);
 
@@ -478,10 +486,10 @@ public class GameManager : MonoBehaviour
         {
             sm.gameData.dayHighScore_endless = totalDay;
         }
+        //엔드리스 게임 수치 초기화
+        SaveManager.Instance.gameData.InitEndlessData();
+        SaveManager.Instance.SyncDataToGame_Endless(false);
         sm.SaveGame();
-
-        //엔드리스일 경우 엔드리스 게임 수치 초기화
-        SaveManager.Instance.InitGame_Endless();
 
         //위치, 투명도 설정
         Vector3 goPosition = goRect.anchoredPosition;
@@ -534,7 +542,7 @@ public class GameManager : MonoBehaviour
     //생명 이미지 갱신
     public void RefreshLifeImage()
     {
-        int lifeNum = SaveManager.Instance.GetLifeNum();
+        int lifeNum = SaveManager.Instance.GetLife();
         //살아있는 생명
         for (int i = 0; i < lifeNum; i++)
         {
@@ -585,10 +593,10 @@ public class GameManager : MonoBehaviour
                 float EndPosX = nowPos.x * -1;
 
                 //텍스트 등장
-                speedUpTextRectTransform.DOAnchorPosX(0, 1f).SetEase(Ease.OutCubic).OnComplete(() =>
+                speedUpTextRectTransform.DOAnchorPosX(0, 0.5f).SetEase(Ease.OutQuart).OnComplete(() =>
                 {
                     //텍스트 퇴장
-                    speedUpTextRectTransform.DOAnchorPosX(EndPosX, 1f).SetEase(Ease.InCubic).OnComplete(() =>
+                    speedUpTextRectTransform.DOAnchorPosX(EndPosX, 0.5f).SetEase(Ease.InQuart).OnComplete(() =>
                     {
                         instance.speedUpText.SetActive(false);
                     });
@@ -604,8 +612,8 @@ public class GameManager : MonoBehaviour
             beltSpeedQueue.Enqueue((boxNum, beltSpeed));
         }
 
-        //암전 시간 (기본값에 수정이 필요할 경우 beltMapManager에서 관리)
-        public float droneDarknessTime = 3;
+        //암전 시간 (기본값)
+        public float droneDarknessTime = 2;
         //일반 드론 생성 주기
         public float normalDroneSpawnInterval = 0;
         //폭탄 드론 생성 주기

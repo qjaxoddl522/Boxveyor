@@ -5,14 +5,12 @@ using UnityEngine;
 
 public class DialogData : MonoBehaviour
 {
-    //csv ÆÄÀÏ
-    [SerializeField] private TextAsset talkDataCsvFile;
     private Dictionary<int, string[]> talkData = new Dictionary<int, string[]>();
     [SerializeField] private Sprite[] portraitData;
 
-    void Start()
+    void Awake()
     {
-        talkData = CsvReader.ReadCsvData(talkDataCsvFile);
+        talkData = CsvReader.ReadCsvData("TalkData");
     }
 
     public bool CheckDataExists(int id)

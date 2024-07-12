@@ -253,7 +253,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   droneSpeed: 1
   bombTargetX: -99
-  touchDelay: 0.5
+  touchDelay: 0.3
   bombDelay: 2.5
 --- !u!61 &5421897349832677268
 BoxCollider2D:
