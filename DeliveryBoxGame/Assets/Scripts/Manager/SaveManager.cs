@@ -58,6 +58,10 @@ public class SaveManager : MonoBehaviour
     public const int addtionalEndlessStageNum = 3; //엔드리스용 추가 스테이지 수
     public const int maxLifeNum = 3;
 
+    //광고 스택
+    public int adStack;
+    public int adStackMax = 3;
+
     /* 인게임 내용 */
     //진행할 레벨 ID
     [SerializeField] private int gameLevel;
@@ -77,8 +81,10 @@ public class SaveManager : MonoBehaviour
     //날짜에 기반한 스테이지 선정
     public int GetStage_Endless(int day)
     {
-        if (((day+1) * 3) < stageNum)
-            return ((day+1) * 3) + Random.Range(1, 4);
+        if ((day * 9) <= stageNum)
+            return (day * 9);
+        else if ((day * 9) % stageNum < 9) //9스테이지 단위가 없으면 마지막 스테이지
+            return stageNum;
         return 100 + Random.Range(0, addtionalEndlessStageNum);
     }
 
@@ -133,6 +139,7 @@ public class SaveManager : MonoBehaviour
 
     void Awake()
     {
+        Application.targetFrameRate = 60;
         savePath = Path.Combine(Application.persistentDataPath, "Data.json");
 
         if (instance == null)
@@ -150,6 +157,8 @@ public class SaveManager : MonoBehaviour
 
     void Start()
     {
+        adStack = adStackMax - 2;
+
         //게임 상태 복원
         SetBoxScoreTotal_Endless(gameData.boxScoreTotal_endless);
         SetDay_Endless(gameData.day_endless);

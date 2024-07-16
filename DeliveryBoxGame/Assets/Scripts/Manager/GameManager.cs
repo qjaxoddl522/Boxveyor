@@ -303,6 +303,16 @@ public class GameManager : MonoBehaviour
             sm.gameData.star[nowlevelIdx + 1] = Mathf.Max(sm.gameData.star[nowlevelIdx + 1], 0);
         sm.SaveGame();
 
+        //업적 해금
+        if (sm.GetGameLevel() == 1)
+            GPGSManager.UnlockAchievement(GPGSIds.achievement);
+        if (sm.GetGameLevel() == 9)
+            GPGSManager.UnlockAchievement(GPGSIds.achievement_2);
+        if (sm.GetGameLevel() == SaveManager.stageNum)
+            GPGSManager.UnlockAchievement(GPGSIds.achievement_3);
+        if (CheckAllStars())
+            GPGSManager.UnlockAchievement(GPGSIds.achievement_4);
+
         gcTotalScore.gameObject.SetActive(false);
         gcScore.gameObject.SetActive(false);
         if (sm.GetGameLevel() == SaveManager.stageNum)
@@ -353,6 +363,16 @@ public class GameManager : MonoBehaviour
            }));
     }
 
+    private bool CheckAllStars()
+    {
+        for (int i = 1; i < SaveManager.stageNum; i++)
+        {
+            if (SaveManager.Instance.gameData.star[i] != 3)
+                return false;
+        }
+        return true;
+    }
+
     public void GameClear_Endless()
     {
         gameclearUI.SetActive(true);
@@ -365,13 +385,20 @@ public class GameManager : MonoBehaviour
         sm.SetBoxScoreTotal_Endless(totalScore);
         gcTotalScoreText.text = originTotalScore.ToString();
         gcScoreText.text = "+" + score.ToString();
+        gcStarGroup.gameObject.SetActive(false);
+
+        //업적 확인
+        int day = sm.GetDay_Endless();
+        if (day == 10)
+            GPGSManager.UnlockAchievement(GPGSIds.achievement_5);
+        else if (day == 30)
+            GPGSManager.UnlockAchievement(GPGSIds.achievement_6);
 
         //엔드리스 데이터 설정
         sm.SetDay_Endless(1, false);
         //스테이지 결정
         int stage = sm.GetStage_Endless(sm.GetDay_Endless());
         sm.SetGameLevel(stage);
-        gcStarGroup.gameObject.SetActive(false);
         //임시 초기화했던 엔드리스 데이터 다시 저장
         sm.SyncGameToData_Endless();
         sm.SaveGame();
@@ -481,6 +508,7 @@ public class GameManager : MonoBehaviour
         if (isNewRecord_Box)
         {
             sm.gameData.boxHighScore_endless = totalBox;
+            GPGSManager.ReportBoxScore(totalBox);
         }
         if (isNewRecord_Day)
         {
@@ -593,10 +621,10 @@ public class GameManager : MonoBehaviour
                 float EndPosX = nowPos.x * -1;
 
                 //텍스트 등장
-                speedUpTextRectTransform.DOAnchorPosX(0, 0.5f).SetEase(Ease.OutQuart).OnComplete(() =>
+                speedUpTextRectTransform.DOAnchorPosX(0, 0.5f).SetEase(Ease.OutQuad).OnComplete(() =>
                 {
                     //텍스트 퇴장
-                    speedUpTextRectTransform.DOAnchorPosX(EndPosX, 0.5f).SetEase(Ease.InQuart).OnComplete(() =>
+                    speedUpTextRectTransform.DOAnchorPosX(EndPosX, 0.5f).SetEase(Ease.InQuad).OnComplete(() =>
                     {
                         instance.speedUpText.SetActive(false);
                     });

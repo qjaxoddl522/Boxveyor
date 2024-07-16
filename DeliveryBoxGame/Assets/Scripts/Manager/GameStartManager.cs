@@ -10,6 +10,7 @@ public class GameStartManager : MonoBehaviour
 {
     private Dictionary<int, string[]> conditionData = new Dictionary<int, string[]>();
 
+    [SerializeField] private InterstitialAd interAd;
     [SerializeField] private BoxManager boxManager;
     [SerializeField] private BeltMapManager beltMapManager;
     [SerializeField] private DialogManager dialogManager;
@@ -83,6 +84,12 @@ public class GameStartManager : MonoBehaviour
 
     public void ShowPanel()
     {
+        sm.adStack += 1;
+        if (sm.adStack == sm.adStackMax)
+        {
+            interAd.ShowAd();
+            sm.adStack = 0;
+        }
         startPanelAnim.SetBool("isShow", true);
     }
 

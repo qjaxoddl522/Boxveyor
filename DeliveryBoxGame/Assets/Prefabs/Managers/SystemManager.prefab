@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5604608422248051229}
   - component: {fileID: 2119420215105235216}
   - component: {fileID: 4074535464830364741}
+  - component: {fileID: 316738675473057593}
   m_Layer: 0
   m_Name: SystemManager
   m_TagString: Untagged
@@ -48,13 +49,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gameData:
     star: 00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    lastPlayedStage: 0
     boxScoreTotal_endless: 0
     life_endless: 3
     day_endless: 1
     boxHighScore_endless: 0
     dayHighScore_endless: 0
-    sfxVolume: 0.5
     bgmVolume: 0.5
+    sfxVolume: 0.5
   gameLevel: 1
   isEndless: 0
 --- !u!114 &2119420215105235216
@@ -79,5 +81,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 381fde7c0b4999944a782e154129d3d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &316738675473057593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5553043867515267167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 643ba3fee265e834eb397d6d8438bf1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

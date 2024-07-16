@@ -686,6 +686,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5900002663389909793, guid: 466ae1bee07182347a1cfd495159a274, type: 3}
+      propertyPath: initBeltSpeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5900002663389909793, guid: 466ae1bee07182347a1cfd495159a274, type: 3}
       propertyPath: isIngameScene
       value: 0
       objectReference: {fileID: 0}
@@ -1330,6 +1334,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   boxManager: {fileID: 1148989225}
+  slimeEasteregg: {fileID: 814035597157266403, guid: e036ef6d79016a24e81023dda795055b, type: 3}
 --- !u!1 &1339054798
 GameObject:
   m_ObjectHideFlags: 0
@@ -1965,7 +1970,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1994790024}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8513673012855755097}
+        m_TargetAssemblyTypeName: ButtonBehavior, Assembly-CSharp
+        m_MethodName: BtnShowAchievent
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1994790024
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2274,7 +2291,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2072899826}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8513673012855755097}
+        m_TargetAssemblyTypeName: ButtonBehavior, Assembly-CSharp
+        m_MethodName: BtnShowLeaderboard
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2072899826
 MonoBehaviour:
   m_ObjectHideFlags: 0

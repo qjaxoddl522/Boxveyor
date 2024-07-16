@@ -7,24 +7,34 @@ using UnityEngine.VFX;
 public class MainManager : MonoBehaviour
 {
     [SerializeField] private BoxManager boxManager;
+    [SerializeField] private GameObject slimeEasteregg;
+    private GPGSManager googleManager;
+
     void Awake()
     {
-        Application.targetFrameRate = 60;
+        googleManager = GameObject.Find("SystemManager").GetComponent<GPGSManager>();
+        Invoke("CreateSlime", 60f);
+    }
 
-        GameManager.Instance.isIngameScene = false;
+    void Start()
+    {
         boxManager.StartSpawnBox();
-        SoundManager.Instance.PlayBgm(SoundManager.Bgm.main);
     }
 
-    //업적 버튼
-    private void Achievement()
+    private void CreateSlime()
     {
-        PlayerPrefs.DeleteAll();
+        Instantiate(slimeEasteregg);
     }
 
-    //랭킹 버튼
-    private void Ranking()
+    //업적 보여주기
+    public void ShowAchievement()
     {
+        googleManager.ShowAchievementUI();
+    }
 
+    //리더보드 보여주기
+    public void ShowLeaderboard()
+    {
+        googleManager.ShowLeaderboardUI();
     }
 }

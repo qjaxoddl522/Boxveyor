@@ -1,11 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class LevelButtonController : MonoBehaviour
 {
     [SerializeField] private LevelButton[] levelbuttons;
+    [SerializeField] private LevelButton endlessLevelbutton;
+    [SerializeField] private TextMeshProUGUI endlessScoreText;
     [SerializeField] private Sprite starSprite;
 
     [SerializeField] private ButtonBehavior buttonBehavior;
@@ -29,6 +32,19 @@ public class LevelButtonController : MonoBehaviour
                     levelbuttons[i].starImages[j].sprite = starSprite;
                 }
             }
+        }
+
+        //마지막 스테이지 깬 적 없으면 엔드리스 잠금
+        if (SaveManager.Instance.gameData.star[SaveManager.stageNum - 1] < 1)
+        {
+            endlessLevelbutton.button.interactable = false;
+            endlessLevelbutton.buttonImage.color = Color.gray;
+            endlessLevelbutton.lockObj.SetActive(true);
+        }
+        //기록 표시
+        else
+        {
+            endlessScoreText.text = SaveManager.Instance.gameData.boxHighScore_endless.ToString();
         }
     }
 
