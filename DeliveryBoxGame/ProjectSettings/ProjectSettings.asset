@@ -169,7 +169,7 @@ PlayerSettings:
     iPhone: 0
     tvOS: 0
   overrideDefaultApplicationIdentifier: 1
-  AndroidBundleVersionCode: 9
+  AndroidBundleVersionCode: 11
   AndroidMinSdkVersion: 22
   AndroidTargetSdkVersion: 34
   AndroidPreferredInstallLocation: 1
@@ -251,7 +251,7 @@ PlayerSettings:
   clonedFromGUID: 10ad67313f4034357812315f3c407484
   templatePackageId: com.unity.template.2d@7.0.3
   templateDefaultScene: Assets/Scenes/SampleScene.unity
-  useCustomMainManifest: 1
+  useCustomMainManifest: 0
   useCustomLauncherManifest: 1
   useCustomMainGradleTemplate: 0
   useCustomLauncherGradleManifest: 0
@@ -926,10 +926,10 @@ PlayerSettings:
   apiCompatibilityLevel: 6
   activeInputHandler: 0
   windowsGamepadBackendHint: 0
-  cloudProjectId: 70abf2ef-8863-4bfc-b810-81da96b907d8
+  cloudProjectId: 7f1ae7dd-ab13-4cd8-9f3d-4b6b41bfbb89
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: DeliveryBoxGame
+  projectName: Boxveyor
   organizationId: bum-kyu-jo
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0

@@ -270,7 +270,8 @@ public class GameManager : MonoBehaviour
     //게임 일시정지
     public void GamePause()
     {
-        if (gameProgress == 1 && !SaveManager.Instance.isEndless)
+        //진행중이고, 엔드리스가 아니고, Fade가 끝난 상태
+        if (gameProgress == 1 && !SaveManager.Instance.isEndless && !gameStartManager.darkFade.IsActive())
         {
             //일시 정지
             if (!isPause)
@@ -471,7 +472,7 @@ public class GameManager : MonoBehaviour
         float textFadeTime = 1f;
         //시퀀스
         Sequence seq = DOTween.Sequence();
-           //어두워짐
+        //어두워짐
         seq.Append(gameStartManager.darkImage.DOFade(gameStartManager.darkAlpha, 1f))
            //게임 오버 이미지 내려오며 효과음 재생
            .Append(goRect.DOAnchorPos(goPosition, 1.5f).SetEase(Ease.OutBounce).OnStart(() => 

@@ -10,7 +10,6 @@ public class GameStartManager : MonoBehaviour
 {
     private Dictionary<int, string[]> conditionData = new Dictionary<int, string[]>();
 
-    [SerializeField] private InterstitialAd interAd;
     [SerializeField] private BoxManager boxManager;
     [SerializeField] private BeltMapManager beltMapManager;
     [SerializeField] private DialogManager dialogManager;
@@ -22,6 +21,7 @@ public class GameStartManager : MonoBehaviour
 
     //게임 시작 연출 관련
     public Image darkImage;
+    public Tween darkFade;
     public float darkAlpha; //어둠 초기 투명도(다시 어둡게 할 때 사용)
     [SerializeField] private RectTransform lampRectTransform;
     [SerializeField] private Sprite lampOnSprite;
@@ -87,7 +87,7 @@ public class GameStartManager : MonoBehaviour
         sm.adStack += 1;
         if (sm.adStack == sm.adStackMax)
         {
-            interAd.ShowAd();
+            AdsManager.Instance.interstitialAd.ShowAd();
             sm.adStack = 0;
         }
         startPanelAnim.SetBool("isShow", true);
@@ -143,7 +143,7 @@ public class GameStartManager : MonoBehaviour
                 //불 켜기 + start 텍스트 퇴장
                 //darkImage.gameObject.SetActive(false);
                 GameManager.Instance.GameStart();
-                darkImage.DOFade(0, 1f);
+                darkFade = darkImage.DOFade(0, 1f);
                 lampRectTransform.gameObject.GetComponent<Image>().sprite = lampOnSprite;
                 
                 startTextRectTransform.DOAnchorPosX(textEndPosX, 1f).SetEase(Ease.InCubic).OnComplete(() =>
