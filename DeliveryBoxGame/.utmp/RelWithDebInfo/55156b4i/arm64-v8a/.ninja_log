@@ -1,0 +1,5 @@
+# ninja log v5
+1	205	7913139440101068	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	7ce70ae1fa019b37
+221	407	7913139442123800	D:/Users/BumQ/UnityProjects/DeliveryBoxGame/DeliveryBoxGame/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/55156b4i/obj/arm64-v8a/libswappywrapper.so	9e57f3aea98c1559
+3	186	7913153266137696	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	7ce70ae1fa019b37
+186	345	7913153267713308	D:/Users/BumQ/UnityProjects/DeliveryBoxGame/DeliveryBoxGame/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/55156b4i/obj/arm64-v8a/libswappywrapper.so	9e57f3aea98c1559

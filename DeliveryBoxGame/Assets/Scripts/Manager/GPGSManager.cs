@@ -1,8 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+#if UNITY_ANDROID
 using GooglePlayGames;
 using GooglePlayGames.BasicApi;
+#endif
 using UnityEngine.SocialPlatforms;
 
 public class GPGSManager : MonoBehaviour
@@ -14,9 +16,12 @@ public class GPGSManager : MonoBehaviour
 
     public void GPGS_LogIn()
     {
+#if UNITY_ANDROID
         PlayGamesPlatform.Instance.Authenticate(ProcessAuthentication);
+#endif
     }
 
+#if UNITY_ANDROID
     internal void ProcessAuthentication(SignInStatus status)
     {
         if (status == SignInStatus.Success)
@@ -30,28 +35,37 @@ public class GPGSManager : MonoBehaviour
             // PlayGamesPlatform.Instance.ManuallyAuthenticate(ProcessAuthentication).
         }
     }
+#endif
 
-    //¸®´õº¸µå UI Ç¥½Ã
+    //ë¦¬ë”ë³´ë“œ UI í‘œì‹œ
     public void ShowLeaderboardUI()
     {
+#if UNITY_ANDROID
         PlayGamesPlatform.Instance.ShowLeaderboardUI(GPGSIds.leaderboard);
+#endif
     }
 
-    //¹Ú½º ½ºÄÚ¾î ¸®´õº¸µå µî·Ï
+    //ë°•ìŠ¤ ìŠ¤ì½”ì–´ ë¦¬ë”ë³´ë“œ ë“±ë¡
     public static void ReportBoxScore(int score)
     {
+#if UNITY_ANDROID
         PlayGamesPlatform.Instance.ReportScore(score, GPGSIds.leaderboard, (bool success) => { });
+#endif
     }
 
-    //ÀüÃ¼ ¾÷Àû Ç¥½Ã
+    //ì—…ì  ëª©ë¡ í‘œì‹œ
     public void ShowAchievementUI()
     {
+#if UNITY_ANDROID
         PlayGamesPlatform.Instance.ShowAchievementsUI();
+#endif
     }
 
-    //¾÷Àû ÇØ±Ý Ã³¸®
+    //ì—…ì  í•´ê¸ˆ ì²˜ë¦¬
     public static void UnlockAchievement(string GPGSId)
     {
+#if UNITY_ANDROID
         PlayGamesPlatform.Instance.UnlockAchievement(GPGSId, (bool success) => { });
+#endif
     }
 }
