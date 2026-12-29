@@ -11,7 +11,7 @@
 <img src="https://play-lh.googleusercontent.com/y20C6oGwztncqrzUTtrm8o2esfqFaixz96pHdtXZILYDRn1PLqqD-pSTEH0xuOcVR-AIHwE__hBjoOVY-3rvag=w526-h296" width="23%" alt="Boxveyor 게임 화면 1"> <img src="https://play-lh.googleusercontent.com/CEK51QrXudzjMzhwW2Vy1VyZ95Ym6RH5-BYNW4bptV95_S1CcExaAa4ORs_U1qyj0fXcUC-9FxfN9YNNxCw7=w526-h296" width="23%" alt="Boxveyor 게임 화면 2"> <img src="https://play-lh.googleusercontent.com/pADxIGu_EVbu_ScUzLdbnQ4N0CGTwnpbmUQ5Rau-BhBFJFu70u-aTVDiN0CPBofEvvftTXtYEe649LzJBrkV=w526-h296" width="23%" alt="Boxveyor 게임 화면 3"> <img src="https://play-lh.googleusercontent.com/iJ8vW5fVIaloxvunquY9xM1FaQhn_ktjx7z48fDuXCuRAXzZXuom_evBHgGCUHtnH298WB8-teUzRk8x5W-Y=w526-h296" width="23%" alt="Boxveyor 게임 화면 4">
 
 ## ⏰ 개발 기간
-* 24.01.13. ~ 24.07.20.
+* 2024.04 ~ 2024.06 (3개월)
 * 1인 개발 (기획, 그래픽, 프로그래밍 직접 담당 / 사운드는 외부 에셋 사용)
 
 ## ⚙️ 개발 환경
